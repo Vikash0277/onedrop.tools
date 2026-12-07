@@ -1,0 +1,111 @@
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import type { ComponentType } from "react";
+import { TOOLS, getToolBySlug } from "@/config/tools";
+import { ToolLayout } from "@/components/tools/ToolLayout";
+import { JsonFormatter } from "@/components/tools/JsonFormatter";
+import { QrGenerator } from "@/components/tools/QrGenerator";
+import { ImageConverter } from "@/components/tools/ImageConverter";
+import { PdfCompressor } from "@/components/tools/PdfCompressor";
+import { ColorPicker } from "@/components/tools/ColorPicker";
+import { LoremIpsumGenerator } from "@/components/tools/LoremIpsumGenerator";
+import {
+  GstInvoiceGenerator,
+  QuotationEstimateGenerator,
+  DeliveryChallanGenerator,
+  CreditNoteGenerator,
+} from "@/components/tools/business/GstDocumentBuilder";
+import { GstCalculator } from "@/components/tools/business/GstCalculator";
+import { ReverseGstCalculator } from "@/components/tools/business/ReverseGstCalculator";
+import { AmountInWords } from "@/components/tools/business/AmountInWords";
+import { HsnSacFinder } from "@/components/tools/business/HsnSacFinder";
+import { GstinChecker } from "@/components/tools/business/GstinChecker";
+import { BarcodeLabelMaker } from "@/components/tools/business/BarcodeLabelMaker";
+
+const TOOL_COMPONENTS: Record<string, ComponentType> = {
+  "json-formatter": JsonFormatter,
+  "link-to-qr-generator": QrGenerator,
+  "image-converter": ImageConverter,
+  "compress-pdf": PdfCompressor,
+  "color-picker": ColorPicker,
+  "lorem-ipsum-generator": LoremIpsumGenerator,
+  "gst-invoice-generator": GstInvoiceGenerator,
+  "gst-calculator": GstCalculator,
+  "reverse-gst-calculator": ReverseGstCalculator,
+  "amount-in-words": AmountInWords,
+  "quotation-estimate-generator": QuotationEstimateGenerator,
+  "delivery-challan-generator": DeliveryChallanGenerator,
+  "credit-note-generator": CreditNoteGenerator,
+  "hsn-sac-code-finder": HsnSacFinder,
+  "gstin-format-checker": GstinChecker,
+  "barcode-label-maker": BarcodeLabelMaker,
+};
+
+export function generateStaticParams() {
+  return TOOLS.map((tool) => ({ slug: tool.slug }));
+}
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}): Promise<Metadata> {
+  const { slug } = await params;
+  const tool = getToolBySlug(slug);
+  if (!tool) {
+    return { title: "Tool Not Found" };
+  }
+  return {
+    title: tool.seoTitle,
+    description: tool.seoDescription,
+    keywords: tool.keywords,
+    alternates: {
+      canonical: `/${tool.slug}`,
+    },
+    openGraph: {
+      title: tool.seoTitle,
+      description: tool.seoDescription,
+      url: `/${tool.slug}`,
+      type: "website",
+    },
+  };
+}
+
+export default async function RootToolPage({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}) {
+  const { slug } = await params;
+  const tool = getToolBySlug(slug);
+  const ToolComponent = TOOL_COMPONENTS[slug];
+
+  if (!tool || !ToolComponent) {
+    notFound();
+  }
+
+  const faqSchema = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: tool.faqs.map((faq) => ({
+      "@type": "Question",
+      name: faq.question,
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: faq.answer,
+      },
+    })),
+  };
+
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
+      />
+      <ToolLayout tool={tool}>
+        <ToolComponent />
+      </ToolLayout>
+    </>
+  );
+}

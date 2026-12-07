@@ -1,0 +1,965 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import QRCode from "qrcode";
+import {
+  FileText,
+  Code2,
+  Scissors,
+  Type,
+  Copy,
+  Check,
+  Palette,
+  LayoutGrid,
+  Upload,
+  AlertCircle,
+  Image as ImageIcon,
+  ShieldCheck,
+  Table2,
+  Wrench,
+  Briefcase,
+  ArrowRight,
+} from "lucide-react";
+import { useLocalStorage } from "@/hooks/useLocalStorage";
+import {
+  TOOLS,
+  CATEGORY_LABELS,
+  CATEGORY_META,
+  CATEGORY_ORDER,
+  ToolCategory,
+  isToolCategory,
+} from "@/config/tools";
+import { detectToolForFile } from "@/lib/fileDetector";
+import { setPendingFiles } from "@/lib/pendingInputStore";
+import { IconRail, CategoryFilter } from "@/components/shell/IconRail";
+import { DropAnywhere } from "@/components/shell/DropAnywhere";
+import { SpotlightModal } from "@/components/shell/SpotlightModal";
+import { TopSearchBar } from "@/components/shell/TopSearchBar";
+import { ToolIcon } from "@/components/ui/ToolIcon";
+
+const SAMPLE_SNIPPET = `{
+  "app": "OneDrop",
+  "mode": "client-side",
+  "tools": {
+    "count": 6,
+    "privacy": "100% local",
+    "loginRequired": false
+  }
+}`;
+
+const LOREM_SAMPLES = [
+  "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
+  "Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.",
+  "Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.",
+];
+
+const COLOR_SWATCHES = ["#ec4899", "#10b981", "#d97706", "#8b5cf6"];
+
+interface DetectedPreview {
+  name: string;
+  sizeLabel: string;
+  detectedType: string;
+  isSample: boolean;
+  file?: File;
+  suggestedSlugs: string[];
+  actions: { label: string; slug: string }[];
+}
+
+const SAMPLE_PREVIEWS: Record<"pdf" | "image" | "json", DetectedPreview> = {
+  pdf: {
+    name: "report.pdf",
+    sizeLabel: "4.2 MB",
+    detectedType: "PDF",
+    isSample: true,
+    suggestedSlugs: ["compress-pdf"],
+    actions: [
+      { label: "Compress", slug: "compress-pdf" },
+      { label: "Optimize", slug: "compress-pdf" },
+    ],
+  },
+  image: {
+    name: "hero.png",
+    sizeLabel: "2.4 MB",
+    detectedType: "PNG Image",
+    isSample: true,
+    suggestedSlugs: ["image-converter"],
+    actions: [
+      { label: "Convert to WebP", slug: "image-converter" },
+      { label: "Resize", slug: "image-converter" },
+    ],
+  },
+  json: {
+    name: "payload.json",
+    sizeLabel: "18 KB",
+    detectedType: "JSON",
+    isSample: true,
+    suggestedSlugs: ["json-formatter"],
+    actions: [
+      { label: "Beautify", slug: "json-formatter" },
+      { label: "Minify", slug: "json-formatter" },
+      { label: "Validate", slug: "json-formatter" },
+    ],
+  },
+};
+
+const QUICK_SHORTCUTS = [
+  { label: "Create GST Invoice", slug: "gst-invoice-generator" },
+  { label: "GST Calculator", slug: "gst-calculator" },
+  { label: "Compress a PDF", slug: "compress-pdf" },
+  { label: "Convert an image", slug: "image-converter" },
+  { label: "Format JSON", slug: "json-formatter" },
+  { label: "Make a QR code", slug: "link-to-qr-generator" },
+  { label: "Pick a color", slug: "color-picker" },
+];
+
+const CATEGORY_ICONS: Record<ToolCategory, typeof FileText> = {
+  business: Briefcase,
+  pdf: FileText,
+  image: ImageIcon,
+  developer: Code2,
+  text: Type,
+  data: Table2,
+  security: ShieldCheck,
+  design: Palette,
+  utilities: Wrench,
+};
+
+function formatBytes(bytes: number): string {
+  if (bytes < 1024) return `${bytes} B`;
+  if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
+  return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
+}
+
+function hexToRgbString(hex: string): string {
+  const clean = hex.replace("#", "");
+  if (!/^[0-9a-fA-F]{6}$/.test(clean)) return "rgb(37, 99, 235)";
+  const r = parseInt(clean.slice(0, 2), 16);
+  const g = parseInt(clean.slice(2, 4), 16);
+  const b = parseInt(clean.slice(4, 6), 16);
+  return `rgb(${r}, ${g}, ${b})`;
+}
+
+export function Dashboard() {
+  const router = useRouter();
+  const [railExpanded, setRailExpanded] = useLocalStorage(
+    "onedrop:rail-expanded",
+    true
+  );
+  const [pinnedSlugs] = useLocalStorage<string[]>("onedrop:pinned-tools", []);
+  const [recentSlugs, setRecentSlugs] = useLocalStorage<string[]>(
+    "onedrop:recent-tools",
+    []
+  );
+  const [spotlightOpen, setSpotlightOpen] = useState(false);
+  const [activeCategory, setActiveCategory] = useState<CategoryFilter>("all");
+  const [splitPos, setSplitPos] = useState(48);
+  const [copiedJson, setCopiedJson] = useState(false);
+  const [copiedLorem, setCopiedLorem] = useState(false);
+  const [qrUrl, setQrUrl] = useState("https://onedrop.tools");
+  const [colorHex, setColorHex] = useState("#2563eb");
+  const [qrCanvasEl, setQrCanvasEl] = useState<HTMLCanvasElement | null>(null);
+
+  const [detected, setDetected] = useState<DetectedPreview>(SAMPLE_PREVIEWS.pdf);
+  const [cardDragOver, setCardDragOver] = useState(false);
+  const [cardDropError, setCardDropError] = useState<string | null>(null);
+  const dropInputRef = useRef<HTMLInputElement>(null);
+
+  const recordRecent = (slug: string) => {
+    setRecentSlugs((prev) =>
+      [slug, ...prev.filter((s) => s !== slug)].slice(0, 16)
+    );
+  };
+
+  useEffect(() => {
+    const param = new URLSearchParams(window.location.search).get("category");
+    if (isToolCategory(param)) {
+      queueMicrotask(() => setActiveCategory(param));
+    }
+  }, []);
+
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        setSpotlightOpen((prev) => !prev);
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, []);
+
+  useEffect(() => {
+    if (!qrCanvasEl) return;
+    const value = qrUrl.trim() || "https://onedrop.tools";
+    QRCode.toCanvas(qrCanvasEl, value, {
+      width: 112,
+      margin: 1,
+      color: {
+        dark: "#09090b",
+        light: "#ffffff",
+      },
+    }).catch(() => {});
+  }, [qrUrl, qrCanvasEl]);
+
+  const handleCopyJson = async () => {
+    await navigator.clipboard.writeText(SAMPLE_SNIPPET);
+    setCopiedJson(true);
+    window.setTimeout(() => setCopiedJson(false), 1600);
+  };
+
+  const handleCopyLorem = async () => {
+    await navigator.clipboard.writeText(LOREM_SAMPLES.join("\n\n"));
+    setCopiedLorem(true);
+    window.setTimeout(() => setCopiedLorem(false), 1600);
+  };
+
+  const handleUniversalCardFile = (file: File) => {
+    const matchedTool = detectToolForFile(file);
+    if (!matchedTool) {
+      setCardDropError(
+        `Unsupported file "${file.name}". Try .pdf, .png, .jpg, .webp, or .json.`
+      );
+      return;
+    }
+    setCardDropError(null);
+    setDetected({
+      name: file.name,
+      sizeLabel: formatBytes(file.size),
+      detectedType: matchedTool.category.toUpperCase(),
+      isSample: false,
+      file,
+      suggestedSlugs: [matchedTool.slug],
+      actions: [{ label: `Open in ${matchedTool.name}`, slug: matchedTool.slug }],
+    });
+  };
+
+  const openDetectedTool = (slug: string) => {
+    recordRecent(slug);
+    if (detected.file) {
+      setPendingFiles(slug, [detected.file]);
+      window.dispatchEvent(new CustomEvent("onedrop:pending-input"));
+    }
+    router.push(`/${slug}`);
+  };
+
+  const inCategory = (category: ToolCategory) =>
+    activeCategory === "all" || activeCategory === category;
+
+  const isFiltered = activeCategory !== "all";
+  const categoryToolCount = TOOLS.filter(
+    (t) => activeCategory === "all" || t.category === activeCategory
+  ).length;
+
+  return (
+    <div className="flex min-h-screen bg-[var(--bg-canvas)] text-[var(--text-primary)]">
+      <IconRail
+        expanded={railExpanded}
+        onToggleExpand={() => setRailExpanded((prev) => !prev)}
+        pinnedSlugs={pinnedSlugs}
+        recentSlugs={recentSlugs}
+        activeCategory={activeCategory}
+        onSelectCategory={setActiveCategory}
+      />
+
+      {/* Main Content Area */}
+      <div className="flex min-w-0 flex-1 flex-col px-4 pb-8 pt-4 sm:px-6 md:px-8">
+        {/* Top Large Search / Paste / Drop Bar + Works Offline Badge */}
+        <header className="mb-6">
+          <TopSearchBar onOpenSpotlight={() => setSpotlightOpen(true)} />
+        </header>
+
+        {/* Headline + One-Click Shortcuts */}
+        <section className="mb-5" aria-labelledby="hero-heading">
+          <div className="flex flex-wrap items-baseline justify-between gap-2">
+            <h1
+              id="hero-heading"
+              className="font-display text-2xl font-bold tracking-tight text-[var(--text-primary)] sm:text-[34px]"
+            >
+              What do you want to do?
+            </h1>
+            {isFiltered && (
+              <button
+                type="button"
+                onClick={() => setActiveCategory("all")}
+                className="text-xs font-medium text-[var(--accent-primary)] hover:underline"
+              >
+                Showing {CATEGORY_LABELS[activeCategory]} · Reset
+              </button>
+            )}
+          </div>
+
+          <div className="mt-3 flex flex-wrap gap-2">
+            {QUICK_SHORTCUTS.map((shortcut) => (
+              <Link
+                key={shortcut.slug}
+                href={`/${shortcut.slug}`}
+                onClick={() => recordRecent(shortcut.slug)}
+                className="rounded-full border border-[var(--border-subtle)] bg-[var(--bg-card)] px-3.5 py-1.5 text-xs font-medium text-[var(--text-secondary)] transition-colors hover:border-[var(--border-strong)] hover:bg-[var(--bg-card-hover)] hover:text-[var(--text-primary)] focus-visible:outline-2 focus-visible:outline-[var(--accent-primary)]"
+              >
+                {shortcut.label}
+              </Link>
+            ))}
+          </div>
+        </section>
+
+        {/* Bento Grid: Universal Drop Card + Varied-Size Live Tools */}
+        <div
+          className={`grid grid-cols-1 gap-4 ${
+            isFiltered
+              ? "md:grid-cols-2 lg:grid-cols-3"
+              : "md:grid-cols-6 lg:grid-cols-12"
+          }`}
+        >
+          {/* Left Column (6 cols × 2 rows): Universal Drop Card */}
+          {!isFiltered && (
+            <section
+              onDragOver={(e) => {
+                if (e.dataTransfer?.types.includes("Files")) {
+                  e.preventDefault();
+                  e.stopPropagation();
+                  setCardDragOver(true);
+                }
+              }}
+              onDragLeave={(e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                setCardDragOver(false);
+              }}
+              onDrop={(e) => {
+                if (e.dataTransfer?.files?.length) {
+                  e.preventDefault();
+                  e.stopPropagation();
+                  setCardDragOver(false);
+                  handleUniversalCardFile(e.dataTransfer.files[0]);
+                }
+              }}
+              className={`flex flex-col justify-between rounded-[1.25rem] border p-5 transition-colors md:col-span-6 lg:col-span-6 lg:row-span-2 ${
+                cardDragOver
+                  ? "border-[var(--accent-primary)] bg-[var(--accent-soft)]"
+                  : "border-indigo-500/15 bg-[#ededfe] dark:border-indigo-500/25 dark:bg-[#1a1b36]"
+              }`}
+            >
+              <div>
+                <div className="mb-3 flex items-center justify-between gap-2">
+                  <span className="inline-flex rounded-full bg-white/80 px-2.5 py-0.5 text-[11px] font-semibold text-[var(--accent-primary)] dark:bg-indigo-500/20 dark:text-indigo-300">
+                    Universal drop
+                  </span>
+
+                  <div className="flex items-center gap-1 rounded-full border border-indigo-500/15 bg-white/70 p-0.5 text-[10px] font-medium dark:bg-[#121328]">
+                    {(["pdf", "image", "json"] as const).map((sampleKey) => (
+                      <button
+                        key={sampleKey}
+                        type="button"
+                        onClick={() => {
+                          setCardDropError(null);
+                          setDetected(SAMPLE_PREVIEWS[sampleKey]);
+                        }}
+                        className={`rounded-full px-2 py-0.5 uppercase transition-colors ${
+                          detected.isSample &&
+                          detected.name === SAMPLE_PREVIEWS[sampleKey].name
+                            ? "bg-[var(--accent-primary)] text-white"
+                            : "text-[var(--text-muted)] hover:text-[var(--text-primary)]"
+                        }`}
+                      >
+                        .{sampleKey === "image" ? "png" : sampleKey}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+
+                <h2 className="font-display text-xl font-bold leading-snug tracking-tight text-[var(--text-primary)] sm:text-2xl">
+                  Drop anything.
+                  <br />
+                  We pick the tool.
+                </h2>
+              </div>
+
+              {/* Inner Dashed Dropzone */}
+              <div className="my-4">
+                <input
+                  ref={dropInputRef}
+                  type="file"
+                  accept=".pdf,.png,.jpg,.jpeg,.webp,.json"
+                  onChange={(e) => {
+                    const file = e.target.files?.[0];
+                    if (file) handleUniversalCardFile(file);
+                  }}
+                  className="hidden"
+                  aria-hidden="true"
+                />
+
+                <button
+                  type="button"
+                  onClick={() => dropInputRef.current?.click()}
+                  className="flex w-full flex-col items-center justify-center gap-2.5 rounded-2xl border-2 border-dashed border-indigo-500/20 bg-white/80 px-4 py-10 text-center transition-colors hover:border-[var(--accent-primary)] dark:border-indigo-400/20 dark:bg-[#222340]/80"
+                >
+                  <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[var(--accent-soft)] text-[var(--accent-primary)]">
+                    <Upload className="h-5 w-5" aria-hidden="true" />
+                  </span>
+                  <span className="text-sm font-semibold text-[var(--text-primary)]">
+                    Drop files or paste text
+                  </span>
+                  <span className="font-mono text-[11px] text-[var(--text-muted)]">
+                    .pdf · .png · .jpg · .webp · .json
+                  </span>
+                </button>
+              </div>
+
+              {/* Bottom Detected File & Suggested Tools Bar */}
+              <div>
+                {cardDropError && (
+                  <div className="mb-2 flex items-center gap-2 rounded-xl border border-amber-500/30 bg-amber-500/10 px-3 py-2 text-xs text-[var(--text-primary)]">
+                    <AlertCircle className="h-3.5 w-3.5 shrink-0 text-amber-500" aria-hidden="true" />
+                    <span>{cardDropError}</span>
+                  </div>
+                )}
+
+                <div className="rounded-xl border border-[var(--border-subtle)] bg-white/85 p-3 dark:bg-[#141528]/90">
+                  <div className="flex items-center gap-2 text-xs">
+                    <Check className="h-3.5 w-3.5 shrink-0 text-emerald-500" aria-hidden="true" />
+                    <span className="font-mono font-semibold text-[var(--text-primary)]">
+                      {detected.name}
+                    </span>
+                    <span className="text-[var(--text-muted)]">
+                      detected as {detected.detectedType}
+                    </span>
+                  </div>
+
+                  <div className="mt-2.5 flex flex-wrap gap-1.5">
+                    {detected.actions.map((action) => (
+                      <button
+                        key={action.label}
+                        type="button"
+                        onClick={() => openDetectedTool(action.slug)}
+                        className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-card)] px-2.5 py-1 text-[11px] font-medium text-[var(--text-secondary)] transition-colors hover:border-[var(--accent-primary)] hover:text-[var(--accent-primary)]"
+                      >
+                        {action.label}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            </section>
+          )}
+
+          {/* Right Top (6 cols): JSON Formatter */}
+          {inCategory("developer") && (
+            <section
+              onClick={() => {
+                recordRecent("json-formatter");
+                router.push("/json-formatter");
+              }}
+              className={`bento-card flex cursor-pointer flex-col justify-between p-4 ${
+                isFiltered ? "" : "md:col-span-6 lg:col-span-6"
+              }`}
+            >
+              <div>
+                <div className="mb-3 flex items-center justify-between">
+                  <Link
+                    href="/json-formatter"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      recordRecent("json-formatter");
+                    }}
+                    className="flex items-center gap-2 text-xs font-semibold text-[var(--text-primary)] hover:text-[var(--accent-primary)]"
+                  >
+                    <Code2
+                      className="h-3.5 w-3.5 text-[var(--text-muted)]"
+                      aria-hidden="true"
+                    />
+                    <span>JSON Formatter</span>
+                  </Link>
+                  <span className="font-mono text-[11px] font-medium text-emerald-600 dark:text-emerald-400">
+                    valid
+                  </span>
+                </div>
+
+                <div className="relative rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-3">
+                  <button
+                    type="button"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      void handleCopyJson();
+                    }}
+                    className="absolute right-2.5 top-2.5 inline-flex items-center gap-1 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-card)] px-2.5 py-1 text-[11px] font-medium text-[var(--text-secondary)] hover:bg-[var(--bg-card-hover)] hover:text-[var(--text-primary)]"
+                  >
+                    {copiedJson ? (
+                      <>
+                        <Check className="h-3 w-3 text-emerald-500" aria-hidden="true" />
+                        <span>Copied</span>
+                      </>
+                    ) : (
+                      <>
+                        <Copy className="h-3 w-3" aria-hidden="true" />
+                        <span>Copy</span>
+                      </>
+                    )}
+                  </button>
+
+                  <pre className="overflow-x-auto pr-16 font-mono text-[11px] leading-relaxed text-[var(--text-secondary)]">
+                    <code>{SAMPLE_SNIPPET}</code>
+                  </pre>
+                </div>
+              </div>
+
+              <div className="mt-3 flex flex-wrap gap-1.5">
+                {["Beautify", "Minify", "Validate"].map((mode) => (
+                  <span
+                    key={mode}
+                    className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-2.5 py-1 text-[11px] font-medium text-[var(--text-secondary)]"
+                  >
+                    {mode}
+                  </span>
+                ))}
+              </div>
+            </section>
+          )}
+
+          {/* Right Middle Left (3 cols): QR Code */}
+          {inCategory("utilities") && (
+            <section
+              onClick={() => {
+                recordRecent("link-to-qr-generator");
+                router.push("/link-to-qr-generator");
+              }}
+              className={`bento-card flex cursor-pointer flex-col justify-between p-4 ${
+                isFiltered ? "" : "md:col-span-3 lg:col-span-3"
+              }`}
+            >
+              <div className="mb-2.5 flex items-center justify-between">
+                <Link
+                  href="/link-to-qr-generator"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    recordRecent("link-to-qr-generator");
+                  }}
+                  className="flex items-center gap-2 text-xs font-semibold text-[var(--text-primary)] hover:text-[var(--accent-primary)]"
+                >
+                  <LayoutGrid
+                    className="h-3.5 w-3.5 text-[var(--text-muted)]"
+                    aria-hidden="true"
+                  />
+                  <span>QR Code</span>
+                </Link>
+                <span className="font-mono text-[10px] text-[var(--text-muted)]">
+                  112 px
+                </span>
+              </div>
+
+              <div className="my-1 flex items-center justify-center rounded-xl bg-white p-2.5 shadow-xs">
+                <canvas ref={setQrCanvasEl} className="block h-24 w-24" />
+              </div>
+
+              <div className="mt-2.5" onClick={(e) => e.stopPropagation()}>
+                <input
+                  id="bento-qr-url"
+                  type="text"
+                  value={qrUrl}
+                  onChange={(e) => setQrUrl(e.target.value)}
+                  aria-label="QR destination URL"
+                  className="w-full rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-2.5 py-1.5 font-mono text-[11px] text-[var(--text-primary)] focus:border-[var(--accent-primary)] focus:outline-none"
+                />
+              </div>
+            </section>
+          )}
+
+          {/* Right Middle Right (3 cols): Color Picker */}
+          {inCategory("design") && (
+            <section
+              onClick={() => {
+                recordRecent("color-picker");
+                router.push("/color-picker");
+              }}
+              className={`bento-card flex cursor-pointer flex-col justify-between p-4 ${
+                isFiltered ? "" : "md:col-span-3 lg:col-span-3"
+              }`}
+            >
+              <div className="mb-2.5 flex items-center justify-between">
+                <Link
+                  href="/color-picker"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    recordRecent("color-picker");
+                  }}
+                  className="flex items-center gap-2 text-xs font-semibold text-[var(--text-primary)] hover:text-[var(--accent-primary)]"
+                >
+                  <Palette
+                    className="h-3.5 w-3.5 text-[var(--text-muted)]"
+                    aria-hidden="true"
+                  />
+                  <span>Color Picker</span>
+                </Link>
+                <span className="font-mono text-[10px] text-[var(--text-muted)]">
+                  HEX
+                </span>
+              </div>
+
+              <div
+                onClick={(e) => e.stopPropagation()}
+                className="relative flex h-24 w-full items-end rounded-xl p-2.5"
+                style={{ backgroundColor: colorHex }}
+              >
+                <label className="cursor-pointer rounded-full bg-white/95 px-2.5 py-0.5 font-mono text-[11px] font-semibold text-zinc-900 shadow-xs">
+                  {colorHex.toUpperCase()}
+                  <input
+                    type="color"
+                    value={colorHex}
+                    onChange={(e) => setColorHex(e.target.value)}
+                    aria-label="Pick color"
+                    className="sr-only"
+                  />
+                </label>
+              </div>
+
+              <div
+                className="mt-2.5 flex items-center gap-1.5"
+                onClick={(e) => e.stopPropagation()}
+              >
+                {COLOR_SWATCHES.map((swatch) => (
+                  <button
+                    key={swatch}
+                    type="button"
+                    onClick={() => setColorHex(swatch)}
+                    aria-label={`Select color ${swatch}`}
+                    className="h-4 flex-1 rounded-md border border-[var(--border-subtle)] transition-transform hover:scale-105"
+                    style={{ backgroundColor: swatch }}
+                  />
+                ))}
+              </div>
+
+              <div className="mt-2 font-mono text-[10px] text-[var(--text-muted)]">
+                {hexToRgbString(colorHex)}
+              </div>
+            </section>
+          )}
+
+          {/* Bottom Row Left (5 cols): Image Converter */}
+          {inCategory("image") && (
+            <section
+              onClick={() => {
+                recordRecent("image-converter");
+                router.push("/image-converter");
+              }}
+              className={`bento-card flex cursor-pointer flex-col justify-between p-4 ${
+                isFiltered ? "" : "md:col-span-6 lg:col-span-5"
+              }`}
+            >
+              <div>
+                <div className="mb-3 flex items-center justify-between">
+                  <Link
+                    href="/image-converter"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      recordRecent("image-converter");
+                    }}
+                    className="flex items-center gap-2 text-xs font-semibold text-[var(--text-primary)] hover:text-[var(--accent-primary)]"
+                  >
+                    <Scissors
+                      className="h-3.5 w-3.5 text-[var(--text-muted)]"
+                      aria-hidden="true"
+                    />
+                    <span>Image Converter</span>
+                  </Link>
+                  <span className="font-mono text-[10px] text-[var(--text-muted)]">
+                    PNG to WebP
+                  </span>
+                </div>
+
+                {/* Split Before / After Preview */}
+                <div className="relative h-28 w-full overflow-hidden rounded-xl border border-[var(--border-subtle)]">
+                  <div
+                    className="absolute inset-0 flex items-center justify-center bg-zinc-200 dark:bg-[#1a222d]"
+                    style={{
+                      backgroundImage:
+                        "linear-gradient(45deg, rgba(120,120,140,0.16) 25%, transparent 25%), linear-gradient(-45deg, rgba(120,120,140,0.16) 25%, transparent 25%), linear-gradient(45deg, transparent 75%, rgba(120,120,140,0.16) 75%), linear-gradient(-45deg, transparent 75%, rgba(120,120,140,0.16) 75%)",
+                      backgroundSize: "14px 14px",
+                      backgroundPosition: "0 0, 0 7px, 7px -7px, -7px 0",
+                    }}
+                  >
+                    <div className="h-14 w-14 rounded-full bg-amber-500 shadow" />
+                  </div>
+
+                  <div
+                    className="absolute inset-y-0 left-0 overflow-hidden bg-gradient-to-br from-indigo-100 via-purple-100 to-rose-100 dark:from-[#212b42] dark:via-[#2c2538] dark:to-[#3b2632]"
+                    style={{ width: `${splitPos}%` }}
+                  >
+                    <div className="flex h-full w-full items-center justify-center">
+                      <div className="h-14 w-14 rounded-full bg-amber-500" />
+                    </div>
+                  </div>
+
+                  <div
+                    className="absolute inset-y-0 w-0.5 bg-zinc-900/60 dark:bg-white/80"
+                    style={{ left: `${splitPos}%` }}
+                  />
+                </div>
+              </div>
+
+              <div
+                className="mt-3 flex items-center justify-between text-[11px]"
+                onClick={(e) => e.stopPropagation()}
+              >
+                <span className="text-[var(--text-muted)]">Original · 2.4 MB</span>
+                <input
+                  type="range"
+                  min={20}
+                  max={80}
+                  value={splitPos}
+                  onChange={(e) => setSplitPos(Number(e.target.value))}
+                  aria-label="Split comparison slider"
+                  className="mx-2 h-1 w-20 cursor-pointer accent-[var(--accent-primary)]"
+                />
+                <span className="font-medium text-emerald-600 dark:text-emerald-400">
+                  Converted · 0.9 MB
+                </span>
+              </div>
+            </section>
+          )}
+
+          {/* Bottom Row Middle (4 cols): PDF Compressor */}
+          {inCategory("pdf") && (
+            <section
+              onClick={() => {
+                recordRecent("compress-pdf");
+                router.push("/compress-pdf");
+              }}
+              className={`bento-card flex cursor-pointer flex-col justify-between p-4 ${
+                isFiltered ? "" : "md:col-span-3 lg:col-span-4"
+              }`}
+            >
+              <div>
+                <div className="mb-3 flex items-center justify-between">
+                  <Link
+                    href="/compress-pdf"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      recordRecent("compress-pdf");
+                    }}
+                    className="flex items-center gap-2 text-xs font-semibold text-[var(--text-primary)] hover:text-[var(--accent-primary)]"
+                  >
+                    <FileText
+                      className="h-3.5 w-3.5 text-[var(--text-muted)]"
+                      aria-hidden="true"
+                    />
+                    <span>PDF Compressor</span>
+                  </Link>
+                  <span className="font-mono text-[10px] font-medium text-emerald-600 dark:text-emerald-400">
+                    ready
+                  </span>
+                </div>
+
+                <div className="mb-2 font-mono text-xs text-[var(--text-primary)]">
+                  report.pdf
+                </div>
+
+                <div className="mb-2 h-1.5 w-full overflow-hidden rounded-full bg-[var(--border-subtle)]">
+                  <div
+                    className="h-full rounded-full bg-[var(--accent-primary)]"
+                    style={{ width: "62%" }}
+                  />
+                </div>
+
+                <div className="flex items-center justify-between font-mono text-[11px]">
+                  <span className="text-[var(--text-muted)] line-through">4.2 MB</span>
+                  <span className="font-semibold text-emerald-600 dark:text-emerald-400">
+                    1.6 MB
+                  </span>
+                </div>
+              </div>
+
+              <button
+                type="button"
+                className="mt-4 w-full rounded-xl bg-[var(--accent-primary)] py-2 text-xs font-semibold text-white transition hover:bg-[var(--accent-primary-hover)]"
+              >
+                Compress PDF
+              </button>
+            </section>
+          )}
+
+          {/* Bottom Row Right (3 cols): Lorem Ipsum */}
+          {inCategory("text") && (
+            <section
+              onClick={() => {
+                recordRecent("lorem-ipsum-generator");
+                router.push("/lorem-ipsum-generator");
+              }}
+              className={`bento-card flex cursor-pointer flex-col justify-between p-4 ${
+                isFiltered ? "" : "md:col-span-3 lg:col-span-3"
+              }`}
+            >
+              <div>
+                <div className="mb-2.5 flex items-center justify-between">
+                  <Link
+                    href="/lorem-ipsum-generator"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      recordRecent("lorem-ipsum-generator");
+                    }}
+                    className="flex items-center gap-1.5 text-xs font-semibold text-[var(--text-primary)] hover:text-[var(--accent-primary)]"
+                  >
+                    <Type
+                      className="h-3.5 w-3.5 text-[var(--text-muted)]"
+                      aria-hidden="true"
+                    />
+                    <span>Lorem Ipsum</span>
+                  </Link>
+                  <span className="font-mono text-[10px] text-[var(--text-muted)]">
+                    3 paragraphs
+                  </span>
+                </div>
+
+                <p className="line-clamp-4 text-xs leading-relaxed text-[var(--text-secondary)]">
+                  {LOREM_SAMPLES[0]}
+                </p>
+              </div>
+
+              <div className="mt-3" onClick={(e) => e.stopPropagation()}>
+                <button
+                  type="button"
+                  onClick={() => void handleCopyLorem()}
+                  className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-2.5 py-1 text-[11px] font-medium text-[var(--text-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]"
+                >
+                  {copiedLorem ? (
+                    <>
+                      <Check className="h-3 w-3 text-emerald-500" aria-hidden="true" />
+                      <span>Copied</span>
+                    </>
+                  ) : (
+                    <>
+                      <Copy className="h-3 w-3" aria-hidden="true" />
+                      <span>Copy</span>
+                    </>
+                  )}
+                </button>
+              </div>
+            </section>
+          )}
+
+          {/* Directory cards for filtered categories without bespoke Bento widgets (e.g. Business) */}
+          {isFiltered &&
+            activeCategory === "business" &&
+            TOOLS.filter((t) => t.category === "business").map((tool, index) => (
+              <Link
+                key={tool.slug}
+                href={`/${tool.slug}`}
+                onClick={() => recordRecent(tool.slug)}
+                className={`bento-card flex flex-col justify-between p-4 ${
+                  index === 0 ? "md:col-span-2 lg:col-span-2" : ""
+                }`}
+              >
+                <div>
+                  <div className="mb-2.5 flex items-center justify-between gap-2">
+                    <span className="flex items-center gap-2 text-xs font-semibold text-[var(--text-primary)]">
+                      <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-[var(--accent-soft)] text-[var(--accent-primary)]">
+                        <ToolIcon name={tool.iconName} className="h-4 w-4" />
+                      </span>
+                      <span>{tool.name}</span>
+                    </span>
+                    {index === 0 && (
+                      <span className="rounded-full bg-[var(--accent-soft)] px-2 py-0.5 font-mono text-[10px] font-semibold text-[var(--accent-primary)]">
+                        Anchor Tool
+                      </span>
+                    )}
+                  </div>
+                  <p className="text-xs leading-relaxed text-[var(--text-secondary)]">
+                    {tool.shortDesc}
+                  </p>
+                </div>
+                <div className="mt-4 flex items-center justify-between border-t border-[var(--border-subtle)] pt-2.5 text-[11px] font-medium text-[var(--accent-primary)]">
+                  <span>Open tool</span>
+                  <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                </div>
+              </Link>
+            ))}
+
+          {/* Empty state for categories with no live tools yet */}
+          {isFiltered && categoryToolCount === 0 && (
+            <section className="bento-card col-span-full flex flex-col items-center justify-center p-8 text-center">
+              <p className="text-sm font-medium text-[var(--text-primary)]">
+                No live tools in {CATEGORY_LABELS[activeCategory]} yet
+              </p>
+              <p className="mt-1 text-xs text-[var(--text-secondary)]">
+                More client-side utilities are on the way. Switch back to view all available tools.
+              </p>
+              <button
+                type="button"
+                onClick={() => setActiveCategory("all")}
+                className="mt-4 rounded-lg bg-[var(--accent-primary)] px-3.5 py-1.5 text-xs font-medium text-white hover:bg-[var(--accent-primary-hover)]"
+              >
+                View all tools
+              </button>
+            </section>
+          )}
+        </div>
+
+        {/* 8 Tinted Category Tiles Below Live Tools */}
+        <section className="mt-8" aria-labelledby="categories-heading">
+          <div className="mb-3 flex items-center justify-between">
+            <h2
+              id="categories-heading"
+              className="text-sm font-semibold tracking-tight text-[var(--text-primary)]"
+            >
+              Browse by category
+            </h2>
+            <button
+              type="button"
+              onClick={() => setActiveCategory("all")}
+              className="text-xs font-medium text-[var(--accent-primary)] hover:underline"
+            >
+              View all tools
+            </button>
+          </div>
+
+          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+            {CATEGORY_ORDER.map((cat) => {
+              const meta = CATEGORY_META[cat];
+              const Icon = CATEGORY_ICONS[cat];
+              const isSelected = activeCategory === cat;
+              return (
+                <button
+                  key={cat}
+                  type="button"
+                  onClick={() =>
+                    setActiveCategory(isSelected ? "all" : cat)
+                  }
+                  className={`flex items-center gap-3 rounded-2xl border p-3.5 text-left transition-all focus-visible:outline-2 focus-visible:outline-[var(--accent-primary)] ${
+                    meta.tileClass
+                  } ${
+                    isSelected
+                      ? "ring-2 ring-[var(--accent-primary)] ring-offset-1 ring-offset-[var(--bg-canvas)]"
+                      : ""
+                  }`}
+                >
+                  <span
+                    className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ${meta.iconBoxClass}`}
+                  >
+                    <Icon className="h-4 w-4" aria-hidden="true" />
+                  </span>
+                  <div className="min-w-0">
+                    <div className="text-xs font-semibold text-[var(--text-primary)]">
+                      {meta.label}
+                    </div>
+                    <div className="truncate text-[11px] text-[var(--text-secondary)]">
+                      {meta.description}
+                    </div>
+                  </div>
+                </button>
+              );
+            })}
+          </div>
+        </section>
+
+        {/* Minimal Footer */}
+        <footer className="mt-8 flex flex-wrap items-center justify-between gap-2 border-t border-[var(--border-subtle)] pt-4 text-[11px] text-[var(--text-muted)]">
+          <span>© OneDrop · Free, no sign-up · 100% client-side</span>
+          <span>Processed locally in your browser</span>
+        </footer>
+      </div>
+
+      <SpotlightModal open={spotlightOpen} onClose={() => setSpotlightOpen(false)} />
+      <DropAnywhere />
+    </div>
+  );
+}

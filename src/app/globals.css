@@ -1,0 +1,76 @@
+@import "tailwindcss";
+
+/* Enable class-based dark mode in Tailwind v4 */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme inline {
+  --font-sans: var(--font-geist-sans), var(--font-noto-devanagari), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace;
+  --font-display: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+}
+
+:root {
+  --bg-canvas: #f4f4f6;
+  --bg-rail: #ffffff;
+  --bg-card: #ffffff;
+  --bg-card-hover: #fafafa;
+  --bg-spotlight: #ffffff;
+  --border-subtle: rgba(9, 9, 11, 0.07);
+  --border-strong: rgba(9, 9, 11, 0.14);
+  --text-primary: #111118;
+  --text-secondary: #52525e;
+  --text-muted: #7a7a88;
+  --accent-primary: #4f46e5;
+  --accent-primary-hover: #4338ca;
+  --accent-soft: rgba(79, 70, 229, 0.1);
+}
+
+.dark {
+  --bg-canvas: #0b0b0f;
+  --bg-rail: #111116;
+  --bg-card: #16161c;
+  --bg-card-hover: #1c1c24;
+  --bg-spotlight: #18181f;
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.16);
+  --text-primary: #f4f4f8;
+  --text-secondary: #a1a1b0;
+  --text-muted: #717182;
+  --accent-primary: #6366f1;
+  --accent-primary-hover: #818cf8;
+  --accent-soft: rgba(99, 102, 241, 0.16);
+}
+
+@layer base {
+  html,
+  body {
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+
+  /* Crisp custom scrollbars for code & bento panels */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--border-strong);
+    border-radius: 9999px;
+  }
+}
+
+.bento-card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: 1.25rem;
+  transition: border-color 150ms ease, background-color 150ms ease, transform 150ms ease;
+}
+
+.bento-card:hover {
+  background-color: var(--bg-card-hover);
+  border-color: var(--border-strong);
+}
