@@ -1,0 +1,372 @@
+"use client";
+
+import { useCallback, useEffect, useRef, useState } from "react";
+import {
+  Download,
+  FlipHorizontal,
+  FlipVertical,
+  RotateCcw,
+  RotateCw,
+} from "lucide-react";
+import {
+  ImageMime,
+  LoadedImage,
+  formatBytes,
+  isImageMime,
+  loadImageFile,
+  outputFileName,
+  downloadBlob,
+  processImageFile,
+} from "@/lib/image";
+import { usePendingInput } from "@/hooks/usePendingInput";
+import { ImageDropzone } from "@/components/tools/image/ImageDropzone";
+
+type Rotation = 0 | 90 | 180 | 270;
+
+export function RotateFlipImage() {
+  const [source, setSource] = useState<LoadedImage | null>(null);
+  const [file, setFile] = useState<File | null>(null);
+  const [rotation, setRotation] = useState<Rotation>(0);
+  const [flipH, setFlipH] = useState(false);
+  const [flipV, setFlipV] = useState(false);
+  const [format, setFormat] = useState<ImageMime>("image/png");
+  const [quality, setQuality] = useState(0.92);
+  const [background, setBackground] = useState("#ffffff");
+  const [result, setResult] = useState<{
+    blob: Blob;
+    url: string;
+    width: number;
+    height: number;
+    mime: ImageMime;
+  } | null>(null);
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const resultUrl = useRef<string | null>(null);
+
+  const revokeResult = useCallback(() => {
+    if (resultUrl.current) {
+      URL.revokeObjectURL(resultUrl.current);
+      resultUrl.current = null;
+    }
+  }, []);
+
+  useEffect(() => () => revokeResult(), [revokeResult]);
+
+  useEffect(
+    () => () => {
+      if (source) URL.revokeObjectURL(source.url);
+    },
+    [source]
+  );
+
+  const acceptFile = useCallback(
+    async (files: File[]) => {
+      const nextFile = files[0];
+      if (!nextFile) return;
+
+      setError(null);
+      revokeResult();
+      setResult(null);
+      setRotation(0);
+      setFlipH(false);
+      setFlipV(false);
+
+      try {
+        const loaded = await loadImageFile(nextFile);
+        setSource((prev) => {
+          if (prev) URL.revokeObjectURL(prev.url);
+          return loaded;
+        });
+        setFile(nextFile);
+        setFormat(isImageMime(nextFile.type) ? nextFile.type : "image/png");
+      } catch (err) {
+        setError(err instanceof Error ? err.message : "Could not load image.");
+      }
+    },
+    [revokeResult]
+  );
+
+  usePendingInput("rotate-flip-image", (files) => {
+    void acceptFile(files);
+  });
+
+  const rotate = (delta: 90 | -90 | 180) => {
+    setRotation(
+      ((((rotation + delta) % 360) + 360) % 360) as Rotation
+    );
+  };
+
+  const reset = () => {
+    setRotation(0);
+    setFlipH(false);
+    setFlipV(false);
+    revokeResult();
+    setResult(null);
+  };
+
+  const exportImage = async () => {
+    if (!file) return;
+
+    setBusy(true);
+    setError(null);
+    revokeResult();
+
+    try {
+      const processed = await processImageFile(file, {
+        mime: format,
+        quality,
+        rotate: rotation,
+        flipH,
+        flipV,
+        background: format === "image/jpeg" ? background : undefined,
+      });
+      const url = URL.createObjectURL(processed.blob);
+      resultUrl.current = url;
+      setResult({
+        blob: processed.blob,
+        url,
+        width: processed.width,
+        height: processed.height,
+        mime: format,
+      });
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Could not transform image.");
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const clear = () => {
+    if (source) URL.revokeObjectURL(source.url);
+    revokeResult();
+    setSource(null);
+    setFile(null);
+    setResult(null);
+    setError(null);
+  };
+
+  return (
+    <div className="space-y-5">
+      <ImageDropzone
+        onFiles={(files) => void acceptFile(files)}
+        title={source ? "Choose a different image" : "Drop an image to rotate or flip"}
+        hint="PNG · JPG · WebP · non-destructive preview"
+        compact={Boolean(source)}
+      />
+
+      {error && (
+        <p className="rounded-xl border border-red-500/30 bg-red-500/[0.06] px-3 py-2 text-xs text-red-500">
+          {error}
+        </p>
+      )}
+
+      {source && file && (
+        <>
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div className="min-w-0">
+              <div className="truncate text-sm font-medium text-[var(--text-primary)]">
+                {file.name}
+              </div>
+              <div className="font-mono text-xs text-[var(--text-secondary)]">
+                {source.width}×{source.height}px · {formatBytes(file.size)} ·{" "}
+                {rotation}°{flipH ? " · flipped H" : ""}
+                {flipV ? " · flipped V" : ""}
+              </div>
+            </div>
+            <button
+              type="button"
+              onClick={clear}
+              className="text-xs font-medium text-[var(--text-secondary)] hover:text-red-500"
+            >
+              Remove image
+            </button>
+          </div>
+
+          <div className="mx-auto flex h-72 w-72 max-w-full items-center justify-center overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-3">
+            <img
+              src={source.url}
+              alt="Transform preview"
+              draggable={false}
+              className="max-h-full max-w-full rounded-lg object-contain transition-transform duration-200"
+              style={{
+                transform: `scaleX(${flipH ? -1 : 1}) scaleY(${
+                  flipV ? -1 : 1
+                }) rotate(${rotation}deg)`,
+              }}
+            />
+          </div>
+
+          <div className="flex flex-wrap items-center justify-center gap-2">
+            <button
+              type="button"
+              onClick={() => rotate(-90)}
+              className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-card)] px-3 py-2 text-xs font-medium text-[var(--text-primary)] hover:border-[var(--accent-primary)]"
+            >
+              <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>Rotate left</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => rotate(90)}
+              className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-card)] px-3 py-2 text-xs font-medium text-[var(--text-primary)] hover:border-[var(--accent-primary)]"
+            >
+              <RotateCw className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>Rotate right</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => rotate(180)}
+              className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-card)] px-3 py-2 text-xs font-medium text-[var(--text-primary)] hover:border-[var(--accent-primary)]"
+            >
+              180°
+            </button>
+            <button
+              type="button"
+              onClick={() => setFlipH((prev) => !prev)}
+              aria-pressed={flipH}
+              className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-2 text-xs font-medium ${
+                flipH
+                  ? "border-[var(--accent-primary)] bg-[var(--accent-soft)] text-[var(--accent-primary)]"
+                  : "border-[var(--border-subtle)] bg-[var(--bg-card)] text-[var(--text-primary)] hover:border-[var(--accent-primary)]"
+              }`}
+            >
+              <FlipHorizontal className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>Flip H</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => setFlipV((prev) => !prev)}
+              aria-pressed={flipV}
+              className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-2 text-xs font-medium ${
+                flipV
+                  ? "border-[var(--accent-primary)] bg-[var(--accent-soft)] text-[var(--accent-primary)]"
+                  : "border-[var(--border-subtle)] bg-[var(--bg-card)] text-[var(--text-primary)] hover:border-[var(--accent-primary)]"
+              }`}
+            >
+              <FlipVertical className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>Flip V</span>
+            </button>
+            <button
+              type="button"
+              onClick={reset}
+              className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-card)] px-3 py-2 text-xs font-medium text-[var(--text-secondary)] hover:border-[var(--border-strong)]"
+            >
+              <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>Reset</span>
+            </button>
+          </div>
+
+          <div className="grid gap-4 sm:grid-cols-3">
+            <div>
+              <label
+                htmlFor="rotate-format"
+                className="mb-1 block text-xs font-medium text-[var(--text-secondary)]"
+              >
+                Output format
+              </label>
+              <select
+                id="rotate-format"
+                value={format}
+                onChange={(e) => setFormat(e.target.value as ImageMime)}
+                className="w-full rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-3 py-2 text-xs text-[var(--text-primary)]"
+              >
+                <option value="image/png">PNG (lossless)</option>
+                <option value="image/jpeg">JPG</option>
+                <option value="image/webp">WebP</option>
+              </select>
+            </div>
+
+            <div>
+              <label
+                htmlFor="rotate-quality"
+                className="mb-1 block text-xs font-medium text-[var(--text-secondary)]"
+              >
+                Quality ({Math.round(quality * 100)}%)
+              </label>
+              <input
+                id="rotate-quality"
+                type="range"
+                min={0.1}
+                max={1}
+                step={0.05}
+                value={quality}
+                disabled={format === "image/png"}
+                onChange={(e) => setQuality(Number(e.target.value))}
+                className="mt-2 w-full accent-[var(--accent-primary)] disabled:opacity-40"
+              />
+            </div>
+
+            {format === "image/jpeg" && (
+              <div>
+                <label
+                  htmlFor="rotate-background"
+                  className="mb-1 block text-xs font-medium text-[var(--text-secondary)]"
+                >
+                  JPG background
+                </label>
+                <div className="flex items-center gap-2">
+                  <input
+                    id="rotate-background"
+                    type="color"
+                    value={background}
+                    onChange={(e) => setBackground(e.target.value)}
+                    className="h-9 w-14 cursor-pointer rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-1"
+                  />
+                  <span className="font-mono text-xs uppercase text-[var(--text-secondary)]">
+                    {background}
+                  </span>
+                </div>
+              </div>
+            )}
+          </div>
+
+          <div className="flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              onClick={() => void exportImage()}
+              disabled={busy}
+              className="inline-flex items-center gap-1.5 rounded-xl bg-[var(--accent-primary)] px-3.5 py-2 text-xs font-medium text-white hover:bg-[var(--accent-primary-hover)] disabled:opacity-60"
+            >
+              <RotateCw className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>{busy ? "Applying…" : "Apply & preview"}</span>
+            </button>
+
+            {result && file && (
+              <button
+                type="button"
+                onClick={() =>
+                  downloadBlob(result.blob, outputFileName(file.name, result.mime))
+                }
+                className="inline-flex items-center gap-1.5 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card)] px-3.5 py-2 text-xs font-medium text-[var(--text-primary)] hover:border-[var(--accent-primary)]"
+              >
+                <Download className="h-3.5 w-3.5" aria-hidden="true" />
+                <span>
+                  Download {result.width}×{result.height} ·{" "}
+                  {formatBytes(result.blob.size)}
+                </span>
+              </button>
+            )}
+          </div>
+
+          {result && (
+            <figure className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-3">
+              <figcaption className="mb-2 text-[11px] font-medium uppercase tracking-wider text-[var(--text-muted)]">
+                Exported result
+              </figcaption>
+              <img
+                src={result.url}
+                alt="Rotated and flipped preview"
+                className="mx-auto max-h-72 rounded-lg object-contain"
+              />
+            </figure>
+          )}
+        </>
+      )}
+
+      <p className="text-[11px] text-[var(--text-muted)]">
+        Rotating and flipping re-renders the pixels. Choose PNG to avoid any
+        additional compression loss.
+      </p>
+    </div>
+  );
+}

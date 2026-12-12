@@ -6,6 +6,22 @@ import { ToolLayout } from "@/components/tools/ToolLayout";
 import { JsonFormatter } from "@/components/tools/JsonFormatter";
 import { QrGenerator } from "@/components/tools/QrGenerator";
 import { ImageConverter } from "@/components/tools/ImageConverter";
+import {
+  PngToJpgConverter,
+  JpgToPngConverter,
+  WebpToPngConverter,
+} from "@/components/tools/image/FormatConverters";
+import { ImageCompressor } from "@/components/tools/image/ImageCompressor";
+import { ImageResizer } from "@/components/tools/image/ImageResizer";
+import { ImageCropper } from "@/components/tools/image/ImageCropper";
+import { RotateFlipImage } from "@/components/tools/image/RotateFlipImage";
+import { FaviconGenerator } from "@/components/tools/image/FaviconGenerator";
+import { ImageToBase64 } from "@/components/tools/image/ImageToBase64";
+import {
+  BackgroundRemover,
+  BackgroundColorChanger,
+  PngBackgroundRemover,
+} from "@/components/tools/image/BackgroundTools";
 import { PdfCompressor } from "@/components/tools/PdfCompressor";
 import { ColorPicker } from "@/components/tools/ColorPicker";
 import { LoremIpsumGenerator } from "@/components/tools/LoremIpsumGenerator";
@@ -26,6 +42,18 @@ const TOOL_COMPONENTS: Record<string, ComponentType> = {
   "json-formatter": JsonFormatter,
   "link-to-qr-generator": QrGenerator,
   "image-converter": ImageConverter,
+  "png-to-jpg": PngToJpgConverter,
+  "jpg-to-png": JpgToPngConverter,
+  "webp-to-png": WebpToPngConverter,
+  "image-compressor": ImageCompressor,
+  "image-resizer": ImageResizer,
+  "image-cropper": ImageCropper,
+  "rotate-flip-image": RotateFlipImage,
+  "favicon-generator": FaviconGenerator,
+  "image-to-base64": ImageToBase64,
+  "background-remover": BackgroundRemover,
+  "background-color-changer": BackgroundColorChanger,
+  "png-background-remover": PngBackgroundRemover,
   "compress-pdf": PdfCompressor,
   "color-picker": ColorPicker,
   "lorem-ipsum-generator": LoremIpsumGenerator,

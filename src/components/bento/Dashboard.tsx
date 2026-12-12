@@ -84,10 +84,12 @@ const SAMPLE_PREVIEWS: Record<"pdf" | "image" | "json", DetectedPreview> = {
     sizeLabel: "2.4 MB",
     detectedType: "PNG Image",
     isSample: true,
-    suggestedSlugs: ["image-converter"],
+    suggestedSlugs: ["png-to-jpg", "image-compressor", "image-resizer", "background-remover"],
     actions: [
-      { label: "Convert to WebP", slug: "image-converter" },
-      { label: "Resize", slug: "image-converter" },
+      { label: "PNG → JPG", slug: "png-to-jpg" },
+      { label: "Compress", slug: "image-compressor" },
+      { label: "Resize", slug: "image-resizer" },
+      { label: "Remove BG", slug: "background-remover" },
     ],
   },
   json: {
@@ -108,11 +110,24 @@ const QUICK_SHORTCUTS = [
   { label: "Create GST Invoice", slug: "gst-invoice-generator" },
   { label: "GST Calculator", slug: "gst-calculator" },
   { label: "Compress a PDF", slug: "compress-pdf" },
-  { label: "Convert an image", slug: "image-converter" },
+  { label: "PNG to JPG", slug: "png-to-jpg" },
+  { label: "JPG to PNG", slug: "jpg-to-png" },
+  { label: "Compress image", slug: "image-compressor" },
+  { label: "Resize image", slug: "image-resizer" },
+  { label: "Remove background", slug: "background-remover" },
+  { label: "Change background color", slug: "background-color-changer" },
   { label: "Format JSON", slug: "json-formatter" },
   { label: "Make a QR code", slug: "link-to-qr-generator" },
-  { label: "Pick a color", slug: "color-picker" },
 ];
+
+const BESPOKE_SLUGS = new Set([
+  "json-formatter",
+  "link-to-qr-generator",
+  "color-picker",
+  "image-converter",
+  "compress-pdf",
+  "lorem-ipsum-generator",
+]);
 
 const CATEGORY_ICONS: Record<ToolCategory, typeof FileText> = {
   business: Briefcase,
@@ -248,6 +263,12 @@ export function Dashboard() {
     activeCategory === "all" || activeCategory === category;
 
   const isFiltered = activeCategory !== "all";
+  const directoryTools = isFiltered
+    ? TOOLS.filter(
+        (tool) =>
+          tool.category === activeCategory && !BESPOKE_SLUGS.has(tool.slug)
+      )
+    : [];
   const categoryToolCount = TOOLS.filter(
     (t) => activeCategory === "all" || t.category === activeCategory
   ).length;
@@ -837,17 +858,14 @@ export function Dashboard() {
             </section>
           )}
 
-          {/* Directory cards for filtered categories without bespoke Bento widgets (e.g. Business) */}
+          {/* Directory cards for filtered categories without a bespoke Bento widget */}
           {isFiltered &&
-            activeCategory === "business" &&
-            TOOLS.filter((t) => t.category === "business").map((tool, index) => (
+            directoryTools.map((tool, index) => (
               <Link
                 key={tool.slug}
                 href={`/${tool.slug}`}
                 onClick={() => recordRecent(tool.slug)}
-                className={`bento-card flex flex-col justify-between p-4 ${
-                  index === 0 ? "md:col-span-2 lg:col-span-2" : ""
-                }`}
+                className="bento-card flex flex-col justify-between p-4"
               >
                 <div>
                   <div className="mb-2.5 flex items-center justify-between gap-2">

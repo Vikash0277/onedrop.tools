@@ -15,6 +15,17 @@ import {
   SearchCode,
   ShieldCheck,
   Barcode,
+  ImageDown,
+  Images,
+  Minimize2,
+  Scaling,
+  Crop,
+  RotateCw,
+  AppWindow,
+  Binary,
+  Eraser,
+  PaintBucket,
+  Wand2,
 } from "lucide-react";
 import type { ToolDefinition } from "@/config/tools";
 
@@ -40,6 +51,17 @@ const ICON_MAP = {
   SearchCode,
   ShieldCheck,
   Barcode,
+  ImageDown,
+  Images,
+  Minimize2,
+  Scaling,
+  Crop,
+  RotateCw,
+  AppWindow,
+  Binary,
+  Eraser,
+  PaintBucket,
+  Wand2,
 } as const;
 
 export function ToolIcon({ name, className = "h-4 w-4" }: ToolIconProps) {

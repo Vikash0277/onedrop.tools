@@ -40,6 +40,13 @@ async function extractFilesFromDrop(dataTransfer: DataTransfer): Promise<File[]>
   return Array.from(dataTransfer.files);
 }
 
+function isInsideImageDropzone(target: EventTarget | null): boolean {
+  return (
+    target instanceof Element &&
+    Boolean(target.closest("[data-image-dropzone]"))
+  );
+}
+
 export function DropAnywhere() {
   const router = useRouter();
   const [isDragging, setIsDragging] = useState(false);
@@ -49,6 +56,7 @@ export function DropAnywhere() {
   useEffect(() => {
     const handleDragEnter = (e: DragEvent) => {
       if (!e.dataTransfer?.types.includes("Files")) return;
+      if (isInsideImageDropzone(e.target)) return;
       e.preventDefault();
       dragDepth.current += 1;
       setIsDragging(true);
@@ -56,11 +64,13 @@ export function DropAnywhere() {
 
     const handleDragOver = (e: DragEvent) => {
       if (!e.dataTransfer?.types.includes("Files")) return;
+      if (isInsideImageDropzone(e.target)) return;
       e.preventDefault();
     };
 
     const handleDragLeave = (e: DragEvent) => {
       if (!e.dataTransfer?.types.includes("Files")) return;
+      if (isInsideImageDropzone(e.target)) return;
       e.preventDefault();
       dragDepth.current = Math.max(0, dragDepth.current - 1);
       if (dragDepth.current === 0) {
@@ -73,6 +83,8 @@ export function DropAnywhere() {
       e.preventDefault();
       dragDepth.current = 0;
       setIsDragging(false);
+
+      if (isInsideImageDropzone(e.target)) return;
 
       const droppedFiles = await extractFilesFromDrop(e.dataTransfer);
       if (!droppedFiles.length) return;

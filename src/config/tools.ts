@@ -146,7 +146,18 @@ export interface ToolDefinition {
     | "FileMinus2"
     | "SearchCode"
     | "ShieldCheck"
-    | "Barcode";
+    | "Barcode"
+    | "ImageDown"
+    | "Images"
+    | "Minimize2"
+    | "Scaling"
+    | "Crop"
+    | "RotateCw"
+    | "AppWindow"
+    | "Binary"
+    | "Eraser"
+    | "PaintBucket"
+    | "Wand2";
   seoTitle: string;
   seoDescription: string;
   faqs: ToolFaq[];
@@ -238,6 +249,342 @@ export const TOOLS: ToolDefinition[] = [
       {
         question: "Are my images uploaded anywhere?",
         answer: "No. Conversion happens entirely in your browser using HTML5 Canvas.",
+      },
+    ],
+  },
+  {
+    slug: "png-to-jpg",
+    name: "PNG to JPG Converter",
+    shortDesc: "Convert PNG images to JPG with quality control, transparency flattening, and batch export.",
+    category: "image",
+    keywords: ["png to jpg", "png to jpeg", "convert png", "transparent png", "image converter", "jpg"],
+    acceptedExtensions: [".png"],
+    acceptedMimeTypes: ["image/png"],
+    span: "md",
+    iconName: "ImageDown",
+    seoTitle: "PNG to JPG Converter — Free, Private, Browser-Based",
+    seoDescription:
+      "Convert PNG images to JPG locally in your browser. Choose JPEG quality, flatten transparency to a background color, and download single files or whole batches.",
+    faqs: [
+      {
+        question: "What happens to transparent areas when converting PNG to JPG?",
+        answer: "JPG has no alpha channel, so transparent pixels are flattened onto the background color you pick. White is the default and matches most print and web uses.",
+      },
+      {
+        question: "Can I convert multiple PNG files at once?",
+        answer: "Yes. Select or drop a batch of PNG files and convert them all with the same quality and background settings, then download each result or all of them together.",
+      },
+      {
+        question: "Are my PNG files uploaded anywhere?",
+        answer: "No. Decoding, flattening, and JPEG encoding all happen in your browser with the HTML5 Canvas API.",
+      },
+    ],
+  },
+  {
+    slug: "jpg-to-png",
+    name: "JPG to PNG Converter",
+    shortDesc: "Convert JPG and JPEG photos to lossless PNG images instantly in your browser.",
+    category: "image",
+    keywords: ["jpg to png", "jpeg to png", "convert jpg", "lossless png", "image converter", "png"],
+    acceptedExtensions: [".jpg", ".jpeg"],
+    acceptedMimeTypes: ["image/jpeg"],
+    span: "md",
+    iconName: "Image",
+    seoTitle: "JPG to PNG Converter — Lossless, Client-Side Conversion",
+    seoDescription:
+      "Turn JPG or JPEG files into PNG images in your browser. No uploads, no watermarks, and no additional quality loss beyond the original photo.",
+    faqs: [
+      {
+        question: "Does converting JPG to PNG improve image quality?",
+        answer: "No. It preserves the pixels you already have without adding more compression artifacts. Detail lost when the photo was first saved as JPG cannot be restored.",
+      },
+      {
+        question: "Why is the PNG file larger than the JPG?",
+        answer: "PNG is lossless and stores every pixel without compression artifacts, so photographic images often become several times larger than their JPG source.",
+      },
+      {
+        question: "Can I convert a whole folder of JPGs?",
+        answer: "Yes. Drop or select multiple .jpg or .jpeg files, and each one is converted and downloadable individually or as a batch.",
+      },
+    ],
+  },
+  {
+    slug: "webp-to-png",
+    name: "WebP to PNG Converter",
+    shortDesc: "Convert WebP images to universally supported PNG files instantly and privately.",
+    category: "image",
+    keywords: ["webp to png", "convert webp", "webp image", "png converter", "transparency"],
+    acceptedExtensions: [".webp"],
+    acceptedMimeTypes: ["image/webp"],
+    span: "md",
+    iconName: "Images",
+    seoTitle: "WebP to PNG Converter — Free Online, No Upload",
+    seoDescription:
+      "Convert WebP images to PNG locally. Preserve transparency, process batches, and download instantly without any server upload.",
+    faqs: [
+      {
+        question: "Is transparency preserved when converting WebP to PNG?",
+        answer: "Yes. PNG supports an alpha channel, so transparent WebP regions stay transparent in the output.",
+      },
+      {
+        question: "Can I convert several WebP images at once?",
+        answer: "Yes. Batch conversion is supported; each file finishes independently with its own download button.",
+      },
+      {
+        question: "Which browsers support WebP decoding?",
+        answer: "All modern browsers (Chrome, Edge, Firefox, Safari) decode WebP natively, so the conversion runs without plugins or uploads.",
+      },
+    ],
+  },
+  {
+    slug: "image-compressor",
+    name: "Image Compressor",
+    shortDesc: "Shrink JPG, PNG, and WebP images with quality control and optional max-width resizing.",
+    category: "image",
+    keywords: ["image compressor", "compress image", "reduce image size", "optimize image", "shrink photo", "webp"],
+    acceptedExtensions: [".png", ".jpg", ".jpeg", ".webp"],
+    acceptedMimeTypes: ["image/png", "image/jpeg", "image/webp"],
+    span: "lg",
+    iconName: "Minimize2",
+    seoTitle: "Image Compressor — Reduce JPG, PNG & WebP Size in Browser",
+    seoDescription:
+      "Compress images locally with adjustable quality and max dimensions. See exact before/after sizes and batch download optimized files.",
+    faqs: [
+      {
+        question: "How much smaller will my images get?",
+        answer: "Savings depend on the source. Photos re-encoded as WebP or JPG at 70–80% quality commonly drop 50–85%, while already optimized or PNG files may change little.",
+      },
+      {
+        question: "Does compression remove EXIF and metadata?",
+        answer: "Yes. Re-encoding through the canvas drops EXIF, GPS, and other embedded metadata, which also improves privacy before sharing files.",
+      },
+      {
+        question: "Can I compress many images at once?",
+        answer: "Yes. Drop a batch, apply one quality setting, then download each optimized file or use Download all.",
+      },
+    ],
+  },
+  {
+    slug: "image-resizer",
+    name: "Image Resizer",
+    shortDesc: "Resize images to exact pixel dimensions or a percentage while locking the aspect ratio.",
+    category: "image",
+    keywords: ["image resizer", "resize image", "scale image", "change dimensions", "resize photo", "pixels"],
+    acceptedExtensions: [".png", ".jpg", ".jpeg", ".webp"],
+    acceptedMimeTypes: ["image/png", "image/jpeg", "image/webp"],
+    span: "md",
+    iconName: "Scaling",
+    seoTitle: "Image Resizer — Change Image Dimensions in Your Browser",
+    seoDescription:
+      "Resize PNG, JPG, and WebP images to exact pixel dimensions or a percentage. Lock the aspect ratio and export in your preferred format.",
+    faqs: [
+      {
+        question: "Will resizing reduce image quality?",
+        answer: "Downscaling discards pixels but is smooth with high-quality resampling. Enlarging cannot invent detail, so it may look soft. Export as PNG for lossless output.",
+      },
+      {
+        question: "Can I keep the original aspect ratio?",
+        answer: "Yes. Aspect lock is on by default, so editing width recalculates height automatically. Turn it off for exact, potentially distorted dimensions.",
+      },
+      {
+        question: "Are my photos uploaded?",
+        answer: "No. Resizing uses a local canvas, so your images never leave the browser tab.",
+      },
+    ],
+  },
+  {
+    slug: "image-cropper",
+    name: "Image Cropper",
+    shortDesc: "Crop images interactively with free or fixed aspect ratios and export the exact region.",
+    category: "image",
+    keywords: ["image cropper", "crop image", "crop photo", "aspect ratio", "square crop", "16:9"],
+    acceptedExtensions: [".png", ".jpg", ".jpeg", ".webp"],
+    acceptedMimeTypes: ["image/png", "image/jpeg", "image/webp"],
+    span: "md",
+    iconName: "Crop",
+    seoTitle: "Image Cropper — Free, Precise, Client-Side Cropping",
+    seoDescription:
+      "Drag to crop PNG, JPG, and WebP images with 1:1, 4:3, 16:9, and 3:2 presets. Export the exact pixel region without uploading anything.",
+    faqs: [
+      {
+        question: "How do I crop to a square or 16:9?",
+        answer: "Pick the 1:1, 4:3, 16:9, or 3:2 preset and drag the selection. The crop box keeps that ratio while you draw or resize it.",
+      },
+      {
+        question: "Can I choose the export format and quality?",
+        answer: "Yes. Export as PNG for lossless output, or JPG/WebP with a quality slider. JPG transparency is flattened onto your chosen background color.",
+      },
+      {
+        question: "Does cropping upload my image?",
+        answer: "No. The preview and crop are rendered entirely in your browser.",
+      },
+    ],
+  },
+  {
+    slug: "rotate-flip-image",
+    name: "Rotate & Flip Image",
+    shortDesc: "Rotate images in 90° steps and flip them horizontally or vertically with live preview.",
+    category: "image",
+    keywords: ["rotate image", "flip image", "mirror image", "rotate 90", "turn photo", "flip horizontal"],
+    acceptedExtensions: [".png", ".jpg", ".jpeg", ".webp"],
+    acceptedMimeTypes: ["image/png", "image/jpeg", "image/webp"],
+    span: "sm",
+    iconName: "RotateCw",
+    seoTitle: "Rotate & Flip Image — Free Online Photo Rotator",
+    seoDescription:
+      "Rotate photos in 90° steps or mirror them horizontally and vertically in your browser. Export PNG, JPG, or WebP instantly.",
+    faqs: [
+      {
+        question: "Does rotating lose image quality?",
+        answer: "Rotation is applied with smooth canvas rendering. Export as PNG to avoid any additional JPEG/WebP compression loss.",
+      },
+      {
+        question: "Can I flip an image without rotating it?",
+        answer: "Yes. Flip H mirrors left to right, Flip V mirrors top to bottom, and both can be combined with any 90° rotation.",
+      },
+      {
+        question: "Are my images uploaded for rotation?",
+        answer: "No. All transforms and exports happen locally on your device.",
+      },
+    ],
+  },
+  {
+    slug: "favicon-generator",
+    name: "Favicon Generator",
+    shortDesc: "Generate 16–512 px PNG icons and a multi-size favicon.ico from any square image.",
+    category: "image",
+    keywords: ["favicon generator", "favicon ico", "site icon", "apple touch icon", "png favicon", "android chrome icon"],
+    acceptedExtensions: [".png", ".jpg", ".jpeg", ".webp"],
+    acceptedMimeTypes: ["image/png", "image/jpeg", "image/webp"],
+    span: "md",
+    iconName: "AppWindow",
+    seoTitle: "Favicon Generator — PNG Icons & favicon.ico in Browser",
+    seoDescription:
+      "Create a complete favicon set from a logo or image: 16, 32, 48, 180, 192, and 512 px PNGs plus a ready-to-use favicon.ico, all generated locally.",
+    faqs: [
+      {
+        question: "Which sizes are included?",
+        answer: "You get 16×16, 32×32, 48×48, 180×180 (Apple touch icon), 192×192, and 512×512 PNGs, plus a single favicon.ico bundling 16, 32, and 48 px images.",
+      },
+      {
+        question: "Should I use a PNG or ICO favicon?",
+        answer: "Use favicon.ico at your site root for broad browser compatibility, and the PNG sizes for modern browsers, add-to-home-screen, and Android/Apple icons.",
+      },
+      {
+        question: "Does it crop my logo?",
+        answer: "The image is center-cropped to a square before resizing, so a square source logo gives the most predictable result. You can optionally fill transparency with white.",
+      },
+    ],
+  },
+  {
+    slug: "image-to-base64",
+    name: "Image to Base64",
+    shortDesc: "Convert images to Base64 data URLs with copy-ready CSS, HTML, and JSON snippets.",
+    category: "image",
+    keywords: ["image to base64", "base64 encode image", "data url", "css background base64", "inline image", "data uri"],
+    acceptedExtensions: [".png", ".jpg", ".jpeg", ".webp"],
+    acceptedMimeTypes: ["image/png", "image/jpeg", "image/webp"],
+    span: "sm",
+    iconName: "Binary",
+    seoTitle: "Image to Base64 Converter — Data URL, CSS & HTML Snippets",
+    seoDescription:
+      "Encode PNG, JPG, or WebP images as Base64 data URLs instantly in your browser. Copy snippets for CSS, HTML, or JSON.",
+    faqs: [
+      {
+        question: "How much larger is Base64 than the original file?",
+        answer: "Base64 adds about 33% overhead because every three bytes become four text characters. The tool shows exact original and encoded sizes.",
+      },
+      {
+        question: "When should I inline an image as Base64?",
+        answer: "Small icons, email signatures, and single-file HTML demos work well. Avoid inlining large photos because they bloat CSS/HTML and cannot be cached separately.",
+      },
+      {
+        question: "Is my image uploaded to encode it?",
+        answer: "No. The browser FileReader API encodes the file locally.",
+      },
+    ],
+  },
+  {
+    slug: "background-remover",
+    name: "Background Remover",
+    shortDesc: "Erase solid or near-solid backgrounds to a transparent PNG or WebP, fully in your browser.",
+    category: "image",
+    keywords: ["background remover", "remove background", "transparent background", "erase background", "remove white background", "png transparency"],
+    acceptedExtensions: [".png", ".jpg", ".jpeg", ".webp"],
+    acceptedMimeTypes: ["image/png", "image/jpeg", "image/webp"],
+    span: "md",
+    iconName: "Eraser",
+    seoTitle: "Background Remover — Transparent PNG & WebP in Browser",
+    seoDescription:
+      "Remove solid backgrounds from images for free. Pick the background color, tune tolerance and edge softness, then download a transparent PNG or WebP — no uploads.",
+    faqs: [
+      {
+        question: "How does the background remover work?",
+        answer: "It detects or samples the dominant color around the image edges, erases pixels that match within your tolerance, and softens the cut-out edge. Everything runs on a local canvas.",
+      },
+      {
+        question: "Will it remove backgrounds from complex photos?",
+        answer: "It is designed for logos, product shots, screenshots, and other solid or near-solid backdrops. Busy multi-color photo backgrounds usually need AI segmentation or manual masking instead.",
+      },
+      {
+        question: "Are my images uploaded?",
+        answer: "No. Decoding, color matching, and export all happen in your browser tab, so the file never leaves your device.",
+      },
+    ],
+  },
+  {
+    slug: "background-color-changer",
+    name: "Background Color Changer",
+    shortDesc: "Replace a solid image background with any color, or flatten erased areas onto a clean new shade.",
+    category: "image",
+    keywords: ["background color changer", "change background color", "replace background color", "image background color", "recolor background", "white background"],
+    acceptedExtensions: [".png", ".jpg", ".jpeg", ".webp"],
+    acceptedMimeTypes: ["image/png", "image/jpeg", "image/webp"],
+    span: "md",
+    iconName: "PaintBucket",
+    seoTitle: "Background Color Changer — Replace Image Backgrounds",
+    seoDescription:
+      "Change the background color of PNG, JPG, or WebP images in your browser. Pick the old background, choose a new color, and export the result instantly.",
+    faqs: [
+      {
+        question: "Can I change a white background to another color?",
+        answer: "Yes. The tool starts with the color found around the edges, so a white studio background is usually detected automatically. Click the preview or pick the color manually, then choose the new fill color.",
+      },
+      {
+        question: "How do I keep the subject edges clean?",
+        answer: "Increase edge softness to feather the transition, and click directly on the old background to sample its exact shade. Raising the tolerance also helps with slightly uneven or JPEG-compressed backdrops.",
+      },
+      {
+        question: "Which formats can I export?",
+        answer: "Export PNG or WebP with a transparent or solid background, or JPG when you need a fully opaque file. All rendering is local.",
+      },
+    ],
+  },
+  {
+    slug: "png-background-remover",
+    name: "PNG Background Remover",
+    shortDesc: "Make PNG backgrounds transparent and export clean, website-ready images with soft edges.",
+    category: "image",
+    keywords: ["png background remover", "transparent png", "make png transparent", "remove background from png", "website png", "logo transparency"],
+    acceptedExtensions: [".png", ".jpg", ".jpeg", ".webp"],
+    acceptedMimeTypes: ["image/png", "image/jpeg", "image/webp"],
+    span: "md",
+    iconName: "Wand2",
+    seoTitle: "PNG Background Remover — Transparent PNGs for Websites",
+    seoDescription:
+      "Remove the background from PNG images and export website-ready transparent PNGs or WebP files with feathered edges. Free, client-side, and no upload.",
+    faqs: [
+      {
+        question: "What is a transparent PNG used for on websites?",
+        answer: "Logos, icons, hero cut-outs, and product shots use PNG transparency so the page background, gradients, or card colors show through instead of a hard rectangle.",
+      },
+      {
+        question: "Should I use PNG or WebP for the web?",
+        answer: "PNG is universally supported and keeps lossless transparency. WebP keeps transparency at a much smaller file size and is supported by all modern browsers, so it is a good choice for performance.",
+      },
+      {
+        question: "Can I remove the background from a JPG and save it as PNG?",
+        answer: "Yes. Drop a JPG or WebP and export a transparent PNG. Detail lost in the original compressed file cannot be recovered, but the background removal and alpha channel still work.",
       },
     ],
   },
