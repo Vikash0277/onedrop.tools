@@ -73,6 +73,7 @@ export function generateStaticParams() {
   return TOOLS.map((tool) => ({ slug: tool.slug }));
 }
 
+
 export async function generateMetadata({
   params,
 }: {
