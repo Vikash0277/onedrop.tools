@@ -60,8 +60,8 @@ export default function RootLayout({
         <ThemeProvider
           attribute="class"
           themes={["light", "dark", "sketch"]}
-          defaultTheme="system"
-          enableSystem
+          defaultTheme="sketch"
+          enableSystem={false}
         >
           {children}
         </ThemeProvider>
