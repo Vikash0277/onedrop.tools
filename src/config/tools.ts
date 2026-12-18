@@ -13,6 +13,7 @@ export interface CategoryMeta {
   id: ToolCategory;
   label: string;
   description: string;
+  toneClass: string;
   dotClass: string;
   tileClass: string;
   iconBoxClass: string;
@@ -35,6 +36,7 @@ export const CATEGORY_META: Record<ToolCategory, CategoryMeta> = {
     id: "business",
     label: "Business",
     description: "GST invoices, calculators & docs",
+    toneClass: "cat-tone-business",
     dotClass: "cat-tone-business cat-dot size-2 rounded-full",
     tileClass: "cat-tone-business cat-tile",
     iconBoxClass: "cat-icon",
@@ -43,6 +45,7 @@ export const CATEGORY_META: Record<ToolCategory, CategoryMeta> = {
     id: "pdf",
     label: "PDF",
     description: "Merge, split, compress",
+    toneClass: "cat-tone-pdf",
     dotClass: "cat-tone-pdf cat-dot size-2 rounded-full",
     tileClass: "cat-tone-pdf cat-tile",
     iconBoxClass: "cat-icon",
@@ -51,6 +54,7 @@ export const CATEGORY_META: Record<ToolCategory, CategoryMeta> = {
     id: "image",
     label: "Images",
     description: "Convert, resize, strip EXIF",
+    toneClass: "cat-tone-image",
     dotClass: "cat-tone-image cat-dot size-2 rounded-full",
     tileClass: "cat-tone-image cat-tile",
     iconBoxClass: "cat-icon",
@@ -59,6 +63,7 @@ export const CATEGORY_META: Record<ToolCategory, CategoryMeta> = {
     id: "developer",
     label: "Developer",
     description: "Format, encode, test",
+    toneClass: "cat-tone-developer",
     dotClass: "cat-tone-developer cat-dot size-2 rounded-full",
     tileClass: "cat-tone-developer cat-tile",
     iconBoxClass: "cat-icon",
@@ -67,6 +72,7 @@ export const CATEGORY_META: Record<ToolCategory, CategoryMeta> = {
     id: "text",
     label: "Text",
     description: "Count, clean, convert",
+    toneClass: "cat-tone-text",
     dotClass: "cat-tone-text cat-dot size-2 rounded-full",
     tileClass: "cat-tone-text cat-tile",
     iconBoxClass: "cat-icon",
@@ -75,6 +81,7 @@ export const CATEGORY_META: Record<ToolCategory, CategoryMeta> = {
     id: "data",
     label: "Data",
     description: "CSV and JSON",
+    toneClass: "cat-tone-data",
     dotClass: "cat-tone-data cat-dot size-2 rounded-full",
     tileClass: "cat-tone-data cat-tile",
     iconBoxClass: "cat-icon",
@@ -83,6 +90,7 @@ export const CATEGORY_META: Record<ToolCategory, CategoryMeta> = {
     id: "security",
     label: "Security",
     description: "Passwords, hashes",
+    toneClass: "cat-tone-security",
     dotClass: "cat-tone-security cat-dot size-2 rounded-full",
     tileClass: "cat-tone-security cat-tile",
     iconBoxClass: "cat-icon",
@@ -91,6 +99,7 @@ export const CATEGORY_META: Record<ToolCategory, CategoryMeta> = {
     id: "design",
     label: "Design",
     description: "Colors, gradients",
+    toneClass: "cat-tone-design",
     dotClass: "cat-tone-design cat-dot size-2 rounded-full",
     tileClass: "cat-tone-design cat-tile",
     iconBoxClass: "cat-icon",
@@ -99,6 +108,7 @@ export const CATEGORY_META: Record<ToolCategory, CategoryMeta> = {
     id: "utilities",
     label: "Utilities",
     description: "QR, units, calculators",
+    toneClass: "cat-tone-utilities",
     dotClass: "cat-tone-utilities cat-dot size-2 rounded-full",
     tileClass: "cat-tone-utilities cat-tile",
     iconBoxClass: "cat-icon",

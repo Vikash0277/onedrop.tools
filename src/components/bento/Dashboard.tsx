@@ -972,6 +972,118 @@ export function Dashboard() {
           </div>
         </section>
 
+        {/* All category tools, capped at two rows per category */}
+        {!isFiltered && (
+          <section className="mt-10" aria-labelledby="category-tools-heading">
+            <div className="mb-5">
+              <h2
+                id="category-tools-heading"
+                className="font-display text-lg font-bold tracking-tight text-[var(--text-primary)]"
+              >
+                Tools by category
+              </h2>
+              <p className="mt-1 text-xs text-[var(--text-secondary)]">
+                All tools grouped by category, showing up to two rows at a time.
+              </p>
+            </div>
+
+            <div className="space-y-8">
+              {CATEGORY_ORDER.map((cat) => {
+                const meta = CATEGORY_META[cat];
+                const Icon = CATEGORY_ICONS[cat];
+                const tools = TOOLS.filter((t) => t.category === cat);
+                return (
+                  <section key={cat} aria-labelledby={`category-tools-${cat}`}>
+                    <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+                      <div className="flex items-center gap-2.5">
+                        <span
+                          className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-xl ${meta.toneClass} ${meta.iconBoxClass}`}
+                        >
+                          <Icon className="h-4 w-4" aria-hidden="true" />
+                        </span>
+                        <h3
+                          id={`category-tools-${cat}`}
+                          className="text-base font-semibold tracking-tight text-[var(--text-primary)]"
+                        >
+                          {meta.label}
+                        </h3>
+                        <span className="rounded-full border border-[var(--border-subtle)] bg-[var(--bg-card)] px-2 py-0.5 font-mono text-[10px] text-[var(--text-muted)]">
+                          {tools.length} {tools.length === 1 ? "tool" : "tools"}
+                        </span>
+                      </div>
+                      {tools.length > 0 ? (
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setActiveCategory(cat);
+                            window.scrollTo({ top: 0 });
+                          }}
+                          className="inline-flex items-center gap-1 text-xs font-medium text-[var(--accent-primary)] hover:underline"
+                        >
+                          <span>View all</span>
+                          <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                        </button>
+                      ) : (
+                        <span className="text-[11px] text-[var(--text-muted)]">
+                          Coming soon
+                        </span>
+                      )}
+                    </div>
+
+                    {tools.length > 0 ? (
+                      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
+                        {tools.slice(0, 8).map((tool, index) => {
+                          const rowLimitClass =
+                            index >= 6
+                              ? "max-lg:hidden"
+                              : index >= 4
+                                ? "max-sm:hidden"
+                                : "";
+                          return (
+                            <Link
+                              key={tool.slug}
+                              href={`/${tool.slug}`}
+                              onClick={() => recordRecent(tool.slug)}
+                              className={`bento-card group flex min-w-0 flex-col justify-between gap-3 p-3.5 ${meta.tileClass} ${rowLimitClass}`}
+                            >
+                              <div className="flex items-start justify-between gap-2">
+                                <span
+                                  className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg ${meta.iconBoxClass}`}
+                                >
+                                  <ToolIcon
+                                    name={tool.iconName}
+                                    className="h-4 w-4"
+                                  />
+                                </span>
+                                <ArrowRight
+                                  className="mt-1 h-3.5 w-3.5 shrink-0 text-[var(--text-muted)] transition-transform group-hover:translate-x-0.5 group-hover:text-[var(--accent-primary)]"
+                                  aria-hidden="true"
+                                />
+                              </div>
+                              <div className="min-w-0">
+                                <div className="truncate text-sm font-semibold text-[var(--text-primary)] group-hover:text-[var(--accent-primary)]">
+                                  {tool.name}
+                                </div>
+                                <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-[var(--text-secondary)]">
+                                  {tool.shortDesc}
+                                </p>
+                              </div>
+                            </Link>
+                          );
+                        })}
+                      </div>
+                    ) : (
+                      <div className="rounded-2xl border border-dashed border-[var(--border-subtle)] bg-[var(--bg-card)] px-4 py-3 text-xs text-[var(--text-muted)]">
+                        No tools in this category yet.
+                      </div>
+                    )}
+                  </section>
+                );
+              })}
+            </div>
+          </section>
+        )}
+
         {/* Minimal Footer */}
         <footer className="mt-8 flex flex-wrap items-center justify-between gap-2 border-t border-[var(--border-subtle)] pt-4 text-[11px] text-[var(--text-muted)]">
           <span>© OneDrop · Free, no sign-up · 100% client-side</span>
