@@ -3,17 +3,9 @@
   "main": ".open-next/worker.js",
   "compatibility_date": "2025-03-25",
   "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
-  "assets": {
-    "directory": ".open-next/assets",
-    "binding": "ASSETS"
-  },
+  "assets": { "directory": ".open-next/assets", "binding": "ASSETS" },
   "services": [
-    {
-      "binding": "WORKER_SELF_REFERENCE",
-      "service": "tooldrop"
-    }
+    { "binding": "WORKER_SELF_REFERENCE", "service": "onedrop-tools" }
   ],
-  "images": {
-    "binding": "IMAGES"
-  }
+  "images": { "binding": "IMAGES" }
 }
