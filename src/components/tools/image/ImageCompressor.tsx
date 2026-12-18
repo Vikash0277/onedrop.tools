@@ -229,7 +229,7 @@ export function ImageCompressor() {
           type="button"
           onClick={() => void compressFiles(queue.map((q) => q.file))}
           disabled={queue.length === 0}
-          className="inline-flex items-center gap-1.5 rounded-xl bg-[var(--accent-primary)] px-3.5 py-2 text-xs font-medium text-white hover:bg-[var(--accent-primary-hover)] disabled:cursor-not-allowed disabled:opacity-50"
+          className="inline-flex items-center gap-1.5 rounded-xl bg-[var(--accent-primary)] px-3.5 py-2 text-xs font-medium text-[var(--accent-contrast)] hover:bg-[var(--accent-primary-hover)] disabled:cursor-not-allowed disabled:opacity-50"
         >
           <RefreshCw className="h-3.5 w-3.5" aria-hidden="true" />
           <span>Compress with settings</span>
@@ -242,7 +242,7 @@ export function ImageCompressor() {
               revokeOutputs();
               setQueue([]);
             }}
-            className="inline-flex items-center gap-1.5 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card)] px-3 py-2 text-xs font-medium text-[var(--text-secondary)] hover:border-red-400 hover:text-red-500"
+            className="inline-flex items-center gap-1.5 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card)] px-3 py-2 text-xs font-medium text-[var(--text-secondary)] hover:border-[var(--danger)] hover:text-[var(--danger)]"
           >
             <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
             <span>Clear</span>
@@ -272,9 +272,9 @@ export function ImageCompressor() {
       </div>
 
       {doneItems.length > 0 && (
-        <div className="flex flex-wrap items-center gap-3 rounded-xl border border-emerald-500/20 bg-emerald-500/[0.06] px-4 py-3 text-xs text-[var(--text-primary)]">
+        <div className="flex flex-wrap items-center gap-3 rounded-xl border border-[var(--success)] bg-[var(--success-soft)] px-4 py-3 text-xs text-[var(--text-primary)]">
           <Gauge
-            className="h-4 w-4 text-emerald-600 dark:text-emerald-400"
+            className="h-4 w-4 text-[var(--success)]"
             aria-hidden="true"
           />
           <span>
@@ -283,8 +283,8 @@ export function ImageCompressor() {
           <span
             className={`font-semibold ${
               totalSavedPercent >= 0
-                ? "text-emerald-600 dark:text-emerald-400"
-                : "text-amber-600 dark:text-amber-400"
+                ? "text-[var(--success)]"
+                : "text-[var(--warning)]"
             }`}
           >
             {totalSavedPercent >= 0
@@ -331,8 +331,8 @@ export function ImageCompressor() {
                         <span
                           className={
                             saved >= 0
-                              ? "text-emerald-600 dark:text-emerald-400"
-                              : "text-amber-600 dark:text-amber-400"
+                              ? "text-[var(--success)]"
+                              : "text-[var(--warning)]"
                           }
                         >
                           {saved >= 0
@@ -343,7 +343,7 @@ export function ImageCompressor() {
                     )}
 
                     {item.status === "error" && (
-                      <p className="text-xs text-red-500">{item.error}</p>
+                      <p className="text-xs text-[var(--danger)]">{item.error}</p>
                     )}
                   </div>
 
@@ -356,7 +356,7 @@ export function ImageCompressor() {
                           outputFileName(item.file.name, item.outputMime as ImageMime)
                         )
                       }
-                      className="inline-flex items-center gap-1.5 rounded-lg bg-[var(--accent-primary)] px-3.5 py-1.5 text-xs font-medium text-white hover:bg-[var(--accent-primary-hover)]"
+                      className="inline-flex items-center gap-1.5 rounded-lg bg-[var(--accent-primary)] px-3.5 py-1.5 text-xs font-medium text-[var(--accent-contrast)] hover:bg-[var(--accent-primary-hover)]"
                     >
                       <Download className="h-3.5 w-3.5" aria-hidden="true" />
                       <span>Download</span>

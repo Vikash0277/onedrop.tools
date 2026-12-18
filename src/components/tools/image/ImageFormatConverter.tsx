@@ -208,7 +208,7 @@ export function ImageFormatConverter({
             <button
               type="button"
               onClick={resetQueue}
-              className="inline-flex items-center gap-1.5 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card)] px-3 py-2 text-xs font-medium text-[var(--text-secondary)] hover:border-red-400 hover:text-red-500"
+              className="inline-flex items-center gap-1.5 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card)] px-3 py-2 text-xs font-medium text-[var(--text-secondary)] hover:border-[var(--danger)] hover:text-[var(--danger)]"
             >
               <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
               <span>Clear</span>
@@ -217,7 +217,7 @@ export function ImageFormatConverter({
               <button
                 type="button"
                 onClick={downloadAll}
-                className="inline-flex items-center gap-1.5 rounded-xl bg-[var(--accent-primary)] px-3.5 py-2 text-xs font-medium text-white hover:bg-[var(--accent-primary-hover)]"
+                className="inline-flex items-center gap-1.5 rounded-xl bg-[var(--accent-primary)] px-3.5 py-2 text-xs font-medium text-[var(--accent-contrast)] hover:bg-[var(--accent-primary-hover)]"
               >
                 <Download className="h-3.5 w-3.5" aria-hidden="true" />
                 <span>Download all ({doneItems.length})</span>
@@ -270,7 +270,7 @@ export function ImageFormatConverter({
                     )}
 
                     {item.status === "error" && (
-                      <p className="text-xs text-red-500">{item.error}</p>
+                      <p className="text-xs text-[var(--danger)]">{item.error}</p>
                     )}
                   </div>
 
@@ -278,7 +278,7 @@ export function ImageFormatConverter({
                     <button
                       type="button"
                       onClick={() => downloadItem(item)}
-                      className="inline-flex items-center gap-1.5 rounded-lg bg-[var(--accent-primary)] px-3.5 py-1.5 text-xs font-medium text-white hover:bg-[var(--accent-primary-hover)]"
+                      className="inline-flex items-center gap-1.5 rounded-lg bg-[var(--accent-primary)] px-3.5 py-1.5 text-xs font-medium text-[var(--accent-contrast)] hover:bg-[var(--accent-primary-hover)]"
                     >
                       <Download className="h-3.5 w-3.5" aria-hidden="true" />
                       <span>Download {targetMeta.label}</span>
@@ -297,7 +297,7 @@ export function ImageFormatConverter({
                 {item.status === "done" &&
                   item.outputSize !== undefined &&
                   item.outputSize > item.file.size && (
-                    <p className="mt-2 text-[11px] text-amber-600 dark:text-amber-400">
+                    <p className="mt-2 text-[11px] text-[var(--warning)]">
                       {targetMeta.label} encoding produced a larger file.
                       Photo-heavy sources usually shrink, while small graphics
                       or already-compressed images can grow — try a lower

@@ -140,7 +140,7 @@ export function JsonFormatter() {
             onClick={() => handleFormat(2)}
             className={`rounded-lg px-3 py-1.5 text-xs font-medium transition-colors ${
               indent === 2
-                ? "bg-[var(--accent-primary)] text-white"
+                ? "bg-[var(--accent-primary)] text-[var(--accent-contrast)]"
                 : "border border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
             }`}
           >
@@ -151,7 +151,7 @@ export function JsonFormatter() {
             onClick={() => handleFormat(4)}
             className={`rounded-lg px-3 py-1.5 text-xs font-medium transition-colors ${
               indent === 4
-                ? "bg-[var(--accent-primary)] text-white"
+                ? "bg-[var(--accent-primary)] text-[var(--accent-contrast)]"
                 : "border border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
             }`}
           >
@@ -205,7 +205,7 @@ export function JsonFormatter() {
       {!parsed.valid && parsed.error && (
         <div
           role="alert"
-          className="flex items-start gap-2 rounded-xl border border-red-500/30 bg-red-500/10 px-3.5 py-2.5 text-xs text-red-600 dark:text-red-400"
+          className="flex items-start gap-2 rounded-xl border border-[var(--danger)] bg-[var(--danger-soft)] px-3.5 py-2.5 text-xs text-[var(--danger)]"
         >
           <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
           <span className="font-mono">{parsed.error}</span>
@@ -220,7 +220,7 @@ export function JsonFormatter() {
         aria-label="JSON input"
         spellCheck={false}
         rows={14}
-        className="w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-4 font-mono text-xs leading-relaxed text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:border-[var(--accent-primary)] focus:outline-none"
+        className="w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-4 font-mono text-xs leading-relaxed text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:border-[var(--accent-primary)]"
       />
 
       {/* Footer stats & export */}
@@ -251,7 +251,7 @@ export function JsonFormatter() {
             className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-3 py-1.5 text-xs font-medium text-[var(--text-primary)] transition-colors hover:border-[var(--border-strong)] disabled:opacity-40"
           >
             {copied ? (
-              <Check className="h-3.5 w-3.5 text-emerald-500" aria-hidden="true" />
+              <Check className="h-3.5 w-3.5 text-[var(--success)]" aria-hidden="true" />
             ) : (
               <Copy className="h-3.5 w-3.5" aria-hidden="true" />
             )}
@@ -261,7 +261,7 @@ export function JsonFormatter() {
             type="button"
             onClick={handleDownload}
             disabled={!input}
-            className="inline-flex items-center gap-1.5 rounded-lg bg-[var(--accent-primary)] px-3 py-1.5 text-xs font-medium text-white transition-colors hover:bg-[var(--accent-primary-hover)] disabled:opacity-40"
+            className="inline-flex items-center gap-1.5 rounded-lg bg-[var(--accent-primary)] px-3 py-1.5 text-xs font-medium text-[var(--accent-contrast)] transition-colors hover:bg-[var(--accent-primary-hover)] disabled:opacity-40"
           >
             <Download className="h-3.5 w-3.5" aria-hidden="true" />
             <span>Download .json</span>

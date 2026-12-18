@@ -229,7 +229,7 @@ export function ImageConverter() {
         <button
           type="button"
           onClick={() => fileInputRef.current?.click()}
-          className="inline-flex items-center gap-2 rounded-xl bg-[var(--accent-primary)] px-4 py-2 text-xs font-medium text-white hover:bg-[var(--accent-primary-hover)]"
+          className="inline-flex items-center gap-2 rounded-xl bg-[var(--accent-primary)] px-4 py-2 text-xs font-medium text-[var(--accent-contrast)] hover:bg-[var(--accent-primary-hover)]"
         >
           <Upload className="h-4 w-4" aria-hidden="true" />
           <span>{queue.length ? "Select Images (Batch)" : "Select Image(s)"}</span>
@@ -250,7 +250,7 @@ export function ImageConverter() {
           <button
             type="button"
             onClick={downloadAll}
-            className="ml-auto inline-flex items-center gap-1.5 rounded-xl bg-[var(--accent-primary)] px-3.5 py-2 text-xs font-medium text-white hover:bg-[var(--accent-primary-hover)]"
+            className="ml-auto inline-flex items-center gap-1.5 rounded-xl bg-[var(--accent-primary)] px-3.5 py-2 text-xs font-medium text-[var(--accent-contrast)] hover:bg-[var(--accent-primary-hover)]"
           >
             <Download className="h-3.5 w-3.5" aria-hidden="true" />
             <span>Download All ({doneItems.length})</span>
@@ -359,7 +359,7 @@ export function ImageConverter() {
                       </div>
                     )}
                     {item.status === "error" && (
-                      <p className="text-xs text-red-500">{item.error}</p>
+                      <p className="text-xs text-[var(--danger)]">{item.error}</p>
                     )}
                   </div>
 
@@ -376,7 +376,7 @@ export function ImageConverter() {
                       <button
                         type="button"
                         onClick={() => downloadItem(item)}
-                        className="inline-flex items-center gap-1.5 rounded-lg bg-[var(--accent-primary)] px-3.5 py-1.5 text-xs font-medium text-white hover:bg-[var(--accent-primary-hover)]"
+                        className="inline-flex items-center gap-1.5 rounded-lg bg-[var(--accent-primary)] px-3.5 py-1.5 text-xs font-medium text-[var(--accent-contrast)] hover:bg-[var(--accent-primary-hover)]"
                       >
                         <Download className="h-3.5 w-3.5" aria-hidden="true" />
                         <span>Download {FORMAT_LABELS[format].label}</span>
@@ -386,7 +386,7 @@ export function ImageConverter() {
                 </div>
 
                 {item.status === "done" && savings < 0 && (
-                  <p className="text-[11px] text-amber-600 dark:text-amber-400">
+                  <p className="text-[11px] text-[var(--warning)]">
                     Output is larger than the source file. Switch to WebP or lower quality for smaller size.
                   </p>
                 )}

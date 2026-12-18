@@ -45,7 +45,7 @@ export function AmountInWords() {
             step="any"
             value={amountInput}
             onChange={(e) => setAmountInput(e.target.value)}
-            className="w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-4 py-3 font-mono text-lg font-semibold text-[var(--text-primary)] focus:border-[var(--accent-primary)] focus:outline-none"
+            className="w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-4 py-3 font-mono text-lg font-semibold text-[var(--text-primary)] focus:border-[var(--accent-primary)]"
           />
         </div>
 
@@ -102,7 +102,7 @@ export function AmountInWords() {
           >
             {copied ? (
               <>
-                <Check className="h-3.5 w-3.5 text-emerald-500" aria-hidden="true" />
+                <Check className="h-3.5 w-3.5 text-[var(--success)]" aria-hidden="true" />
                 <span>Copied</span>
               </>
             ) : (

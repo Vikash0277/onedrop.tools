@@ -21,6 +21,7 @@ import {
   Wrench,
   Briefcase,
   ArrowRight,
+  Sparkles,
 } from "lucide-react";
 import { useLocalStorage } from "@/hooks/useLocalStorage";
 import {
@@ -285,21 +286,30 @@ export function Dashboard() {
       />
 
       {/* Main Content Area */}
-      <div className="flex min-w-0 flex-1 flex-col px-4 pb-8 pt-4 sm:px-6 md:px-8">
+      <div className="dashboard-content flex min-w-0 flex-1 flex-col px-5 pb-10 pt-6 sm:px-8 md:px-10">
         {/* Top Large Search / Paste / Drop Bar + Works Offline Badge */}
-        <header className="mb-6">
+        <header className="dashboard-search mb-10">
           <TopSearchBar onOpenSpotlight={() => setSpotlightOpen(true)} />
         </header>
 
         {/* Headline + One-Click Shortcuts */}
-        <section className="mb-5" aria-labelledby="hero-heading">
-          <div className="flex flex-wrap items-baseline justify-between gap-2">
+        <section className="mb-7" aria-labelledby="hero-heading">
+          <div className="mb-4 flex flex-wrap items-end justify-between gap-3">
+            <div>
+              <div className="mb-2 flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.18em] text-[var(--accent-primary)]">
+                <span className="h-1.5 w-1.5 rounded-full bg-[var(--accent-primary)]" />
+                Your everyday workspace
+              </div>
             <h1
               id="hero-heading"
-              className="font-display text-2xl font-bold tracking-tight text-[var(--text-primary)] sm:text-[34px]"
+              className="dashboard-hero-title font-display text-3xl font-semibold text-[var(--text-primary)] sm:text-[42px]"
             >
-              What do you want to do?
+              Make busywork disappear.
             </h1>
+              <p className="mt-2 max-w-xl text-sm leading-relaxed text-[var(--text-secondary)]">
+                The little tools that make your day move faster. Pick one, or drop a file to get started.
+              </p>
+            </div>
             {isFiltered && (
               <button
                 type="button"
@@ -311,13 +321,13 @@ export function Dashboard() {
             )}
           </div>
 
-          <div className="mt-3 flex flex-wrap gap-2">
+          <div className="quick-shortcuts mt-5 flex gap-2 overflow-x-auto pb-1">
             {QUICK_SHORTCUTS.map((shortcut) => (
               <Link
                 key={shortcut.slug}
                 href={`/${shortcut.slug}`}
                 onClick={() => recordRecent(shortcut.slug)}
-                className="rounded-full border border-[var(--border-subtle)] bg-[var(--bg-card)] px-3.5 py-1.5 text-xs font-medium text-[var(--text-secondary)] transition-colors hover:border-[var(--border-strong)] hover:bg-[var(--bg-card-hover)] hover:text-[var(--text-primary)] focus-visible:outline-2 focus-visible:outline-[var(--accent-primary)]"
+                className="shrink-0 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-card)] px-3.5 py-2 text-xs font-medium text-[var(--text-secondary)] shadow-sm transition-all hover:-translate-y-0.5 hover:border-[var(--accent-primary)] hover:text-[var(--accent-primary)] focus-visible:outline-2 focus-visible:outline-[var(--accent-primary)]"
               >
                 {shortcut.label}
               </Link>
@@ -329,7 +339,7 @@ export function Dashboard() {
         <div
           className={`grid grid-cols-1 gap-4 ${
             isFiltered
-              ? "md:grid-cols-2 lg:grid-cols-3"
+              ? "md:grid-cols-6 lg:grid-cols-12"
               : "md:grid-cols-6 lg:grid-cols-12"
           }`}
         >
@@ -356,19 +366,19 @@ export function Dashboard() {
                   handleUniversalCardFile(e.dataTransfer.files[0]);
                 }
               }}
-              className={`flex flex-col justify-between rounded-[1.25rem] border p-5 transition-colors md:col-span-6 lg:col-span-6 lg:row-span-2 ${
+              className={`bento-card flex flex-col justify-between p-5 transition-colors md:col-span-6 lg:col-span-6 lg:row-span-2 ${
                 cardDragOver
                   ? "border-[var(--accent-primary)] bg-[var(--accent-soft)]"
-                  : "border-indigo-500/15 bg-[#ededfe] dark:border-indigo-500/25 dark:bg-[#1a1b36]"
+                  : ""
               }`}
             >
               <div>
                 <div className="mb-3 flex items-center justify-between gap-2">
-                  <span className="inline-flex rounded-full bg-white/80 px-2.5 py-0.5 text-[11px] font-semibold text-[var(--accent-primary)] dark:bg-indigo-500/20 dark:text-indigo-300">
+                  <span className="inline-flex rounded-full bg-[var(--accent-soft)] px-2.5 py-0.5 text-[11px] font-semibold text-[var(--accent-primary)]">
                     Universal drop
                   </span>
 
-                  <div className="flex items-center gap-1 rounded-full border border-indigo-500/15 bg-white/70 p-0.5 text-[10px] font-medium dark:bg-[#121328]">
+                  <div className="flex items-center gap-1 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-0.5 text-[10px] font-medium">
                     {(["pdf", "image", "json"] as const).map((sampleKey) => (
                       <button
                         key={sampleKey}
@@ -380,7 +390,7 @@ export function Dashboard() {
                         className={`rounded-full px-2 py-0.5 uppercase transition-colors ${
                           detected.isSample &&
                           detected.name === SAMPLE_PREVIEWS[sampleKey].name
-                            ? "bg-[var(--accent-primary)] text-white"
+                            ? "bg-[var(--accent-primary)] text-[var(--accent-contrast)]"
                             : "text-[var(--text-muted)] hover:text-[var(--text-primary)]"
                         }`}
                       >
@@ -414,7 +424,7 @@ export function Dashboard() {
                 <button
                   type="button"
                   onClick={() => dropInputRef.current?.click()}
-                  className="flex w-full flex-col items-center justify-center gap-2.5 rounded-2xl border-2 border-dashed border-indigo-500/20 bg-white/80 px-4 py-10 text-center transition-colors hover:border-[var(--accent-primary)] dark:border-indigo-400/20 dark:bg-[#222340]/80"
+                  className="flex w-full flex-col items-center justify-center gap-2.5 rounded-2xl border-2 border-dashed border-[var(--border-strong)] bg-[var(--bg-canvas)] px-4 py-10 text-center transition-colors hover:border-[var(--accent-primary)]"
                 >
                   <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[var(--accent-soft)] text-[var(--accent-primary)]">
                     <Upload className="h-5 w-5" aria-hidden="true" />
@@ -431,15 +441,15 @@ export function Dashboard() {
               {/* Bottom Detected File & Suggested Tools Bar */}
               <div>
                 {cardDropError && (
-                  <div className="mb-2 flex items-center gap-2 rounded-xl border border-amber-500/30 bg-amber-500/10 px-3 py-2 text-xs text-[var(--text-primary)]">
-                    <AlertCircle className="h-3.5 w-3.5 shrink-0 text-amber-500" aria-hidden="true" />
+                  <div className="mb-2 flex items-center gap-2 rounded-xl border border-[var(--warning)] bg-[var(--warning-soft)] px-3 py-2 text-xs text-[var(--text-primary)]">
+                    <AlertCircle className="h-3.5 w-3.5 shrink-0 text-[var(--warning)]" aria-hidden="true" />
                     <span>{cardDropError}</span>
                   </div>
                 )}
 
-                <div className="rounded-xl border border-[var(--border-subtle)] bg-white/85 p-3 dark:bg-[#141528]/90">
+                <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-3">
                   <div className="flex items-center gap-2 text-xs">
-                    <Check className="h-3.5 w-3.5 shrink-0 text-emerald-500" aria-hidden="true" />
+                    <Check className="h-3.5 w-3.5 shrink-0 text-[var(--success)]" aria-hidden="true" />
                     <span className="font-mono font-semibold text-[var(--text-primary)]">
                       {detected.name}
                     </span>
@@ -472,9 +482,7 @@ export function Dashboard() {
                 recordRecent("json-formatter");
                 router.push("/json-formatter");
               }}
-              className={`bento-card flex cursor-pointer flex-col justify-between p-4 ${
-                isFiltered ? "" : "md:col-span-6 lg:col-span-6"
-              }`}
+              className="bento-card flex cursor-pointer flex-col justify-between p-4 md:col-span-6 lg:col-span-6"
             >
               <div>
                 <div className="mb-3 flex items-center justify-between">
@@ -492,7 +500,7 @@ export function Dashboard() {
                     />
                     <span>JSON Formatter</span>
                   </Link>
-                  <span className="font-mono text-[11px] font-medium text-emerald-600 dark:text-emerald-400">
+                  <span className="font-mono text-[11px] font-medium text-[var(--success)]">
                     valid
                   </span>
                 </div>
@@ -508,7 +516,7 @@ export function Dashboard() {
                   >
                     {copiedJson ? (
                       <>
-                        <Check className="h-3 w-3 text-emerald-500" aria-hidden="true" />
+                        <Check className="h-3 w-3 text-[var(--success)]" aria-hidden="true" />
                         <span>Copied</span>
                       </>
                     ) : (
@@ -545,9 +553,7 @@ export function Dashboard() {
                 recordRecent("link-to-qr-generator");
                 router.push("/link-to-qr-generator");
               }}
-              className={`bento-card flex cursor-pointer flex-col justify-between p-4 ${
-                isFiltered ? "" : "md:col-span-3 lg:col-span-3"
-              }`}
+              className="bento-card flex cursor-pointer flex-col justify-between p-4 md:col-span-3 lg:col-span-3"
             >
               <div className="mb-2.5 flex items-center justify-between">
                 <Link
@@ -569,7 +575,7 @@ export function Dashboard() {
                 </span>
               </div>
 
-              <div className="my-1 flex items-center justify-center rounded-xl bg-white p-2.5 shadow-xs">
+              <div className="my-1 flex items-center justify-center rounded-xl border border-[var(--border-subtle)] bg-[var(--output-paper)] p-2.5 shadow-xs">
                 <canvas ref={setQrCanvasEl} className="block h-24 w-24" />
               </div>
 
@@ -580,7 +586,7 @@ export function Dashboard() {
                   value={qrUrl}
                   onChange={(e) => setQrUrl(e.target.value)}
                   aria-label="QR destination URL"
-                  className="w-full rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-2.5 py-1.5 font-mono text-[11px] text-[var(--text-primary)] focus:border-[var(--accent-primary)] focus:outline-none"
+                  className="w-full rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-2.5 py-1.5 font-mono text-[11px] text-[var(--text-primary)] focus:border-[var(--accent-primary)]"
                 />
               </div>
             </section>
@@ -593,9 +599,7 @@ export function Dashboard() {
                 recordRecent("color-picker");
                 router.push("/color-picker");
               }}
-              className={`bento-card flex cursor-pointer flex-col justify-between p-4 ${
-                isFiltered ? "" : "md:col-span-3 lg:col-span-3"
-              }`}
+              className="bento-card flex cursor-pointer flex-col justify-between p-4 md:col-span-3 lg:col-span-3"
             >
               <div className="mb-2.5 flex items-center justify-between">
                 <Link
@@ -622,7 +626,7 @@ export function Dashboard() {
                 className="relative flex h-24 w-full items-end rounded-xl p-2.5"
                 style={{ backgroundColor: colorHex }}
               >
-                <label className="cursor-pointer rounded-full bg-white/95 px-2.5 py-0.5 font-mono text-[11px] font-semibold text-zinc-900 shadow-xs">
+                <label className="cursor-pointer rounded-full bg-[var(--output-paper)] px-2.5 py-0.5 font-mono text-[11px] font-semibold text-[var(--output-ink)] shadow-xs">
                   {colorHex.toUpperCase()}
                   <input
                     type="color"
@@ -663,9 +667,7 @@ export function Dashboard() {
                 recordRecent("image-converter");
                 router.push("/image-converter");
               }}
-              className={`bento-card flex cursor-pointer flex-col justify-between p-4 ${
-                isFiltered ? "" : "md:col-span-6 lg:col-span-5"
-              }`}
+              className={`bento-card flex cursor-pointer flex-col justify-between p-4 md:col-span-6 ${isFiltered ? "lg:col-span-6" : "lg:col-span-5"}`}
             >
               <div>
                 <div className="mb-3 flex items-center justify-between">
@@ -691,28 +693,32 @@ export function Dashboard() {
                 {/* Split Before / After Preview */}
                 <div className="relative h-28 w-full overflow-hidden rounded-xl border border-[var(--border-subtle)]">
                   <div
-                    className="absolute inset-0 flex items-center justify-center bg-zinc-200 dark:bg-[#1a222d]"
+                    className="absolute inset-0 flex items-center justify-center bg-[var(--bg-canvas)]"
                     style={{
                       backgroundImage:
-                        "linear-gradient(45deg, rgba(120,120,140,0.16) 25%, transparent 25%), linear-gradient(-45deg, rgba(120,120,140,0.16) 25%, transparent 25%), linear-gradient(45deg, transparent 75%, rgba(120,120,140,0.16) 75%), linear-gradient(-45deg, transparent 75%, rgba(120,120,140,0.16) 75%)",
+                        "linear-gradient(45deg, var(--border-subtle) 25%, transparent 25%), linear-gradient(-45deg, var(--border-subtle) 25%, transparent 25%), linear-gradient(45deg, transparent 75%, var(--border-subtle) 75%), linear-gradient(-45deg, transparent 75%, var(--border-subtle) 75%)",
                       backgroundSize: "14px 14px",
                       backgroundPosition: "0 0, 0 7px, 7px -7px, -7px 0",
                     }}
                   >
-                    <div className="h-14 w-14 rounded-full bg-amber-500 shadow" />
+                    <div className="h-14 w-14 rounded-full bg-[var(--tone-data)] shadow" />
                   </div>
 
                   <div
-                    className="absolute inset-y-0 left-0 overflow-hidden bg-gradient-to-br from-indigo-100 via-purple-100 to-rose-100 dark:from-[#212b42] dark:via-[#2c2538] dark:to-[#3b2632]"
-                    style={{ width: `${splitPos}%` }}
+                    className="absolute inset-y-0 left-0 overflow-hidden"
+                    style={{
+                      width: `${splitPos}%`,
+                      background:
+                        "linear-gradient(135deg, color-mix(in srgb, var(--tone-business) 24%, var(--bg-card)), color-mix(in srgb, var(--tone-image) 24%, var(--bg-card)))",
+                    }}
                   >
                     <div className="flex h-full w-full items-center justify-center">
-                      <div className="h-14 w-14 rounded-full bg-amber-500" />
+                      <div className="h-14 w-14 rounded-full bg-[var(--tone-data)]" />
                     </div>
                   </div>
 
                   <div
-                    className="absolute inset-y-0 w-0.5 bg-zinc-900/60 dark:bg-white/80"
+                    className="absolute inset-y-0 w-0.5 bg-[var(--text-primary)]"
                     style={{ left: `${splitPos}%` }}
                   />
                 </div>
@@ -732,7 +738,7 @@ export function Dashboard() {
                   aria-label="Split comparison slider"
                   className="mx-2 h-1 w-20 cursor-pointer accent-[var(--accent-primary)]"
                 />
-                <span className="font-medium text-emerald-600 dark:text-emerald-400">
+                <span className="font-medium text-[var(--success)]">
                   Converted · 0.9 MB
                 </span>
               </div>
@@ -746,9 +752,7 @@ export function Dashboard() {
                 recordRecent("compress-pdf");
                 router.push("/compress-pdf");
               }}
-              className={`bento-card flex cursor-pointer flex-col justify-between p-4 ${
-                isFiltered ? "" : "md:col-span-3 lg:col-span-4"
-              }`}
+              className="bento-card flex cursor-pointer flex-col justify-between p-4 md:col-span-3 lg:col-span-4"
             >
               <div>
                 <div className="mb-3 flex items-center justify-between">
@@ -766,7 +770,7 @@ export function Dashboard() {
                     />
                     <span>PDF Compressor</span>
                   </Link>
-                  <span className="font-mono text-[10px] font-medium text-emerald-600 dark:text-emerald-400">
+                  <span className="font-mono text-[10px] font-medium text-[var(--success)]">
                     ready
                   </span>
                 </div>
@@ -784,7 +788,7 @@ export function Dashboard() {
 
                 <div className="flex items-center justify-between font-mono text-[11px]">
                   <span className="text-[var(--text-muted)] line-through">4.2 MB</span>
-                  <span className="font-semibold text-emerald-600 dark:text-emerald-400">
+                  <span className="font-semibold text-[var(--success)]">
                     1.6 MB
                   </span>
                 </div>
@@ -792,7 +796,7 @@ export function Dashboard() {
 
               <button
                 type="button"
-                className="mt-4 w-full rounded-xl bg-[var(--accent-primary)] py-2 text-xs font-semibold text-white transition hover:bg-[var(--accent-primary-hover)]"
+                className="mt-4 w-full rounded-xl bg-[var(--accent-primary)] py-2 text-xs font-semibold text-[var(--accent-contrast)] transition hover:bg-[var(--accent-primary-hover)]"
               >
                 Compress PDF
               </button>
@@ -806,9 +810,7 @@ export function Dashboard() {
                 recordRecent("lorem-ipsum-generator");
                 router.push("/lorem-ipsum-generator");
               }}
-              className={`bento-card flex cursor-pointer flex-col justify-between p-4 ${
-                isFiltered ? "" : "md:col-span-3 lg:col-span-3"
-              }`}
+              className={`bento-card flex cursor-pointer flex-col justify-between p-4 md:col-span-3 ${isFiltered ? "lg:col-span-4" : "lg:col-span-3"}`}
             >
               <div>
                 <div className="mb-2.5 flex items-center justify-between">
@@ -844,7 +846,7 @@ export function Dashboard() {
                 >
                   {copiedLorem ? (
                     <>
-                      <Check className="h-3 w-3 text-emerald-500" aria-hidden="true" />
+                      <Check className="h-3 w-3 text-[var(--success)]" aria-hidden="true" />
                       <span>Copied</span>
                     </>
                   ) : (
@@ -865,29 +867,30 @@ export function Dashboard() {
                 key={tool.slug}
                 href={`/${tool.slug}`}
                 onClick={() => recordRecent(tool.slug)}
-                className="bento-card flex flex-col justify-between p-4"
+                className={`category-tool-card group bento-card relative flex flex-col justify-between overflow-hidden p-5 ${index === 0 ? "category-tool-featured md:col-span-6 lg:col-span-6 lg:row-span-2" : index % 4 === 2 ? "md:col-span-3 lg:col-span-6" : "md:col-span-3 lg:col-span-3"}`}
               >
                 <div>
-                  <div className="mb-2.5 flex items-center justify-between gap-2">
-                    <span className="flex items-center gap-2 text-xs font-semibold text-[var(--text-primary)]">
-                      <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-[var(--accent-soft)] text-[var(--accent-primary)]">
-                        <ToolIcon name={tool.iconName} className="h-4 w-4" />
-                      </span>
-                      <span>{tool.name}</span>
+                  <div className={`category-tool-art ${index === 0 ? "category-tool-art-featured" : ""}`} aria-hidden="true">
+                    <span className="category-tool-art-icon">
+                      <ToolIcon name={tool.iconName} className={index === 0 ? "h-8 w-8" : "h-5 w-5"} />
                     </span>
-                    {index === 0 && (
-                      <span className="rounded-full bg-[var(--accent-soft)] px-2 py-0.5 font-mono text-[10px] font-semibold text-[var(--accent-primary)]">
-                        Anchor Tool
-                      </span>
+                    {index === 0 ? (
+                      <span className="category-tool-art-caption">A little more done, in a click</span>
+                    ) : (
+                      <Sparkles className="category-tool-art-spark h-4 w-4" aria-hidden="true" />
                     )}
                   </div>
-                  <p className="text-xs leading-relaxed text-[var(--text-secondary)]">
-                    {tool.shortDesc}
-                  </p>
+                  <div className="mb-2 flex items-center gap-2">
+                    <span className="text-base font-semibold tracking-tight text-[var(--text-primary)]">{tool.name}</span>
+                    {index === 0 && <span className="rounded-full bg-[var(--accent-soft)] px-2 py-0.5 text-[10px] font-semibold text-[var(--accent-primary)]">Featured</span>}
+                  </div>
+                  <p className="max-w-sm text-sm leading-relaxed text-[var(--text-secondary)]">{tool.shortDesc}</p>
                 </div>
-                <div className="mt-4 flex items-center justify-between border-t border-[var(--border-subtle)] pt-2.5 text-[11px] font-medium text-[var(--accent-primary)]">
+                <div className="mt-6 flex items-center justify-between border-t border-[var(--border-subtle)] pt-3 text-xs font-medium text-[var(--accent-primary)]">
                   <span>Open tool</span>
-                  <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                  <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[var(--accent-soft)] transition-transform group-hover:translate-x-0.5">
+                    <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                  </span>
                 </div>
               </Link>
             ))}
@@ -904,7 +907,7 @@ export function Dashboard() {
               <button
                 type="button"
                 onClick={() => setActiveCategory("all")}
-                className="mt-4 rounded-lg bg-[var(--accent-primary)] px-3.5 py-1.5 text-xs font-medium text-white hover:bg-[var(--accent-primary-hover)]"
+                className="mt-4 rounded-lg bg-[var(--accent-primary)] px-3.5 py-1.5 text-xs font-medium text-[var(--accent-contrast)] hover:bg-[var(--accent-primary-hover)]"
               >
                 View all tools
               </button>
@@ -942,7 +945,7 @@ export function Dashboard() {
                   onClick={() =>
                     setActiveCategory(isSelected ? "all" : cat)
                   }
-                  className={`flex items-center gap-3 rounded-2xl border p-3.5 text-left transition-all focus-visible:outline-2 focus-visible:outline-[var(--accent-primary)] ${
+                  className={`bento-card flex items-center gap-3 p-3.5 text-left transition-all focus-visible:outline-2 focus-visible:outline-[var(--accent-primary)] ${
                     meta.tileClass
                   } ${
                     isSelected

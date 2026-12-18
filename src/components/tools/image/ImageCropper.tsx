@@ -377,7 +377,7 @@ export function ImageCropper() {
       />
 
       {error && (
-        <p className="rounded-xl border border-red-500/30 bg-red-500/[0.06] px-3 py-2 text-xs text-red-500">
+        <p className="rounded-xl border border-[var(--danger)] bg-[var(--danger-soft)] px-3 py-2 text-xs text-[var(--danger)]">
           {error}
         </p>
       )}
@@ -432,7 +432,7 @@ export function ImageCropper() {
 
               {/* Dim everything outside the selection */}
               <div
-                className="pointer-events-none absolute bg-black/55"
+                className="pointer-events-none absolute bg-[var(--bg-overlay)]"
                 style={{
                   left: 0,
                   top: 0,
@@ -441,7 +441,7 @@ export function ImageCropper() {
                 }}
               />
               <div
-                className="pointer-events-none absolute bg-black/55"
+                className="pointer-events-none absolute bg-[var(--bg-overlay)]"
                 style={{
                   left: 0,
                   top: pct(crop.y, source.height),
@@ -450,7 +450,7 @@ export function ImageCropper() {
                 }}
               />
               <div
-                className="pointer-events-none absolute bg-black/55"
+                className="pointer-events-none absolute bg-[var(--bg-overlay)]"
                 style={{
                   left: pct(crop.x + crop.width, source.width),
                   top: pct(crop.y, source.height),
@@ -459,7 +459,7 @@ export function ImageCropper() {
                 }}
               />
               <div
-                className="pointer-events-none absolute bg-black/55"
+                className="pointer-events-none absolute bg-[var(--bg-overlay)]"
                 style={{
                   left: 0,
                   top: pct(crop.y + crop.height, source.height),
@@ -470,7 +470,7 @@ export function ImageCropper() {
 
               {/* Selection outline + rule-of-thirds guides */}
               <div
-                className="pointer-events-none absolute border-2 border-white shadow-[0_0_0_1px_rgba(0,0,0,0.45)]"
+                className="pointer-events-none absolute border-2 border-[var(--output-paper)] ring-1 ring-[var(--output-ink)]"
                 style={{
                   left: pct(crop.x, source.width),
                   top: pct(crop.y, source.height),
@@ -478,10 +478,10 @@ export function ImageCropper() {
                   height: pct(crop.height, source.height),
                 }}
               >
-                <div className="absolute inset-y-0 left-1/3 w-px bg-white/35" />
-                <div className="absolute inset-y-0 left-2/3 w-px bg-white/35" />
-                <div className="absolute inset-x-0 top-1/3 h-px bg-white/35" />
-                <div className="absolute inset-x-0 top-2/3 h-px bg-white/35" />
+                <div className="absolute inset-y-0 left-1/3 w-px bg-[var(--output-paper)]/35" />
+                <div className="absolute inset-y-0 left-2/3 w-px bg-[var(--output-paper)]/35" />
+                <div className="absolute inset-x-0 top-1/3 h-px bg-[var(--output-paper)]/35" />
+                <div className="absolute inset-x-0 top-2/3 h-px bg-[var(--output-paper)]/35" />
               </div>
 
               {(["nw", "ne", "sw", "se"] as const).map((handle) => {
@@ -491,7 +491,7 @@ export function ImageCropper() {
                   <div
                     key={handle}
                     data-handle={handle}
-                    className="absolute h-3 w-3 -translate-x-1/2 -translate-y-1/2 rounded-sm border border-zinc-900/70 bg-white shadow"
+                    className="absolute h-3 w-3 -translate-x-1/2 -translate-y-1/2 rounded-sm border border-[var(--output-ink)] bg-[var(--output-paper)] shadow"
                     style={{
                       left: pct(
                         crop.x + (isWest ? 0 : crop.width),
@@ -524,7 +524,7 @@ export function ImageCropper() {
             <button
               type="button"
               onClick={clear}
-              className="text-xs font-medium text-[var(--text-secondary)] hover:text-red-500"
+              className="text-xs font-medium text-[var(--text-secondary)] hover:text-[var(--danger)]"
             >
               Remove image
             </button>
@@ -599,7 +599,7 @@ export function ImageCropper() {
               type="button"
               onClick={() => void exportCrop()}
               disabled={busy}
-              className="inline-flex items-center gap-1.5 rounded-xl bg-[var(--accent-primary)] px-3.5 py-2 text-xs font-medium text-white hover:bg-[var(--accent-primary-hover)] disabled:opacity-60"
+              className="inline-flex items-center gap-1.5 rounded-xl bg-[var(--accent-primary)] px-3.5 py-2 text-xs font-medium text-[var(--accent-contrast)] hover:bg-[var(--accent-primary-hover)] disabled:opacity-60"
             >
               <Crop className="h-3.5 w-3.5" aria-hidden="true" />
               <span>{busy ? "Cropping…" : "Crop & preview"}</span>

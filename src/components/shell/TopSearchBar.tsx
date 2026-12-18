@@ -237,7 +237,7 @@ export function TopSearchBar({ onOpenSpotlight }: TopSearchBarProps) {
           }}
           placeholder="Search tools, paste text or a URL, or drop a file anywhere"
           aria-label="Search tools, paste text, or drop a file"
-          className="min-w-0 flex-1 bg-transparent text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:outline-none"
+          className="min-w-0 flex-1 bg-transparent text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)]"
         />
 
         {query && (
@@ -332,7 +332,7 @@ export function TopSearchBar({ onOpenSpotlight }: TopSearchBarProps) {
       {/* Works offline badge beside the search bar */}
       <div className="hidden h-11 shrink-0 items-center gap-2 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-card)] px-4 text-xs font-medium text-[var(--text-secondary)] sm:inline-flex sm:h-12">
         <span
-          className="h-2 w-2 rounded-full bg-emerald-500"
+          className="h-2 w-2 rounded-full bg-[var(--success)]"
           aria-hidden="true"
         />
         <span>Works offline</span>
@@ -341,9 +341,9 @@ export function TopSearchBar({ onOpenSpotlight }: TopSearchBarProps) {
       {dropError && (
         <div
           role="status"
-          className="absolute left-0 top-[calc(100%+6px)] z-40 flex items-center gap-2 rounded-lg border border-amber-500/30 bg-[var(--bg-card)] px-3 py-2 text-xs text-[var(--text-primary)] shadow-md"
+          className="absolute left-0 top-[calc(100%+6px)] z-40 flex items-center gap-2 rounded-lg border border-[var(--warning)] bg-[var(--bg-card)] px-3 py-2 text-xs text-[var(--text-primary)] shadow-md"
         >
-          <AlertCircle className="h-3.5 w-3.5 text-amber-500" aria-hidden="true" />
+          <AlertCircle className="h-3.5 w-3.5 text-[var(--warning)]" aria-hidden="true" />
           <span>{dropError}</span>
           <button
             type="button"

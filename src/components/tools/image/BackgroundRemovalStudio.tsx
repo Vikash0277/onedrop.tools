@@ -332,7 +332,7 @@ export function BackgroundRemovalStudio({
       />
 
       {error && (
-        <p className="rounded-xl border border-red-500/30 bg-red-500/[0.06] px-3 py-2 text-xs text-red-500">
+        <p className="rounded-xl border border-[var(--danger)] bg-[var(--danger-soft)] px-3 py-2 text-xs text-[var(--danger)]">
           {error}
         </p>
       )}
@@ -625,7 +625,7 @@ export function BackgroundRemovalStudio({
                 type="button"
                 onClick={download}
                 disabled={!result || processing}
-                className="inline-flex w-full items-center justify-center gap-1.5 rounded-xl bg-[var(--accent-primary)] px-3.5 py-2 text-xs font-medium text-white hover:bg-[var(--accent-primary-hover)] disabled:cursor-not-allowed disabled:opacity-50"
+                className="inline-flex w-full items-center justify-center gap-1.5 rounded-xl bg-[var(--accent-primary)] px-3.5 py-2 text-xs font-medium text-[var(--accent-contrast)] hover:bg-[var(--accent-primary-hover)] disabled:cursor-not-allowed disabled:opacity-50"
               >
                 <Download className="h-3.5 w-3.5" aria-hidden="true" />
                 <span>
@@ -640,7 +640,7 @@ export function BackgroundRemovalStudio({
               <button
                 type="button"
                 onClick={clear}
-                className="inline-flex w-full items-center justify-center gap-1.5 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card)] px-3 py-2 text-xs font-medium text-[var(--text-secondary)] hover:border-red-400 hover:text-red-500"
+                className="inline-flex w-full items-center justify-center gap-1.5 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card)] px-3 py-2 text-xs font-medium text-[var(--text-secondary)] hover:border-[var(--danger)] hover:text-[var(--danger)]"
               >
                 <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
                 <span>Clear image</span>

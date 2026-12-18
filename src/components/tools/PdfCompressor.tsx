@@ -138,7 +138,7 @@ export function PdfCompressor() {
         <button
           type="button"
           onClick={() => fileInputRef.current?.click()}
-          className="inline-flex items-center gap-2 rounded-xl bg-[var(--accent-primary)] px-4 py-2 text-xs font-medium text-white hover:bg-[var(--accent-primary-hover)]"
+          className="inline-flex items-center gap-2 rounded-xl bg-[var(--accent-primary)] px-4 py-2 text-xs font-medium text-[var(--accent-contrast)] hover:bg-[var(--accent-primary-hover)]"
         >
           <Upload className="h-4 w-4" aria-hidden="true" />
           <span>{queue.length ? "Select PDFs (Batch)" : "Select PDF(s)"}</span>
@@ -219,7 +219,7 @@ export function PdfCompressor() {
                       </div>
                     )}
                     {item.status === "error" && (
-                      <p className="text-xs text-red-500">{item.error}</p>
+                      <p className="text-xs text-[var(--danger)]">{item.error}</p>
                     )}
                   </div>
 
@@ -227,7 +227,7 @@ export function PdfCompressor() {
                     <button
                       type="button"
                       onClick={() => downloadItem(item)}
-                      className="inline-flex items-center gap-1.5 rounded-lg bg-[var(--accent-primary)] px-3.5 py-2 text-xs font-medium text-white hover:bg-[var(--accent-primary-hover)]"
+                      className="inline-flex items-center gap-1.5 rounded-lg bg-[var(--accent-primary)] px-3.5 py-2 text-xs font-medium text-[var(--accent-contrast)] hover:bg-[var(--accent-primary-hover)]"
                     >
                       <Download className="h-3.5 w-3.5" aria-hidden="true" />
                       <span>Download PDF</span>

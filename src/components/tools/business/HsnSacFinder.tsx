@@ -44,7 +44,7 @@ export function HsnSacFinder() {
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Search by code (998314, 8471) or keyword (software, laptop, apparel)..."
             aria-label="Search HSN or SAC codes"
-            className="w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] py-2.5 pl-10 pr-4 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:border-[var(--accent-primary)] focus:outline-none"
+            className="w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] py-2.5 pl-10 pr-4 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:border-[var(--accent-primary)]"
           />
         </div>
 
@@ -56,7 +56,7 @@ export function HsnSacFinder() {
               onClick={() => setTypeFilter(t)}
               className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors ${
                 typeFilter === t
-                  ? "bg-[var(--accent-primary)] text-white"
+                  ? "bg-[var(--accent-primary)] text-[var(--accent-contrast)]"
                   : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
               }`}
             >
@@ -114,7 +114,7 @@ export function HsnSacFinder() {
                   <span className="rounded bg-[var(--accent-soft)] px-2 py-0.5 font-mono text-[10px] font-semibold text-[var(--accent-primary)]">
                     {entry.type}
                   </span>
-                  <span className="rounded border border-[var(--border-subtle)] bg-[var(--bg-card)] px-2 py-0.5 font-mono text-[10px] font-semibold text-emerald-600 dark:text-emerald-400">
+                  <span className="rounded border border-[var(--border-subtle)] bg-[var(--bg-card)] px-2 py-0.5 font-mono text-[10px] font-semibold text-[var(--success)]">
                     {entry.gstRate}% GST
                   </span>
                   <span className="text-xs font-medium text-[var(--text-muted)]">
@@ -133,7 +133,7 @@ export function HsnSacFinder() {
               >
                 {copiedCode === entry.code ? (
                   <>
-                    <Check className="h-3.5 w-3.5 text-emerald-500" aria-hidden="true" />
+                    <Check className="h-3.5 w-3.5 text-[var(--success)]" aria-hidden="true" />
                     <span>Copied</span>
                   </>
                 ) : (

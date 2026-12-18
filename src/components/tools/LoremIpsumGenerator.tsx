@@ -123,7 +123,7 @@ export function LoremIpsumGenerator() {
           <button
             type="button"
             onClick={handleCopy}
-            className="inline-flex items-center gap-1.5 rounded-lg bg-[var(--accent-primary)] px-3.5 py-2 text-xs font-medium text-white hover:bg-[var(--accent-primary-hover)]"
+            className="inline-flex items-center gap-1.5 rounded-lg bg-[var(--accent-primary)] px-3.5 py-2 text-xs font-medium text-[var(--accent-contrast)] hover:bg-[var(--accent-primary-hover)]"
           >
             {copied ? (
               <Check className="h-3.5 w-3.5" aria-hidden="true" />
@@ -140,7 +140,7 @@ export function LoremIpsumGenerator() {
         value={output}
         rows={11}
         aria-label="Generated Lorem Ipsum text"
-        className="w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-4 text-sm leading-relaxed text-[var(--text-primary)] focus:outline-none"
+        className="w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-4 text-sm leading-relaxed text-[var(--text-primary)]"
       />
     </div>
   );

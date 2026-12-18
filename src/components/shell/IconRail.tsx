@@ -9,7 +9,6 @@ import {
   ShieldCheck,
   PanelLeftClose,
   PanelLeftOpen,
-  Droplet,
   Briefcase,
   FileText,
   Image as ImageIcon,
@@ -27,6 +26,7 @@ import {
 } from "@/config/tools";
 import { useLocalStorage } from "@/hooks/useLocalStorage";
 import { ThemeToggle } from "@/components/ui/ThemeToggle";
+import { OneDropSketchMark } from "@/components/ui/OneDropSketchMark";
 
 export type CategoryFilter = ToolCategory | "all";
 
@@ -81,35 +81,48 @@ export function IconRail({
     <aside
       aria-label="Primary Navigation"
       className={`sticky top-0 flex h-screen shrink-0 flex-col justify-between border-r border-[var(--border-subtle)] bg-[var(--bg-rail)] py-4 transition-[width] duration-200 ${
-        expanded ? "w-56 px-3" : "w-14 items-center px-2"
+        expanded
+          ? "w-56 px-3 max-md:w-14 max-md:items-center max-md:px-2"
+          : "w-14 items-center px-2"
       }`}
     >
-      <div className="flex w-full flex-col gap-3 overflow-y-auto overflow-x-hidden pr-0.5">
+      <div className="flex w-full flex-col gap-3 overflow-y-auto overflow-x-hidden pr-0.5 max-md:items-center max-md:pr-0">
         {/* Top Brand + Collapse Toggle */}
         <div
           className={`mb-1 flex items-center ${
-            expanded ? "justify-between px-1" : "justify-center"
+            expanded
+              ? "justify-between px-1 max-md:justify-center max-md:px-0"
+              : "justify-center"
           }`}
         >
           {expanded && (
             <Link
               href="/"
               onClick={(e) => handleCategoryClick(e, "all")}
-              className="flex items-center gap-2 text-sm font-bold tracking-tight text-[var(--text-primary)]"
+              className="hidden items-center gap-1.5 text-sm font-bold tracking-tight text-[var(--text-primary)] md:flex"
             >
-              <span className="flex h-6 w-6 items-center justify-center rounded-lg bg-[var(--accent-primary)] text-white">
-                <Droplet className="h-3.5 w-3.5 fill-current" aria-hidden="true" />
+              <span className="flex h-7 w-7 items-center justify-center overflow-hidden rounded-[10px] shadow-sm">
+                <OneDropSketchMark className="h-full w-full" />
               </span>
               <span>OneDrop</span>
             </Link>
           )}
+
+          <Link
+            href="/"
+            onClick={(e) => handleCategoryClick(e, "all")}
+            aria-label="OneDrop home"
+            className="flex h-7 w-7 items-center justify-center overflow-hidden rounded-[10px] shadow-sm md:hidden"
+          >
+            <OneDropSketchMark className="h-full w-full" />
+          </Link>
 
           <button
             type="button"
             onClick={onToggleExpand}
             aria-label={expanded ? "Collapse sidebar" : "Expand sidebar"}
             title={expanded ? "Collapse sidebar" : "Expand sidebar"}
-            className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg text-[var(--text-muted)] hover:bg-[var(--bg-card-hover)] hover:text-[var(--text-primary)] focus-visible:outline-2 focus-visible:outline-[var(--accent-primary)]"
+            className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg text-[var(--text-muted)] hover:bg-[var(--bg-card-hover)] hover:text-[var(--text-primary)] focus-visible:outline-2 focus-visible:outline-[var(--accent-primary)] max-md:hidden"
           >
             {expanded ? (
               <PanelLeftClose className="h-4 w-4" aria-hidden="true" />
@@ -129,10 +142,10 @@ export function IconRail({
               isHome && activeCategory === "all"
                 ? "bg-[var(--accent-soft)] text-[var(--accent-primary)]"
                 : "text-[var(--text-secondary)] hover:bg-[var(--bg-card-hover)] hover:text-[var(--text-primary)]"
-            } ${expanded ? "justify-start" : "justify-center"}`}
+            } ${expanded ? "justify-start" : "justify-center"} max-md:justify-center`}
           >
             <LayoutGrid className="h-4 w-4 shrink-0" aria-hidden="true" />
-            {expanded && <span className="truncate">All tools</span>}
+            {expanded && <span className="truncate max-md:hidden">All tools</span>}
           </Link>
 
           {/* Favorites */}
@@ -143,14 +156,14 @@ export function IconRail({
               pathname === "/favorites"
                 ? "bg-[var(--accent-soft)] text-[var(--accent-primary)]"
                 : "text-[var(--text-secondary)] hover:bg-[var(--bg-card-hover)] hover:text-[var(--text-primary)]"
-            } ${expanded ? "justify-between" : "justify-center"}`}
+            } ${expanded ? "justify-between" : "justify-center"} max-md:justify-center`}
           >
             <span className="flex items-center gap-2.5">
               <Star className="h-4 w-4 shrink-0" aria-hidden="true" />
-              {expanded && <span>Favorites</span>}
+              {expanded && <span className="max-md:hidden">Favorites</span>}
             </span>
             {expanded && pinnedCount > 0 && (
-              <span className="font-mono text-[10px] text-[var(--text-muted)]">
+              <span className="font-mono text-[10px] text-[var(--text-muted)] max-md:hidden">
                 {pinnedCount}
               </span>
             )}
@@ -164,14 +177,14 @@ export function IconRail({
               pathname === "/recent"
                 ? "bg-[var(--accent-soft)] text-[var(--accent-primary)]"
                 : "text-[var(--text-secondary)] hover:bg-[var(--bg-card-hover)] hover:text-[var(--text-primary)]"
-            } ${expanded ? "justify-between" : "justify-center"}`}
+            } ${expanded ? "justify-between" : "justify-center"} max-md:justify-center`}
           >
             <span className="flex items-center gap-2.5">
               <Clock className="h-4 w-4 shrink-0" aria-hidden="true" />
-              {expanded && <span>Recent</span>}
+              {expanded && <span className="max-md:hidden">Recent</span>}
             </span>
             {expanded && recentCount > 0 && (
-              <span className="font-mono text-[10px] text-[var(--text-muted)]">
+              <span className="font-mono text-[10px] text-[var(--text-muted)] max-md:hidden">
                 {recentCount}
               </span>
             )}
@@ -184,7 +197,7 @@ export function IconRail({
           aria-label="Tool categories"
         >
           {expanded && (
-            <div className="mb-1 px-2.5 text-[10px] font-semibold uppercase tracking-wider text-[var(--text-muted)]">
+            <div className="mb-1 px-2.5 text-[10px] font-semibold uppercase tracking-wider text-[var(--text-muted)] max-md:hidden">
               Categories
             </div>
           )}
@@ -204,11 +217,11 @@ export function IconRail({
                   isActive
                     ? "bg-[var(--accent-soft)] text-[var(--accent-primary)]"
                     : "text-[var(--text-secondary)] hover:bg-[var(--bg-card-hover)] hover:text-[var(--text-primary)]"
-                } ${expanded ? "justify-start" : "justify-center"}`}
+                } ${expanded ? "justify-start" : "justify-center"} max-md:justify-center`}
               >
                 <CatIcon className="h-3.5 w-3.5 shrink-0 text-[var(--text-muted)]" aria-hidden="true" />
                 {expanded && (
-                  <span className="flex flex-1 items-center justify-between gap-2 truncate">
+                  <span className="flex flex-1 items-center justify-between gap-2 truncate max-md:hidden">
                     <span className="truncate">{meta.label}</span>
                     <span className="shrink-0 font-mono text-[10px] text-[var(--text-muted)]">
                       {count}
@@ -221,10 +234,10 @@ export function IconRail({
         </nav>
       </div>
 
-      {/* Bottom Privacy Badge + Light/Dark Switch */}
+      {/* Bottom Privacy Badge + Theme Switcher */}
       <div className="flex w-full flex-col gap-2.5 pt-3">
-        {expanded ? (
-          <div className="flex items-center justify-between gap-2 rounded-xl border border-emerald-500/20 bg-emerald-500/[0.08] px-2.5 py-2 text-[11px] text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-400">
+        {expanded && (
+          <div className="flex items-center justify-between gap-2 rounded-xl border border-[var(--success)] bg-[var(--success-soft)] px-2.5 py-2 text-[11px] text-[var(--success)] max-md:hidden">
             <span className="flex items-center gap-1.5 leading-tight">
               <ShieldCheck className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
               <span>Processed on your device</span>
@@ -233,14 +246,13 @@ export function IconRail({
               0 B up
             </span>
           </div>
-        ) : (
-          <div
-            title="Processed on your device · 0 B up"
-            className="flex h-8 w-full items-center justify-center rounded-lg text-emerald-500"
-          >
-            <ShieldCheck className="h-4 w-4" aria-hidden="true" />
-          </div>
         )}
+        <div
+          title="Processed on your device · 0 B up"
+          className={`${expanded ? "hidden max-md:flex" : "flex"} h-8 w-full items-center justify-center rounded-lg text-[var(--success)]`}
+        >
+          <ShieldCheck className="h-4 w-4" aria-hidden="true" />
+        </div>
 
         <ThemeToggle expanded={expanded} />
       </div>

@@ -117,7 +117,7 @@ export function ColorPicker() {
             value={hexInput}
             onChange={(e) => setHexInput(e.target.value)}
             placeholder="#2563eb"
-            className="w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-3 py-2 font-mono text-sm text-[var(--text-primary)] focus:border-[var(--accent-primary)] focus:outline-none"
+            className="w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-3 py-2 font-mono text-sm text-[var(--text-primary)] focus:border-[var(--accent-primary)]"
           />
         </div>
       </div>
@@ -172,7 +172,7 @@ export function ColorPicker() {
               </div>
             </div>
             {copiedKey === f.key ? (
-              <Check className="h-4 w-4 text-emerald-500" aria-hidden="true" />
+              <Check className="h-4 w-4 text-[var(--success)]" aria-hidden="true" />
             ) : (
               <Copy className="h-4 w-4 text-[var(--text-muted)]" aria-hidden="true" />
             )}

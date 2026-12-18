@@ -267,7 +267,7 @@ export function SpotlightModal({ open, onClose }: SpotlightModalProps) {
       role="dialog"
       aria-modal="true"
       aria-label="Command palette"
-      className="fixed inset-0 z-50 flex items-start justify-center bg-black/50 px-4 pt-[12vh] backdrop-blur-xs"
+      className="fixed inset-0 z-50 flex items-start justify-center bg-[var(--bg-overlay)] px-4 pt-[12vh] backdrop-blur-xs"
       onClick={onClose}
     >
       <div
@@ -287,7 +287,7 @@ export function SpotlightModal({ open, onClose }: SpotlightModalProps) {
             }}
             placeholder="Jump to tool, run action, or paste URL / JSON..."
             aria-label="Command palette search"
-            className="w-full bg-transparent text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:outline-none"
+            className="w-full bg-transparent text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)]"
           />
           <button
             type="button"

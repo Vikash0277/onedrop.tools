@@ -155,7 +155,7 @@ export function RotateFlipImage() {
       />
 
       {error && (
-        <p className="rounded-xl border border-red-500/30 bg-red-500/[0.06] px-3 py-2 text-xs text-red-500">
+        <p className="rounded-xl border border-[var(--danger)] bg-[var(--danger-soft)] px-3 py-2 text-xs text-[var(--danger)]">
           {error}
         </p>
       )}
@@ -176,7 +176,7 @@ export function RotateFlipImage() {
             <button
               type="button"
               onClick={clear}
-              className="text-xs font-medium text-[var(--text-secondary)] hover:text-red-500"
+              className="text-xs font-medium text-[var(--text-secondary)] hover:text-[var(--danger)]"
             >
               Remove image
             </button>
@@ -325,7 +325,7 @@ export function RotateFlipImage() {
               type="button"
               onClick={() => void exportImage()}
               disabled={busy}
-              className="inline-flex items-center gap-1.5 rounded-xl bg-[var(--accent-primary)] px-3.5 py-2 text-xs font-medium text-white hover:bg-[var(--accent-primary-hover)] disabled:opacity-60"
+              className="inline-flex items-center gap-1.5 rounded-xl bg-[var(--accent-primary)] px-3.5 py-2 text-xs font-medium text-[var(--accent-contrast)] hover:bg-[var(--accent-primary-hover)] disabled:opacity-60"
             >
               <RotateCw className="h-3.5 w-3.5" aria-hidden="true" />
               <span>{busy ? "Applying…" : "Apply & preview"}</span>

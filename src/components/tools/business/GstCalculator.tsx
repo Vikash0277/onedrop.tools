@@ -47,7 +47,7 @@ export function GstCalculator() {
             onClick={() => setMode("exclusive")}
             className={`rounded-lg px-3.5 py-1.5 text-xs font-semibold transition-colors ${
               mode === "exclusive"
-                ? "bg-[var(--accent-primary)] text-white"
+                ? "bg-[var(--accent-primary)] text-[var(--accent-contrast)]"
                 : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
             }`}
           >
@@ -58,7 +58,7 @@ export function GstCalculator() {
             onClick={() => setMode("inclusive")}
             className={`rounded-lg px-3.5 py-1.5 text-xs font-semibold transition-colors ${
               mode === "inclusive"
-                ? "bg-[var(--accent-primary)] text-white"
+                ? "bg-[var(--accent-primary)] text-[var(--accent-contrast)]"
                 : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
             }`}
           >
@@ -112,7 +112,7 @@ export function GstCalculator() {
             step="any"
             value={amountInput}
             onChange={(e) => setAmountInput(e.target.value)}
-            className="w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-4 py-3 font-mono text-lg font-semibold text-[var(--text-primary)] focus:border-[var(--accent-primary)] focus:outline-none"
+            className="w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-4 py-3 font-mono text-lg font-semibold text-[var(--text-primary)] focus:border-[var(--accent-primary)]"
           />
         </div>
 
@@ -143,7 +143,7 @@ export function GstCalculator() {
               value={rate}
               onChange={(e) => setRate(Math.max(0, Number(e.target.value)))}
               aria-label="Custom GST rate"
-              className="w-20 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-3 py-2.5 font-mono text-xs font-semibold text-[var(--text-primary)] focus:border-[var(--accent-primary)] focus:outline-none"
+              className="w-20 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-3 py-2.5 font-mono text-xs font-semibold text-[var(--text-primary)] focus:border-[var(--accent-primary)]"
             />
           </div>
         </div>
@@ -174,7 +174,7 @@ export function GstCalculator() {
 
         <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-4">
           <div className="text-xs text-[var(--text-muted)]">Gross Total</div>
-          <div className="mt-1 font-mono text-xl font-bold text-emerald-600 dark:text-emerald-400">
+          <div className="mt-1 font-mono text-xl font-bold text-[var(--success)]">
             {formatIndianCurrency(result.totalAmount)}
           </div>
         </div>
@@ -192,7 +192,7 @@ export function GstCalculator() {
         >
           {copied ? (
             <>
-              <Check className="h-3.5 w-3.5 text-emerald-500" aria-hidden="true" />
+              <Check className="h-3.5 w-3.5 text-[var(--success)]" aria-hidden="true" />
               <span>Copied</span>
             </>
           ) : (

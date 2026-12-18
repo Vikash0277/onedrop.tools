@@ -113,7 +113,7 @@ export function ImageToBase64() {
       />
 
       {error && (
-        <p className="rounded-xl border border-red-500/30 bg-red-500/[0.06] px-3 py-2 text-xs text-red-500">
+        <p className="rounded-xl border border-[var(--danger)] bg-[var(--danger-soft)] px-3 py-2 text-xs text-[var(--danger)]">
           {error}
         </p>
       )}
@@ -140,7 +140,7 @@ export function ImageToBase64() {
             <button
               type="button"
               onClick={clear}
-              className="text-xs font-medium text-[var(--text-secondary)] hover:text-red-500"
+              className="text-xs font-medium text-[var(--text-secondary)] hover:text-[var(--danger)]"
             >
               Clear
             </button>
@@ -177,7 +177,7 @@ export function ImageToBase64() {
                 >
                   {copied ? (
                     <>
-                      <Check className="h-3 w-3 text-emerald-500" aria-hidden="true" />
+                      <Check className="h-3 w-3 text-[var(--success)]" aria-hidden="true" />
                       <span>Copied</span>
                     </>
                   ) : (
@@ -204,7 +204,7 @@ export function ImageToBase64() {
               rows={8}
               spellCheck={false}
               aria-label="Base64 output"
-              className="w-full resize-y rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-card)] p-3 font-mono text-[11px] leading-relaxed text-[var(--text-primary)] focus:border-[var(--accent-primary)] focus:outline-none"
+              className="w-full resize-y rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-card)] p-3 font-mono text-[11px] leading-relaxed text-[var(--text-primary)] focus:border-[var(--accent-primary)]"
             />
           </div>
 

@@ -15,6 +15,7 @@ export function BarcodeLabelMaker() {
   const svgWidth = Math.max(240, encoded.totalWidth + padX * 2);
   const svgHeight = barHeight + 68;
 
+  // Exported SVG/PNG labels use fixed black-on-white print inks, not UI theme tokens.
   const downloadSvg = () => {
     const barsSvg = encoded.bars
       .map(
@@ -85,7 +86,7 @@ export function BarcodeLabelMaker() {
             type="text"
             value={code}
             onChange={(e) => setCode(e.target.value.toUpperCase())}
-            className="w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-3 py-2 font-mono text-sm text-[var(--text-primary)] focus:border-[var(--accent-primary)] focus:outline-none"
+            className="w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-3 py-2 font-mono text-sm text-[var(--text-primary)] focus:border-[var(--accent-primary)]"
           />
         </div>
 
@@ -97,7 +98,7 @@ export function BarcodeLabelMaker() {
             type="text"
             value={title}
             onChange={(e) => setTitle(e.target.value)}
-            className="w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-3 py-2 text-sm text-[var(--text-primary)] focus:border-[var(--accent-primary)] focus:outline-none"
+            className="w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-3 py-2 text-sm text-[var(--text-primary)] focus:border-[var(--accent-primary)]"
           />
         </div>
 
@@ -109,7 +110,7 @@ export function BarcodeLabelMaker() {
             type="text"
             value={price}
             onChange={(e) => setPrice(e.target.value)}
-            className="w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-3 py-2 text-sm text-[var(--text-primary)] focus:border-[var(--accent-primary)] focus:outline-none"
+            className="w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-3 py-2 text-sm text-[var(--text-primary)] focus:border-[var(--accent-primary)]"
           />
         </div>
 
@@ -129,8 +130,8 @@ export function BarcodeLabelMaker() {
       </div>
 
       {/* Live Label Preview */}
-      <div className="flex flex-col items-center justify-center rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-6">
-        <div className="overflow-x-auto rounded-xl bg-white p-4 shadow-sm">
+      <div className="flex min-w-0 flex-col items-center justify-center rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-6 max-sm:p-3">
+        <div className="max-w-full overflow-x-auto rounded-xl border border-[var(--border-subtle)] bg-[var(--output-paper)] p-4 shadow-sm">
           <svg
             width={svgWidth}
             height={svgHeight}
@@ -187,7 +188,7 @@ export function BarcodeLabelMaker() {
           <button
             type="button"
             onClick={downloadPng}
-            className="inline-flex items-center gap-2 rounded-xl bg-[var(--accent-primary)] px-4 py-2 text-xs font-semibold text-white transition hover:bg-[var(--accent-primary-hover)]"
+            className="inline-flex items-center gap-2 rounded-xl bg-[var(--accent-primary)] px-4 py-2 text-xs font-semibold text-[var(--accent-contrast)] transition hover:bg-[var(--accent-primary-hover)]"
           >
             <Download className="h-4 w-4" aria-hidden="true" />
             <span>Download PNG</span>

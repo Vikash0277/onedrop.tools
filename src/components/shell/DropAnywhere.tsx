@@ -135,7 +135,7 @@ export function DropAnywhere() {
       {isDragging && (
         <div
           aria-live="polite"
-          className="pointer-events-none fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-xs"
+          className="pointer-events-none fixed inset-0 z-50 flex items-center justify-center bg-[var(--bg-overlay)] backdrop-blur-xs"
         >
           <div className="flex flex-col items-center gap-3 rounded-2xl border-2 border-dashed border-[var(--accent-primary)] bg-[var(--bg-card)] px-8 py-7 text-center shadow-2xl">
             <UploadCloud
@@ -158,7 +158,7 @@ export function DropAnywhere() {
           className="fixed left-1/2 top-3 z-50 flex max-w-md -translate-x-1/2 items-start gap-2.5 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-card)] px-4 py-3 text-xs text-[var(--text-primary)] shadow-lg"
         >
           <AlertCircle
-            className="mt-0.5 h-4 w-4 shrink-0 text-amber-500"
+            className="mt-0.5 h-4 w-4 shrink-0 text-[var(--warning)]"
             aria-hidden="true"
           />
           <span>{notice}</span>

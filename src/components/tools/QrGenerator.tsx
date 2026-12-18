@@ -143,7 +143,7 @@ export function QrGenerator() {
             value={text}
             onChange={(e) => setText(e.target.value)}
             placeholder="https://example.com"
-            className="w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-3 font-mono text-xs text-[var(--text-primary)] focus:border-[var(--accent-primary)] focus:outline-none"
+            className="w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-3 font-mono text-xs text-[var(--text-primary)] focus:border-[var(--accent-primary)]"
           />
         </div>
 
@@ -222,7 +222,7 @@ export function QrGenerator() {
         </div>
 
         {error && (
-          <p role="alert" className="text-xs text-red-500">
+          <p role="alert" className="text-xs text-[var(--danger)]">
             {error}
           </p>
         )}
@@ -231,7 +231,7 @@ export function QrGenerator() {
           <button
             type="button"
             onClick={downloadPng}
-            className="inline-flex items-center gap-1.5 rounded-lg bg-[var(--accent-primary)] px-3.5 py-2 text-xs font-medium text-white hover:bg-[var(--accent-primary-hover)]"
+            className="inline-flex items-center gap-1.5 rounded-lg bg-[var(--accent-primary)] px-3.5 py-2 text-xs font-medium text-[var(--accent-contrast)] hover:bg-[var(--accent-primary-hover)]"
           >
             <Download className="h-3.5 w-3.5" aria-hidden="true" />
             <span>Download PNG</span>
@@ -250,7 +250,7 @@ export function QrGenerator() {
             className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-3.5 py-2 text-xs font-medium text-[var(--text-primary)] hover:border-[var(--border-strong)]"
           >
             {copied ? (
-              <Check className="h-3.5 w-3.5 text-emerald-500" aria-hidden="true" />
+              <Check className="h-3.5 w-3.5 text-[var(--success)]" aria-hidden="true" />
             ) : (
               <Copy className="h-3.5 w-3.5" aria-hidden="true" />
             )}

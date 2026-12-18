@@ -42,7 +42,7 @@ export function ReverseGstCalculator() {
             step="any"
             value={inclusiveInput}
             onChange={(e) => setInclusiveInput(e.target.value)}
-            className="w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-4 py-3 font-mono text-lg font-semibold text-[var(--text-primary)] focus:border-[var(--accent-primary)] focus:outline-none"
+            className="w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-4 py-3 font-mono text-lg font-semibold text-[var(--text-primary)] focus:border-[var(--accent-primary)]"
           />
         </div>
 
@@ -73,7 +73,7 @@ export function ReverseGstCalculator() {
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
         <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-4">
           <div className="text-xs text-[var(--text-muted)]">Pre-Tax Base Price</div>
-          <div className="mt-1 font-mono text-xl font-bold text-emerald-600 dark:text-emerald-400">
+          <div className="mt-1 font-mono text-xl font-bold text-[var(--success)]">
             {formatIndianCurrency(result.baseAmount)}
           </div>
           <button

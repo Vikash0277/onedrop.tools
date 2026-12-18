@@ -44,7 +44,7 @@ export function GstinChecker() {
           value={gstin}
           onChange={(e) => setGstin(e.target.value.toUpperCase())}
           placeholder="27AABCU9603R1ZM"
-          className="w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-4 py-3 font-mono text-lg font-bold tracking-wider text-[var(--text-primary)] uppercase focus:border-[var(--accent-primary)] focus:outline-none"
+          className="w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-4 py-3 font-mono text-lg font-bold tracking-wider text-[var(--text-primary)] uppercase focus:border-[var(--accent-primary)]"
         />
       </div>
 
@@ -52,8 +52,8 @@ export function GstinChecker() {
       <div
         className={`flex items-start gap-3 rounded-2xl border p-4 ${
           result.isValid
-            ? "border-emerald-500/25 bg-emerald-500/[0.08] text-emerald-700 dark:text-emerald-300"
-            : "border-red-500/25 bg-red-500/[0.08] text-red-700 dark:text-red-300"
+            ? "border-[var(--success)] bg-[var(--success-soft)] text-[var(--success)]"
+            : "border-[var(--danger)] bg-[var(--danger-soft)] text-[var(--danger)]"
         }`}
       >
         {result.isValid ? (
@@ -110,7 +110,7 @@ export function GstinChecker() {
           <div className="mt-1 font-mono text-sm font-bold text-[var(--text-primary)]">
             {result.actualCheckChar || "—"}
             {result.expectedCheckChar && !result.checksumValid && (
-              <span className="ml-1.5 text-xs text-amber-500">
+              <span className="ml-1.5 text-xs text-[var(--warning)]">
                 (expected {result.expectedCheckChar})
               </span>
             )}

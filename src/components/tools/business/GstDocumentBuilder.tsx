@@ -220,7 +220,7 @@ export function GstDocumentBuilder({ kind }: GstDocumentBuilderProps) {
             type="text"
             value={docNumber}
             onChange={(e) => setDocNumber(e.target.value)}
-            className="w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-3 py-2 font-mono text-sm text-[var(--text-primary)] focus:border-[var(--accent-primary)] focus:outline-none"
+            className="w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-3 py-2 font-mono text-sm text-[var(--text-primary)] focus:border-[var(--accent-primary)]"
           />
         </div>
         <div>
@@ -231,7 +231,7 @@ export function GstDocumentBuilder({ kind }: GstDocumentBuilderProps) {
             type="date"
             value={docDate}
             onChange={(e) => setDocDate(e.target.value)}
-            className="w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-3 py-2 font-mono text-sm text-[var(--text-primary)] focus:border-[var(--accent-primary)] focus:outline-none"
+            className="w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-3 py-2 font-mono text-sm text-[var(--text-primary)] focus:border-[var(--accent-primary)]"
           />
         </div>
         <div>
@@ -242,7 +242,7 @@ export function GstDocumentBuilder({ kind }: GstDocumentBuilderProps) {
             type="text"
             value={dueDateOrRef}
             onChange={(e) => setDueDateOrRef(e.target.value)}
-            className="w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-3 py-2 text-sm text-[var(--text-primary)] focus:border-[var(--accent-primary)] focus:outline-none"
+            className="w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-3 py-2 text-sm text-[var(--text-primary)] focus:border-[var(--accent-primary)]"
           />
         </div>
         <div>
@@ -253,7 +253,7 @@ export function GstDocumentBuilder({ kind }: GstDocumentBuilderProps) {
             type="text"
             value={reasonOrTerms}
             onChange={(e) => setReasonOrTerms(e.target.value)}
-            className="w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-3 py-2 text-sm text-[var(--text-primary)] focus:border-[var(--accent-primary)] focus:outline-none"
+            className="w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-3 py-2 text-sm text-[var(--text-primary)] focus:border-[var(--accent-primary)]"
           />
         </div>
       </div>
@@ -269,7 +269,7 @@ export function GstDocumentBuilder({ kind }: GstDocumentBuilderProps) {
             value={sellerName}
             onChange={(e) => setSellerName(e.target.value)}
             placeholder="Business / Legal Name"
-            className="w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card)] px-3 py-2 text-sm text-[var(--text-primary)] focus:border-[var(--accent-primary)] focus:outline-none"
+            className="w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card)] px-3 py-2 text-sm text-[var(--text-primary)] focus:border-[var(--accent-primary)]"
           />
           <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
             <div>
@@ -284,17 +284,17 @@ export function GstDocumentBuilder({ kind }: GstDocumentBuilderProps) {
                   }
                 }}
                 placeholder="Seller GSTIN (15 chars)"
-                className="w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card)] px-3 py-2 font-mono text-xs text-[var(--text-primary)] focus:border-[var(--accent-primary)] focus:outline-none"
+                className="w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card)] px-3 py-2 font-mono text-xs text-[var(--text-primary)] focus:border-[var(--accent-primary)]"
               />
               {sellerGstinCheck && (
                 <div className="mt-1 flex items-center gap-1 text-[11px]">
                   {sellerGstinCheck.isValid ? (
-                    <span className="inline-flex items-center gap-1 text-emerald-600 dark:text-emerald-400">
+                    <span className="inline-flex items-center gap-1 text-[var(--success)]">
                       <CheckCircle2 className="h-3 w-3" aria-hidden="true" />
                       Valid · {sellerGstinCheck.stateName}
                     </span>
                   ) : (
-                    <span className="inline-flex items-center gap-1 text-amber-600 dark:text-amber-400">
+                    <span className="inline-flex items-center gap-1 text-[var(--warning)]">
                       <AlertCircle className="h-3 w-3" aria-hidden="true" />
                       Check GSTIN format
                     </span>
@@ -306,7 +306,7 @@ export function GstDocumentBuilder({ kind }: GstDocumentBuilderProps) {
               value={sellerStateCode}
               onChange={(e) => setSellerStateCode(e.target.value)}
               aria-label="Supplier State"
-              className="h-9 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card)] px-3 text-xs text-[var(--text-primary)] focus:border-[var(--accent-primary)] focus:outline-none"
+              className="h-9 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card)] px-3 text-xs text-[var(--text-primary)] focus:border-[var(--accent-primary)]"
             >
               {INDIAN_STATES.map((s) => (
                 <option key={s.code} value={s.code}>
@@ -320,7 +320,7 @@ export function GstDocumentBuilder({ kind }: GstDocumentBuilderProps) {
             value={sellerAddress}
             onChange={(e) => setSellerAddress(e.target.value)}
             placeholder="Supplier Address"
-            className="w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card)] px-3 py-2 text-xs text-[var(--text-primary)] focus:border-[var(--accent-primary)] focus:outline-none"
+            className="w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card)] px-3 py-2 text-xs text-[var(--text-primary)] focus:border-[var(--accent-primary)]"
           />
         </div>
 
@@ -338,7 +338,7 @@ export function GstDocumentBuilder({ kind }: GstDocumentBuilderProps) {
             value={buyerName}
             onChange={(e) => setBuyerName(e.target.value)}
             placeholder="Customer / Company Name"
-            className="w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card)] px-3 py-2 text-sm text-[var(--text-primary)] focus:border-[var(--accent-primary)] focus:outline-none"
+            className="w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card)] px-3 py-2 text-sm text-[var(--text-primary)] focus:border-[var(--accent-primary)]"
           />
           <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
             <div>
@@ -353,17 +353,17 @@ export function GstDocumentBuilder({ kind }: GstDocumentBuilderProps) {
                   }
                 }}
                 placeholder="Buyer GSTIN (optional for B2C)"
-                className="w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card)] px-3 py-2 font-mono text-xs text-[var(--text-primary)] focus:border-[var(--accent-primary)] focus:outline-none"
+                className="w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card)] px-3 py-2 font-mono text-xs text-[var(--text-primary)] focus:border-[var(--accent-primary)]"
               />
               {buyerGstinCheck && (
                 <div className="mt-1 flex items-center gap-1 text-[11px]">
                   {buyerGstinCheck.isValid ? (
-                    <span className="inline-flex items-center gap-1 text-emerald-600 dark:text-emerald-400">
+                    <span className="inline-flex items-center gap-1 text-[var(--success)]">
                       <CheckCircle2 className="h-3 w-3" aria-hidden="true" />
                       Valid · {buyerGstinCheck.stateName}
                     </span>
                   ) : (
-                    <span className="inline-flex items-center gap-1 text-amber-600 dark:text-amber-400">
+                    <span className="inline-flex items-center gap-1 text-[var(--warning)]">
                       <AlertCircle className="h-3 w-3" aria-hidden="true" />
                       Check GSTIN format
                     </span>
@@ -375,7 +375,7 @@ export function GstDocumentBuilder({ kind }: GstDocumentBuilderProps) {
               value={buyerStateCode}
               onChange={(e) => setBuyerStateCode(e.target.value)}
               aria-label="Place of Supply State"
-              className="h-9 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card)] px-3 text-xs text-[var(--text-primary)] focus:border-[var(--accent-primary)] focus:outline-none"
+              className="h-9 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card)] px-3 text-xs text-[var(--text-primary)] focus:border-[var(--accent-primary)]"
             >
               {INDIAN_STATES.map((s) => (
                 <option key={s.code} value={s.code}>
@@ -389,7 +389,7 @@ export function GstDocumentBuilder({ kind }: GstDocumentBuilderProps) {
             value={buyerAddress}
             onChange={(e) => setBuyerAddress(e.target.value)}
             placeholder="Buyer Address"
-            className="w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card)] px-3 py-2 text-xs text-[var(--text-primary)] focus:border-[var(--accent-primary)] focus:outline-none"
+            className="w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card)] px-3 py-2 text-xs text-[var(--text-primary)] focus:border-[var(--accent-primary)]"
           />
         </div>
       </div>
@@ -427,14 +427,14 @@ export function GstDocumentBuilder({ kind }: GstDocumentBuilderProps) {
                   value={item.description}
                   onChange={(e) => updateItem(item.id, { description: e.target.value })}
                   placeholder="Item or service description"
-                  className="col-span-12 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-card)] px-2.5 py-1.5 text-xs text-[var(--text-primary)] focus:border-[var(--accent-primary)] focus:outline-none md:col-span-4"
+                  className="col-span-12 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-card)] px-2.5 py-1.5 text-xs text-[var(--text-primary)] focus:border-[var(--accent-primary)] md:col-span-4"
                 />
                 <input
                   type="text"
                   value={item.hsnSac}
                   onChange={(e) => updateItem(item.id, { hsnSac: e.target.value })}
                   placeholder="HSN/SAC"
-                  className="col-span-4 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-card)] px-2 py-1.5 font-mono text-xs text-[var(--text-primary)] focus:border-[var(--accent-primary)] focus:outline-none md:col-span-2"
+                  className="col-span-4 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-card)] px-2 py-1.5 font-mono text-xs text-[var(--text-primary)] focus:border-[var(--accent-primary)] md:col-span-2"
                 />
                 <input
                   type="number"
@@ -443,7 +443,7 @@ export function GstDocumentBuilder({ kind }: GstDocumentBuilderProps) {
                   onChange={(e) => updateItem(item.id, { qty: Number(e.target.value) })}
                   placeholder="Qty"
                   aria-label="Quantity"
-                  className="col-span-4 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-card)] px-2 py-1.5 font-mono text-xs text-[var(--text-primary)] focus:border-[var(--accent-primary)] focus:outline-none md:col-span-1"
+                  className="col-span-4 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-card)] px-2 py-1.5 font-mono text-xs text-[var(--text-primary)] focus:border-[var(--accent-primary)] md:col-span-1"
                 />
                 <input
                   type="number"
@@ -452,13 +452,13 @@ export function GstDocumentBuilder({ kind }: GstDocumentBuilderProps) {
                   onChange={(e) => updateItem(item.id, { rate: Number(e.target.value) })}
                   placeholder="Rate"
                   aria-label="Unit rate"
-                  className="col-span-4 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-card)] px-2 py-1.5 font-mono text-xs text-[var(--text-primary)] focus:border-[var(--accent-primary)] focus:outline-none md:col-span-2"
+                  className="col-span-4 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-card)] px-2 py-1.5 font-mono text-xs text-[var(--text-primary)] focus:border-[var(--accent-primary)] md:col-span-2"
                 />
                 <select
                   value={item.gstRate}
                   onChange={(e) => updateItem(item.id, { gstRate: Number(e.target.value) })}
                   aria-label="GST rate"
-                  className="col-span-5 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-card)] px-2 py-1.5 font-mono text-xs text-[var(--text-primary)] focus:border-[var(--accent-primary)] focus:outline-none md:col-span-1"
+                  className="col-span-5 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-card)] px-2 py-1.5 font-mono text-xs text-[var(--text-primary)] focus:border-[var(--accent-primary)] md:col-span-1"
                 >
                   {GST_RATES.map((r) => (
                     <option key={r} value={r}>
@@ -474,7 +474,7 @@ export function GstDocumentBuilder({ kind }: GstDocumentBuilderProps) {
                   onClick={() => removeItem(item.id)}
                   disabled={items.length <= 1}
                   aria-label="Remove line item"
-                  className="col-span-2 flex justify-end text-[var(--text-muted)] hover:text-red-500 disabled:opacity-30 md:col-span-1"
+                  className="col-span-2 flex justify-end text-[var(--text-muted)] hover:text-[var(--danger)] disabled:opacity-30 md:col-span-1"
                 >
                   <Trash2 className="h-4 w-4" aria-hidden="true" />
                 </button>
@@ -503,7 +503,7 @@ export function GstDocumentBuilder({ kind }: GstDocumentBuilderProps) {
               rows={2}
               value={notes}
               onChange={(e) => setNotes(e.target.value)}
-              className="w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card)] px-3 py-2 text-xs text-[var(--text-primary)] focus:border-[var(--accent-primary)] focus:outline-none"
+              className="w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card)] px-3 py-2 text-xs text-[var(--text-primary)] focus:border-[var(--accent-primary)]"
             />
           </div>
         </div>
@@ -543,7 +543,7 @@ export function GstDocumentBuilder({ kind }: GstDocumentBuilderProps) {
             type="button"
             onClick={() => void handleDownloadPdf()}
             disabled={generating}
-            className="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[var(--accent-primary)] px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-[var(--accent-primary-hover)] disabled:opacity-60"
+            className="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[var(--accent-primary)] px-4 py-2.5 text-sm font-semibold text-[var(--accent-contrast)] transition hover:bg-[var(--accent-primary-hover)] disabled:opacity-60"
           >
             <Download className="h-4 w-4" aria-hidden="true" />
             <span>{generating ? "Generating PDF..." : cfg.primaryBtn}</span>

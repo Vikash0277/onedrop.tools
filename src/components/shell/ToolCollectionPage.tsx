@@ -95,7 +95,7 @@ export function ToolCollectionPage({ mode }: ToolCollectionPageProps) {
               <button
                 type="button"
                 onClick={clearAll}
-                className="inline-flex items-center gap-1.5 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card)] px-3 py-2 text-xs font-medium text-[var(--text-secondary)] transition-colors hover:border-red-500/40 hover:text-red-500"
+                className="inline-flex items-center gap-1.5 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card)] px-3 py-2 text-xs font-medium text-[var(--text-secondary)] transition-colors hover:border-[var(--danger)] hover:text-[var(--danger)]"
               >
                 <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
                 <span>{isFavorites ? "Clear favorites" : "Clear history"}</span>
@@ -103,7 +103,7 @@ export function ToolCollectionPage({ mode }: ToolCollectionPageProps) {
             )}
             <Link
               href="/"
-              className="inline-flex items-center gap-1.5 rounded-xl bg-[var(--accent-primary)] px-3.5 py-2 text-xs font-semibold text-white transition-colors hover:bg-[var(--accent-primary-hover)]"
+              className="inline-flex items-center gap-1.5 rounded-xl bg-[var(--accent-primary)] px-3.5 py-2 text-xs font-semibold text-[var(--accent-contrast)] transition-colors hover:bg-[var(--accent-primary-hover)]"
             >
               <span>All tools</span>
               <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -141,7 +141,7 @@ export function ToolCollectionPage({ mode }: ToolCollectionPageProps) {
             {!isFavorites && (
               <Link
                 href="/"
-                className="mt-4 inline-flex items-center gap-1.5 rounded-xl bg-[var(--accent-primary)] px-4 py-2 text-xs font-semibold text-white hover:bg-[var(--accent-primary-hover)]"
+                className="mt-4 inline-flex items-center gap-1.5 rounded-xl bg-[var(--accent-primary)] px-4 py-2 text-xs font-semibold text-[var(--accent-contrast)] hover:bg-[var(--accent-primary-hover)]"
               >
                 <span>Explore tools</span>
                 <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -195,7 +195,7 @@ export function ToolCollectionPage({ mode }: ToolCollectionPageProps) {
                             onClick={() => removeRecent(tool.slug)}
                             title="Remove from recent"
                             aria-label={`Remove ${tool.name} from recent`}
-                            className="rounded-lg p-1.5 text-[var(--text-muted)] transition-colors hover:bg-[var(--bg-canvas)] hover:text-red-500"
+                            className="rounded-lg p-1.5 text-[var(--text-muted)] transition-colors hover:bg-[var(--bg-canvas)] hover:text-[var(--danger)]"
                           >
                             <X className="h-3.5 w-3.5" aria-hidden="true" />
                           </button>
@@ -210,10 +210,7 @@ export function ToolCollectionPage({ mode }: ToolCollectionPageProps) {
 
                   <div className="mt-4 flex items-center justify-between border-t border-[var(--border-subtle)] pt-3">
                     <span className="inline-flex items-center gap-1.5 text-[11px] font-medium text-[var(--text-muted)]">
-                      <span
-                        className={`h-2 w-2 rounded-full ${catMeta.dotClass}`}
-                        aria-hidden="true"
-                      />
+                      <span className={catMeta.dotClass} aria-hidden="true" />
                       <span>{catMeta.label}</span>
                       {tool.acceptedExtensions.length > 0 && (
                         <span className="font-mono text-[10px]">
