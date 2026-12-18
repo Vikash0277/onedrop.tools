@@ -41,7 +41,7 @@ import { TopSearchBar } from "@/components/shell/TopSearchBar";
 import { ToolIcon } from "@/components/ui/ToolIcon";
 
 const SAMPLE_SNIPPET = `{
-  "app": "OneDrop",
+  "app": "droptool",
   "mode": "client-side",
   "tools": {
     "count": 6,
@@ -173,7 +173,7 @@ export function Dashboard() {
   const [splitPos, setSplitPos] = useState(48);
   const [copiedJson, setCopiedJson] = useState(false);
   const [copiedLorem, setCopiedLorem] = useState(false);
-  const [qrUrl, setQrUrl] = useState("https://onedrop.tools");
+  const [qrUrl, setQrUrl] = useState("");
   const [colorHex, setColorHex] = useState("#2563eb");
   const [qrCanvasEl, setQrCanvasEl] = useState<HTMLCanvasElement | null>(null);
 
@@ -193,6 +193,7 @@ export function Dashboard() {
     if (isToolCategory(param)) {
       queueMicrotask(() => setActiveCategory(param));
     }
+    queueMicrotask(() => setQrUrl(window.location.origin));
   }, []);
 
   useEffect(() => {
@@ -208,7 +209,7 @@ export function Dashboard() {
 
   useEffect(() => {
     if (!qrCanvasEl) return;
-    const value = qrUrl.trim() || "https://onedrop.tools";
+    const value = qrUrl.trim() || window.location.origin;
     QRCode.toCanvas(qrCanvasEl, value, {
       width: 112,
       margin: 1,
@@ -1086,7 +1087,7 @@ export function Dashboard() {
 
         {/* Minimal Footer */}
         <footer className="mt-8 flex flex-wrap items-center justify-between gap-2 border-t border-[var(--border-subtle)] pt-4 text-[11px] text-[var(--text-muted)]">
-          <span>© OneDrop · Free, no sign-up · 100% client-side</span>
+          <span>© droptool · Free, no sign-up · 100% client-side</span>
           <span>Processed locally in your browser</span>
         </footer>
       </div>

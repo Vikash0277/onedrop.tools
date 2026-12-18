@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import Image from "next/image";
 import { Download, Gauge, RefreshCw, Trash2 } from "lucide-react";
 import {
   ImageMime,
@@ -364,10 +365,14 @@ export function ImageCompressor() {
                   )}
                 </div>
 
-                {queue.length === 1 && item.url && (
-                  <img
+                {queue.length === 1 && item.url && item.dimensions && (
+                  <Image
                     src={item.url}
                     alt="Compressed preview"
+                    width={item.dimensions.width}
+                    height={item.dimensions.height}
+                    sizes="(max-width: 768px) 100vw, 50vw"
+                    unoptimized
                     className="mt-3 max-h-72 rounded-xl border border-[var(--border-subtle)] object-contain"
                   />
                 )}

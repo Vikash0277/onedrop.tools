@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import NextImage from "next/image";
 import { Upload, Download, Image as ImageIcon, RefreshCw } from "lucide-react";
 import { consumePendingFiles } from "@/lib/pendingInputStore";
 
@@ -391,10 +392,14 @@ export function ImageConverter() {
                   </p>
                 )}
 
-                {queue.length === 1 && item.outputUrl && (
-                  <img
+                {queue.length === 1 && item.outputUrl && item.dimensions && (
+                  <NextImage
                     src={item.outputUrl}
                     alt="Converted preview"
+                    width={item.dimensions.w}
+                    height={item.dimensions.h}
+                    sizes="(max-width: 768px) 100vw, 50vw"
+                    unoptimized
                     className="max-h-80 rounded-xl border border-[var(--border-subtle)] object-contain"
                   />
                 )}

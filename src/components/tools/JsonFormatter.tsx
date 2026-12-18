@@ -19,7 +19,7 @@ import {
 } from "@/lib/pendingInputStore";
 
 const SAMPLE_JSON = {
-  app: "OneDrop",
+  app: "droptool",
   version: 1,
   clientSide: true,
   features: ["JSON Formatter", "QR Generator", "Image Converter", "PDF Compressor"],

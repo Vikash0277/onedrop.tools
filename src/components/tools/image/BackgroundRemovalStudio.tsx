@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import Image from "next/image";
 import type { CSSProperties } from "react";
 import {
   Download,
@@ -353,10 +354,14 @@ export function BackgroundRemovalStudio({
                 className="flex items-center justify-center overflow-hidden rounded-lg"
                 style={CHECKERBOARD}
               >
-                <img
+                <Image
                   src={source.url}
                   alt="Original preview — click to sample the background color"
                   onClick={sampleColor}
+                  width={source.width}
+                  height={source.height}
+                  sizes="(max-width: 768px) 100vw, 50vw"
+                  unoptimized
                   className="block h-auto max-h-64 w-auto max-w-full cursor-crosshair"
                 />
               </div>
@@ -382,9 +387,13 @@ export function BackgroundRemovalStudio({
                 style={CHECKERBOARD}
               >
                 {result ? (
-                  <img
+                  <Image
                     src={result.url}
                     alt="Background removal preview"
+                    width={result.width}
+                    height={result.height}
+                    sizes="(max-width: 768px) 100vw, 50vw"
+                    unoptimized
                     className="block h-auto max-h-64 w-auto max-w-full"
                   />
                 ) : (

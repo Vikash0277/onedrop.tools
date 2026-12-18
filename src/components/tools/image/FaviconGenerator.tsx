@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import Image from "next/image";
 import { Check, Copy, Download, Package } from "lucide-react";
 import {
   LoadedImage,
@@ -250,11 +251,13 @@ export function FaviconGenerator() {
                 className="flex flex-col items-center gap-2 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-3"
               >
                 <div className="flex h-20 w-full items-center justify-center">
-                  <img
+                  <Image
                     src={thumb.url}
                     alt={`${thumb.size} by ${thumb.size} favicon preview`}
-                    width={Math.min(thumb.size, 64)}
-                    height={Math.min(thumb.size, 64)}
+                    width={thumb.size}
+                    height={thumb.size}
+                    sizes="64px"
+                    unoptimized
                     className="max-h-16 w-auto rounded"
                   />
                 </div>

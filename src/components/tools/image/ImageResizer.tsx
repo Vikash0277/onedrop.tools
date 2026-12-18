@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import Image from "next/image";
 import { Download, Link2, Link2Off, RotateCcw, Scaling } from "lucide-react";
 import {
   ImageMime,
@@ -391,9 +392,13 @@ export function ImageResizer() {
                   {source.width}×{source.height}
                 </span>
               </figcaption>
-              <img
+              <Image
                 src={source.url}
                 alt="Original preview"
+                width={source.width}
+                height={source.height}
+                sizes="(max-width: 768px) 100vw, 50vw"
+                unoptimized
                 className="mx-auto max-h-64 rounded-lg object-contain"
               />
             </figure>
@@ -406,9 +411,13 @@ export function ImageResizer() {
                 </span>
               </figcaption>
               {result ? (
-                <img
+                <Image
                   src={result.url}
                   alt="Resized preview"
+                  width={result.width}
+                  height={result.height}
+                  sizes="(max-width: 768px) 100vw, 50vw"
+                  unoptimized
                   className="mx-auto max-h-64 rounded-lg object-contain"
                 />
               ) : (

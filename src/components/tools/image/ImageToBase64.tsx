@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useState } from "react";
+import Image from "next/image";
 import { Check, Copy, Download, FileText } from "lucide-react";
 import {
   formatBytes,
@@ -122,9 +123,13 @@ export function ImageToBase64() {
         <>
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div className="flex min-w-0 items-center gap-3">
-              <img
+              <Image
                 src={dataUrl}
                 alt="Encoded preview"
+                width={48}
+                height={48}
+                sizes="48px"
+                unoptimized
                 className="h-12 w-12 rounded-lg border border-[var(--border-subtle)] object-cover"
               />
               <div className="min-w-0">

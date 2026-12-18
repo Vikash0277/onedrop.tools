@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import Image from "next/image";
 import {
   Download,
   FlipHorizontal,
@@ -183,10 +184,14 @@ export function RotateFlipImage() {
           </div>
 
           <div className="mx-auto flex h-72 w-72 max-w-full items-center justify-center overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-3">
-            <img
+            <Image
               src={source.url}
               alt="Transform preview"
               draggable={false}
+              width={source.width}
+              height={source.height}
+              sizes="(max-width: 768px) 100vw, 288px"
+              unoptimized
               className="max-h-full max-w-full rounded-lg object-contain transition-transform duration-200"
               style={{
                 transform: `scaleX(${flipH ? -1 : 1}) scaleY(${
@@ -353,9 +358,13 @@ export function RotateFlipImage() {
               <figcaption className="mb-2 text-[11px] font-medium uppercase tracking-wider text-[var(--text-muted)]">
                 Exported result
               </figcaption>
-              <img
+              <Image
                 src={result.url}
                 alt="Rotated and flipped preview"
+                width={result.width}
+                height={result.height}
+                sizes="(max-width: 768px) 100vw, 80vw"
+                unoptimized
                 className="mx-auto max-h-72 rounded-lg object-contain"
               />
             </figure>

@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import Image from "next/image";
 import { Crop, Download, RotateCcw } from "lucide-react";
 import {
   CropRect,
@@ -423,10 +424,14 @@ export function ImageCropper() {
               className="relative inline-block max-w-full touch-none select-none"
               style={{ cursor: dragging ? "grabbing" : "crosshair" }}
             >
-              <img
+              <Image
                 src={source.url}
                 alt="Crop preview"
                 draggable={false}
+                width={source.width}
+                height={source.height}
+                sizes="(max-width: 768px) 100vw, 80vw"
+                unoptimized
                 className="block h-auto max-h-[28rem] w-auto max-w-full rounded-lg"
               />
 
@@ -627,9 +632,13 @@ export function ImageCropper() {
               <figcaption className="mb-2 text-[11px] font-medium uppercase tracking-wider text-[var(--text-muted)]">
                 Cropped result
               </figcaption>
-              <img
+              <Image
                 src={result.url}
                 alt="Cropped preview"
+                width={result.width}
+                height={result.height}
+                sizes="(max-width: 768px) 100vw, 80vw"
+                unoptimized
                 className="mx-auto max-h-72 rounded-lg object-contain"
               />
             </figure>

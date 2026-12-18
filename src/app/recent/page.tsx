@@ -2,8 +2,15 @@ import type { Metadata } from "next";
 import { ToolCollectionPage } from "@/components/shell/ToolCollectionPage";
 
 export const metadata: Metadata = {
-  title: "Recent Tools — OneDrop",
-  description: "Tools you recently opened in OneDrop, stored locally.",
+  title: "Recent Tools",
+  description: "Tools you recently opened in droptool, stored locally.",
+  alternates: {
+    canonical: "/recent",
+  },
+  robots: {
+    index: false,
+    follow: true,
+  },
 };
 
 export default function RecentPage() {

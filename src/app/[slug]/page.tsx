@@ -94,7 +94,16 @@ export async function generateMetadata({
       title: tool.seoTitle,
       description: tool.seoDescription,
       url: `/${tool.slug}`,
+      siteName: "droptool",
       type: "website",
+      images: [
+        {
+          url: "/opengraph-image",
+          width: 1200,
+          height: 630,
+          alt: "droptool — Free, private online tools",
+        },
+      ],
     },
   };
 }

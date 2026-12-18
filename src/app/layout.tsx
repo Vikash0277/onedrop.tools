@@ -3,6 +3,7 @@ import { GeistSans } from "geist/font/sans";
 import { GeistMono } from "geist/font/mono";
 import { Caveat, Patrick_Hand, Courier_Prime } from "next/font/google";
 import { ThemeProvider } from "next-themes";
+import { SITE_DESCRIPTION, SITE_URL } from "@/lib/site";
 import "./globals.css";
 
 const caveat = Caveat({ subsets: ["latin"], variable: "--font-caveat" });
@@ -18,13 +19,63 @@ const courier = Courier_Prime({
 });
 
 export const metadata: Metadata = {
-  title: "OneDrop — Browser-First All-in-One Utility Suite",
+  metadataBase: SITE_URL,
+  title: {
+    default: "droptool — Free Online Tools",
+    template: "%s | droptool",
+  },
+  applicationName: "droptool",
+  description: SITE_DESCRIPTION,
+  keywords: [
+    "free online tools",
+    "browser-based tools",
+    "private online utilities",
+    "JSON formatter",
+    "QR code generator",
+    "image converter",
+    "PDF compressor",
+    "GST calculator",
+  ],
+  alternates: {
+    canonical: "/",
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
+  },
+  openGraph: {
+    type: "website",
+    locale: "en_IN",
+    url: "/",
+    siteName: "droptool",
+    title: "droptool — Free Online Tools",
+    description: SITE_DESCRIPTION,
+    images: [
+      {
+        url: "/opengraph-image",
+        width: 1200,
+        height: 630,
+        alt: "droptool — Free, private online tools",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "droptool — Free Online Tools",
+    description: SITE_DESCRIPTION,
+    images: ["/opengraph-image"],
+  },
   icons: {
     icon: "/icon.svg",
     shortcut: "/icon.svg",
   },
-  description:
-    "Fast, private, 100% client-side developer, business, and everyday utilities: GST Invoice Generator, JSON Formatter, QR Generator, Image Converter, PDF Compressor, and more.",
 };
 
 export default function RootLayout({
@@ -39,6 +90,18 @@ export default function RootLayout({
       className={`${GeistSans.variable} ${GeistMono.variable} ${caveat.variable} ${patrick.variable} ${courier.variable}`}
     >
       <body className="min-h-screen font-sans antialiased">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "WebSite",
+              name: "droptool",
+              url: SITE_URL.toString(),
+              description: SITE_DESCRIPTION,
+            }).replace(/</g, "\\u003c"),
+          }}
+        />
         <svg
           aria-hidden="true"
           className="pointer-events-none absolute h-0 w-0 overflow-hidden"

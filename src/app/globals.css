@@ -64,20 +64,20 @@
 .dark {
   color-scheme: dark;
 
-  --bg-canvas: #101713;
-  --bg-rail: #141d18;
-  --bg-card: #19231d;
-  --bg-card-hover: #202d25;
-  --bg-spotlight: #1b2620;
-  --border-subtle: rgba(232, 245, 235, 0.09);
-  --border-strong: rgba(232, 245, 235, 0.17);
-  --text-primary: #edf5ee;
-  --text-secondary: #b2c1b5;
-  --text-muted: #819186;
-  --accent-primary: #59c49a;
-  --accent-primary-hover: #79d5ad;
-  --accent-soft: rgba(89, 196, 154, 0.15);
-  --accent-contrast: #08150f;
+  --bg-canvas: #0a0a0b;
+  --bg-rail: #111113;
+  --bg-card: #18181b;
+  --bg-card-hover: #222225;
+  --bg-spotlight: #18181b;
+  --border-subtle: rgba(244, 244, 245, 0.1);
+  --border-strong: rgba(244, 244, 245, 0.18);
+  --text-primary: #fafafa;
+  --text-secondary: #d4d4d8;
+  --text-muted: #a1a1aa;
+  --accent-primary: #60a5fa;
+  --accent-primary-hover: #93c5fd;
+  --accent-soft: rgba(96, 165, 250, 0.16);
+  --accent-contrast: #08111e;
 
   --success: #6ee7b7;
   --success-soft: rgba(110, 231, 183, 0.14);
@@ -85,13 +85,13 @@
   --warning-soft: rgba(252, 211, 77, 0.14);
   --danger: #fca5a5;
   --danger-soft: rgba(252, 165, 165, 0.14);
-  --bg-overlay: rgba(3, 9, 6, 0.65);
+  --bg-overlay: rgba(0, 0, 0, 0.68);
 
   --output-paper: #f8fbf8;
   --output-ink: #09090b;
 
-  --brand-fill: #2f5a4a;
-  --brand-ink: #d9f4e6;
+  --brand-fill: #52525b;
+  --brand-ink: #f4f4f5;
 
   --tone-business: #a5b4fc;
   --tone-pdf: #fca5a5;

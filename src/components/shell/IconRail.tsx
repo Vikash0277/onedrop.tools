@@ -104,14 +104,14 @@ export function IconRail({
               <span className="flex h-7 w-7 items-center justify-center overflow-hidden rounded-[10px] shadow-sm">
                 <OneDropSketchMark className="h-full w-full" />
               </span>
-              <span>OneDrop</span>
+              <span>droptool</span>
             </Link>
           )}
 
           <Link
             href="/"
             onClick={(e) => handleCategoryClick(e, "all")}
-            aria-label="OneDrop home"
+            aria-label="droptool home"
             className="flex h-7 w-7 items-center justify-center overflow-hidden rounded-[10px] shadow-sm md:hidden"
           >
             <OneDropSketchMark className="h-full w-full" />
