@@ -1,4 +1,4 @@
-# AGENTS.md — OneDrop (onedrop.tools)
+# AGENTS.md — tooldrop (tooldrop.online)
 
 Engineering and design rules for every AI coding agent in this repo. This replaces `AGENT.md`. Keep one file only, named `AGENTS.md`, in the project root. If a task conflicts with a rule here, stop and say so instead of working around it.
 
@@ -6,7 +6,7 @@ Engineering and design rules for every AI coding agent in this repo. This replac
 
 ## 0. Copy-paste prompt (for starting any agent)
 
-> You are working on OneDrop, a free, privacy-first toolbox of browser-based utilities. Follow `AGENTS.md` exactly.
+> You are working on tooldrop, a free, privacy-first toolbox of browser-based utilities. Follow `AGENTS.md` exactly.
 >
 > **Design is fixed:** pages are built from **bento cards**, and the site has **exactly three themes: `light`, `dark` and `sketch` (sketchbook)**. Do not add, invent or imitate any other theme or a non-bento layout. Themes differ only in CSS tokens and a few scoped CSS rules in `globals.css`. Components never know which theme is active.
 >

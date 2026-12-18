@@ -41,7 +41,7 @@ import { TopSearchBar } from "@/components/shell/TopSearchBar";
 import { ToolIcon } from "@/components/ui/ToolIcon";
 
 const SAMPLE_SNIPPET = `{
-  "app": "droptool",
+  "app": "tooldrop",
   "mode": "client-side",
   "tools": {
     "count": 6,
@@ -1087,7 +1087,7 @@ export function Dashboard() {
 
         {/* Minimal Footer */}
         <footer className="mt-8 flex flex-wrap items-center justify-between gap-2 border-t border-[var(--border-subtle)] pt-4 text-[11px] text-[var(--text-muted)]">
-          <span>© droptool · Free, no sign-up · 100% client-side</span>
+          <span>© tooldrop · Free, no sign-up · 100% client-side</span>
           <span>Processed locally in your browser</span>
         </footer>
       </div>

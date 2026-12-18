@@ -21,10 +21,10 @@ const courier = Courier_Prime({
 export const metadata: Metadata = {
   metadataBase: SITE_URL,
   title: {
-    default: "droptool — Free Online Tools",
-    template: "%s | droptool",
+    default: "tooldrop — Free Online Tools",
+    template: "%s | tooldrop",
   },
-  applicationName: "droptool",
+  applicationName: "tooldrop",
   description: SITE_DESCRIPTION,
   keywords: [
     "free online tools",
@@ -54,21 +54,21 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_IN",
     url: "/",
-    siteName: "droptool",
-    title: "droptool — Free Online Tools",
+    siteName: "tooldrop",
+    title: "tooldrop — Free Online Tools",
     description: SITE_DESCRIPTION,
     images: [
       {
         url: "/opengraph-image",
         width: 1200,
         height: 630,
-        alt: "droptool — Free, private online tools",
+        alt: "tooldrop — Free, private online tools",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "droptool — Free Online Tools",
+    title: "tooldrop — Free Online Tools",
     description: SITE_DESCRIPTION,
     images: ["/opengraph-image"],
   },
@@ -96,7 +96,7 @@ export default function RootLayout({
             __html: JSON.stringify({
               "@context": "https://schema.org",
               "@type": "WebSite",
-              name: "droptool",
+              name: "tooldrop",
               url: SITE_URL.toString(),
               description: SITE_DESCRIPTION,
             }).replace(/</g, "\\u003c"),

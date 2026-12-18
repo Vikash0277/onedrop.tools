@@ -73,7 +73,6 @@ export function generateStaticParams() {
   return TOOLS.map((tool) => ({ slug: tool.slug }));
 }
 
-
 export async function generateMetadata({
   params,
 }: {
@@ -95,14 +94,14 @@ export async function generateMetadata({
       title: tool.seoTitle,
       description: tool.seoDescription,
       url: `/${tool.slug}`,
-      siteName: "droptool",
+      siteName: "tooldrop",
       type: "website",
       images: [
         {
           url: "/opengraph-image",
           width: 1200,
           height: 630,
-          alt: "droptool — Free, private online tools",
+          alt: "tooldrop — Free, private online tools",
         },
       ],
     },

@@ -3,7 +3,7 @@ import { ToolCollectionPage } from "@/components/shell/ToolCollectionPage";
 
 export const metadata: Metadata = {
   title: "Recent Tools",
-  description: "Tools you recently opened in droptool, stored locally.",
+  description: "Tools you recently opened in tooldrop, stored locally.",
   alternates: {
     canonical: "/recent",
   },

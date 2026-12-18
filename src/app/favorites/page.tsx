@@ -3,7 +3,7 @@ import { ToolCollectionPage } from "@/components/shell/ToolCollectionPage";
 
 export const metadata: Metadata = {
   title: "Favorites",
-  description: "Your pinned droptool tools saved locally in your browser.",
+  description: "Your pinned tooldrop tools saved locally in your browser.",
   alternates: {
     canonical: "/favorites",
   },

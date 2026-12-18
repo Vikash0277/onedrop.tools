@@ -1,8 +1,10 @@
-interface OneDropSketchMarkProps {
+interface TooldropSketchMarkProps {
   className?: string;
 }
 
-export function OneDropSketchMark({ className = "h-6 w-6" }: OneDropSketchMarkProps) {
+export function TooldropSketchMark({
+  className = "h-6 w-6",
+}: TooldropSketchMarkProps) {
   return (
     <svg
       aria-hidden="true"

@@ -26,7 +26,7 @@ import {
 } from "@/config/tools";
 import { useLocalStorage } from "@/hooks/useLocalStorage";
 import { ThemeToggle } from "@/components/ui/ThemeToggle";
-import { OneDropSketchMark } from "@/components/ui/OneDropSketchMark";
+import { TooldropSketchMark } from "@/components/ui/TooldropSketchMark";
 
 export type CategoryFilter = ToolCategory | "all";
 
@@ -102,19 +102,19 @@ export function IconRail({
               className="hidden items-center gap-1.5 text-sm font-bold tracking-tight text-[var(--text-primary)] md:flex"
             >
               <span className="flex h-7 w-7 items-center justify-center overflow-hidden rounded-[10px] shadow-sm">
-                <OneDropSketchMark className="h-full w-full" />
+                <TooldropSketchMark className="h-full w-full" />
               </span>
-              <span>droptool</span>
+              <span>tooldrop</span>
             </Link>
           )}
 
           <Link
             href="/"
             onClick={(e) => handleCategoryClick(e, "all")}
-            aria-label="droptool home"
+            aria-label="tooldrop home"
             className="flex h-7 w-7 items-center justify-center overflow-hidden rounded-[10px] shadow-sm md:hidden"
           >
-            <OneDropSketchMark className="h-full w-full" />
+            <TooldropSketchMark className="h-full w-full" />
           </Link>
 
           <button

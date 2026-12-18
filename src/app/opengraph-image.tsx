@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og";
 
-export const alt = "droptool — Free, private online tools";
+export const alt = "tooldrop — Free, private online tools";
 export const size = {
   width: 1200,
   height: 630,
@@ -24,7 +24,7 @@ export default function OpenGraphImage() {
       >
         <div style={{ display: "flex", flexDirection: "column", gap: "18px" }}>
           <div style={{ display: "flex", fontSize: 88, fontWeight: 700 }}>
-            droptool
+            tooldrop
           </div>
           <div style={{ color: "#53645a", display: "flex", fontSize: 34 }}>
             Free online tools. Private by design.
