@@ -1,0 +1,536 @@
+# TOOLS-SEO.md — Tool names, slugs and SEO rules
+
+Read this file before adding or renaming any tool. It is the source of truth for tool names, URLs and search targeting. It works together with `AGENTS.md`.
+
+`{SITE}` = the site name (set in one place, `src/config/site.ts`). Never hard-code it.
+
+---
+
+## 1. Naming rules (mandatory)
+
+1. **Name a tool by what people type into Google.** The slug and H1 are the plain search phrase: `merge-pdf`, `compress-image`, `gst-calculator`. No invented, cute or branded names.
+2. **Original names, copy and UI.** We use generic search terms, but we never copy a competitor's tool list order, tool names, descriptions, icons, layouts or wording. Write your own copy for every tool.
+3. **One tool = one URL = one search intent.** Canonical route: `/{slug}`. The legacy path `/tools/{slug}` must return a **301 permanent redirect** to `/{slug}`. Slug is lowercase, hyphenated, English, no stop words unless they are part of the phrase people search (`jpg-to-pdf`, `compress-pdf-to-100kb`).
+4. **Format `X-to-Y` for converters.** Keep the order people search (`jpg-to-png`, not `png-from-jpg`).
+5. **Never rename a live slug.** If it must change, add a 301 redirect in `next.config` and keep the old slug in `redirects`.
+6. **No duplicates.** Before adding, search `src/config/tools.ts` for the slug and its near-synonyms (`compress-jpg` vs `jpg-compressor`). Pick the highest-volume phrase and put the other in `aliases`.
+7. **Every tool must run fully in the browser.** No upload, no account, no server calls. A tool that needs a server or network data is not allowed (see "Not allowed").
+8. **Never collide with a reserved route.** Slugs must not match the reserved list in `src/config/slugRules.ts` (for example `tools`, `favorites`, `recent`, `api`). The pre-build slug check fails on duplicates or reserved collisions.
+
+### 1.1 Naming a tool that is NOT in the catalog
+
+An agent never invents a name. Follow these steps in order:
+
+1. **Find the search phrase.** Write the 2–3 phrases a person would type to find this tool, for example "convert csv to excel", "csv to xlsx". Do not use feature words ("advanced", "pro", "smart") or brand words.
+2. **Pick the main one.** Choose the shortest, most common phrase. If unsure, check the autocomplete suggestions on Google (search the phrase and read the suggestions) and use the one that appears first.
+3. **Build the slug from the pattern:**
+   - Converter: `{from}-to-{to}` (`csv-to-xlsx`)
+   - Action on a file type: `{verb}-{noun}` (`rotate-pdf`, `compress-image`)
+   - Calculator: `{thing}-calculator` (`gst-calculator`)
+   - Generator: `{thing}-generator` (`invoice-generator`)
+   - Checker or validator: `{thing}-checker` or `{thing}-validator`
+   - Formatter or minifier: `{language}-formatter`, `{language}-minifier`
+   - Viewer or reference: `{thing}-viewer`, `{thing}-reference`
+   - Slug is lowercase, hyphenated, English, no extra words.
+4. **Make the H1** the same phrase in Title Case, using the pattern above (`CSV to XLSX`).
+5. **Check for duplicates.** Search `src/config/tools.ts` and this catalog for the slug and for near-synonyms. If one exists, do not create a new tool. Add your phrase to its `aliases` instead.
+6. **Add it to this catalog first** (right category, with phase), then to `src/config/tools.ts` with `keyword` and `aliases`. A tool that is in the registry but not in this file is a mistake.
+7. **If you cannot find a clear search phrase, do not build the tool.** Ask the owner. Do not guess a name.
+
+## 2. Per-tool SEO requirements
+
+Every tool page needs all of these. A tool without them is not done.
+
+| Element | Rule |
+|---|---|
+| `<title>` | `{H1} Online, Free, No Upload \| {SITE}` — max 60 chars. Drop "Online" or "Free" if over the limit. |
+| Meta description | 140–160 chars. Say what it does, that it is free and runs in the browser. Unique per tool. |
+| H1 | Exactly the H1 from the catalog below. One per page. |
+| Intro | 1–2 original sentences under the H1 that include the primary keyword. |
+| How to use | 3–5 numbered steps (real text, not an image). |
+| FAQ | 3–5 questions, rendered as real HTML and as `FAQPage` JSON-LD. |
+| Schema | `WebApplication` JSON-LD (free, browser, no sign-up) + `BreadcrumbList`. |
+| Related tools | 4–6 internal links to tools in the same category or the next step in the workflow. |
+| Canonical | Self-referencing canonical URL at `https://tooldrop.online/{slug}`. |
+| Rendering | The page text (title, intro, steps, FAQ) must be in the pre-rendered HTML, not injected by client JS. |
+| Sitemap | Every tool is in `sitemap.xml` (split into chunks of 500 URLs when the catalog grows). |
+
+Registry fields every tool needs in `src/config/tools.ts`:
+
+```ts
+{
+  slug: "merge-pdf",              // canonical route: /merge-pdf (from this catalog)
+  title: "Merge PDF",             // H1
+  category: "pdf",                // one of the category ids below
+  keyword: "merge pdf",           // primary search keyword
+  aliases: ["combine pdf", "join pdf files"], // secondary keywords for search + copy
+  phase: 1,                       // 1, 2 or 3 (see section 3)
+  description: "…",               // meta description, original copy
+  load: () => import("@/tools/pdf/merge-pdf"), // lazy import, one chunk per tool
+}
+
+The legacy path `/tools/{slug}` must 301 redirect to `/{slug}` and must never be
+used in canonical tags, sitemap entries, internal links, JSON-LD or Open Graph URLs.
+Slugs must be unique, lowercase, hyphenated, and must not appear in the reserved
+slug list in `src/config/slugRules.ts`. `npm run build` fails on a collision.
+```
+
+## 3. Phases and architecture
+
+- **Phase 1**: high search volume, simple, light bundle. Ship first.
+- **Phase 2**: medium volume or heavier logic.
+- **Phase 3**: needs a large library or WASM (video, OCR, ML). Lazy load only, never in the shared bundle, and show a size warning before loading.
+
+Architecture rules so the catalog can grow past 500 tools:
+
+1. **One lazy chunk per tool** (`load: () => import(...)`). Never import tool code from the registry, layout or homepage.
+2. **Registry is data only** (slug, title, keyword, category, phase). The homepage, search and sitemap read this, not tool code.
+3. **Heavy libraries load on demand** inside the tool (`pdf-lib`, `ffmpeg.wasm`, `tesseract.js`). Cache them for offline use with the service worker.
+4. **Use `generateStaticParams`** for `/[slug]` so every tool is a static HTML page. `/tools/[slug]` is only a 301 redirect route to `/[slug]`.
+5. **Programmatic variants** (section 5) share one component, so 40 size or unit pages cost one component each, not 40.
+6. **Build in batches by category.** Do not add more than ~25 tools in one change. Run `next build` and check route count and build time after each batch.
+
+## 4. Catalog
+
+Format: `slug` — H1 — phase. Statuses: ✅ = already in the registry (check `src/config/tools.ts`; do not duplicate).
+
+### 4.1 PDF (`pdf`)
+
+| Slug | H1 | P |
+|---|---|---|
+| `merge-pdf` | Merge PDF | 1 |
+| `split-pdf` | Split PDF | 1 |
+| `compress-pdf` | Compress PDF | 1 |
+| `rotate-pdf` | Rotate PDF | 1 |
+| `delete-pdf-pages` | Delete PDF Pages | 1 |
+| `extract-pdf-pages` | Extract Pages from PDF | 1 |
+| `reorder-pdf-pages` | Reorder PDF Pages | 1 |
+| `jpg-to-pdf` | JPG to PDF | 1 |
+| `png-to-pdf` | PNG to PDF | 1 |
+| `image-to-pdf` | Image to PDF | 1 |
+| `text-to-pdf` | Text to PDF | 1 |
+| `pdf-to-jpg` | PDF to JPG | 1 |
+| `pdf-to-png` | PDF to PNG | 1 |
+| `add-page-numbers-to-pdf` | Add Page Numbers to PDF | 1 |
+| `add-watermark-to-pdf` | Add Watermark to PDF | 1 |
+| `sign-pdf` | Sign PDF | 2 |
+| `crop-pdf` | Crop PDF | 2 |
+| `resize-pdf-pages` | Resize PDF Pages | 2 |
+| `pdf-to-text` | PDF to Text | 2 |
+| `pdf-to-grayscale` | Convert PDF to Grayscale | 2 |
+| `flatten-pdf` | Flatten PDF | 2 |
+| `edit-pdf-metadata` | Edit PDF Metadata | 2 |
+| `remove-pdf-metadata` | Remove PDF Metadata | 2 |
+| `extract-images-from-pdf` | Extract Images from PDF | 2 |
+| `combine-pdf-pages-on-one-sheet` | Combine PDF Pages on One Sheet | 2 |
+| `protect-pdf-with-password` | Protect PDF with Password | 2 |
+| `unlock-pdf` | Unlock PDF | 2 |
+| `repair-pdf` | Repair PDF | 3 |
+| `compare-pdfs` | Compare PDFs | 3 |
+| `ocr-pdf` | OCR PDF (Make PDF Searchable) | 3 |
+| `html-to-pdf` | HTML to PDF | 3 |
+
+### 4.2 Image (`image`)
+
+| Slug | H1 | P |
+|---|---|---|
+| `compress-image` | Compress Image | 1 |
+| `compress-jpg` | Compress JPG | 1 |
+| `compress-png` | Compress PNG | 1 |
+| `resize-image` | Resize Image | 1 |
+| `crop-image` | Crop Image | 1 |
+| `rotate-image` | Rotate Image | 1 |
+| `flip-image` | Flip Image | 1 |
+| `jpg-to-png` | JPG to PNG | 1 |
+| `png-to-jpg` | PNG to JPG | 1 |
+| `webp-to-jpg` | WebP to JPG | 1 |
+| `webp-to-png` | WebP to PNG | 1 |
+| `jpg-to-webp` | JPG to WebP | 1 |
+| `png-to-webp` | PNG to WebP | 1 |
+| `heic-to-jpg` | HEIC to JPG | 1 |
+| `heic-to-png` | HEIC to PNG | 2 |
+| `avif-to-jpg` | AVIF to JPG | 2 |
+| `jpg-to-avif` | JPG to AVIF | 2 |
+| `svg-to-png` | SVG to PNG | 1 |
+| `image-to-base64` | Image to Base64 | 1 |
+| `base64-to-image` | Base64 to Image | 1 |
+| `passport-photo-maker` | Passport Photo Maker | 1 |
+| `add-text-to-image` | Add Text to Image | 1 |
+| `add-watermark-to-image` | Add Watermark to Image | 1 |
+| `blur-image` | Blur Image | 2 |
+| `pixelate-image` | Pixelate Image | 2 |
+| `image-to-grayscale` | Convert Image to Grayscale | 2 |
+| `invert-image-colors` | Invert Image Colors | 2 |
+| `round-image-corners` | Round Image Corners | 2 |
+| `add-border-to-image` | Add Border to Image | 2 |
+| `image-color-picker` | Image Color Picker | 1 |
+| `extract-colors-from-image` | Extract Colors from Image | 2 |
+| `exif-viewer` | EXIF Data Viewer | 2 |
+| `remove-exif-data` | Remove EXIF Data | 1 |
+| `photo-collage-maker` | Photo Collage Maker | 2 |
+| `meme-generator` | Meme Generator | 2 |
+| `gif-maker` | GIF Maker | 2 |
+| `split-gif-frames` | Split GIF into Frames | 2 |
+| `image-to-ascii-art` | Image to ASCII Art | 2 |
+| `social-media-image-resizer` | Social Media Image Resizer | 2 |
+| `favicon-generator` | Favicon Generator | 1 |
+| `ico-converter` | Image to ICO Converter | 2 |
+| `remove-background` | Remove Image Background | 3 |
+| `image-upscaler` | Image Upscaler | 3 |
+
+### 4.3 Text (`text`)
+
+| Slug | H1 | P |
+|---|---|---|
+| `word-counter` | Word Counter | 1 |
+| `character-counter` | Character Counter | 1 |
+| `sentence-counter` | Sentence Counter | 2 |
+| `paragraph-counter` | Paragraph Counter | 2 |
+| `case-converter` | Case Converter | 1 |
+| `remove-duplicate-lines` | Remove Duplicate Lines | 1 |
+| `sort-lines` | Sort Lines Alphabetically | 1 |
+| `remove-extra-spaces` | Remove Extra Spaces | 1 |
+| `remove-line-breaks` | Remove Line Breaks | 1 |
+| `find-and-replace-text` | Find and Replace Text | 1 |
+| `text-diff-checker` | Text Diff Checker | 1 |
+| `lorem-ipsum-generator` | Lorem Ipsum Generator | 1 |
+| `slug-generator` | Slug Generator | 1 |
+| `reverse-text` | Reverse Text | 2 |
+| `text-repeater` | Text Repeater | 2 |
+| `upside-down-text` | Upside Down Text Generator | 2 |
+| `fancy-text-generator` | Fancy Text Generator | 2 |
+| `text-to-binary` | Text to Binary | 1 |
+| `binary-to-text` | Binary to Text | 1 |
+| `text-to-morse-code` | Text to Morse Code | 2 |
+| `morse-code-translator` | Morse Code Translator | 2 |
+| `rot13-encoder-decoder` | ROT13 Encoder / Decoder | 2 |
+| `remove-accents` | Remove Accents from Text | 2 |
+| `remove-emojis` | Remove Emojis from Text | 2 |
+| `reading-time-calculator` | Reading Time Calculator | 1 |
+| `readability-score-checker` | Readability Score Checker | 2 |
+| `keyword-density-checker` | Keyword Density Checker | 2 |
+| `text-to-list` | Text to List Converter | 2 |
+| `list-randomizer` | List Randomizer | 2 |
+| `random-word-generator` | Random Word Generator | 2 |
+| `markdown-editor` | Markdown Editor | 1 |
+| `markdown-to-html` | Markdown to HTML | 1 |
+| `html-to-markdown` | HTML to Markdown | 2 |
+| `text-to-handwriting` | Text to Handwriting | 2 |
+| `text-to-speech` | Text to Speech | 2 |
+| `speech-to-text` | Speech to Text | 3 |
+
+### 4.4 Developer (`developer`)
+
+| Slug | H1 | P |
+|---|---|---|
+| `json-formatter` ✅ | JSON Formatter | 1 |
+| `json-validator` | JSON Validator | 1 |
+| `json-minifier` | JSON Minifier | 1 |
+| `json-to-csv` | JSON to CSV | 1 |
+| `csv-to-json` | CSV to JSON | 1 |
+| `json-to-yaml` | JSON to YAML | 1 |
+| `yaml-to-json` | YAML to JSON | 1 |
+| `json-to-xml` | JSON to XML | 2 |
+| `xml-to-json` | XML to JSON | 2 |
+| `json-to-typescript` | JSON to TypeScript | 1 |
+| `json-diff` | JSON Diff | 2 |
+| `json-path-tester` | JSONPath Tester | 2 |
+| `xml-formatter` | XML Formatter | 1 |
+| `html-formatter` | HTML Formatter | 1 |
+| `html-minifier` | HTML Minifier | 2 |
+| `css-formatter` | CSS Formatter | 1 |
+| `css-minifier` | CSS Minifier | 1 |
+| `javascript-formatter` | JavaScript Formatter | 1 |
+| `javascript-minifier` | JavaScript Minifier | 1 |
+| `sql-formatter` | SQL Formatter | 1 |
+| `regex-tester` | Regex Tester | 1 |
+| `base64-encoder-decoder` | Base64 Encoder / Decoder | 1 |
+| `url-encoder-decoder` | URL Encoder / Decoder | 1 |
+| `html-entity-encoder-decoder` | HTML Entity Encoder / Decoder | 2 |
+| `jwt-decoder` | JWT Decoder | 1 |
+| `uuid-generator` | UUID Generator | 1 |
+| `ulid-generator` | ULID Generator | 2 |
+| `unix-timestamp-converter` | Unix Timestamp Converter | 1 |
+| `cron-expression-generator` | Cron Expression Generator | 1 |
+| `cron-expression-explainer` | Cron Expression Explainer | 2 |
+| `diff-checker` | Diff Checker | 1 |
+| `user-agent-parser` | User Agent Parser | 2 |
+| `http-status-codes` | HTTP Status Codes Reference | 2 |
+| `chmod-calculator` | Chmod Calculator | 2 |
+| `gitignore-generator` | .gitignore Generator | 2 |
+| `htaccess-generator` | .htaccess Generator | 3 |
+| `curl-to-fetch` | cURL to Fetch Converter | 2 |
+| `query-string-parser` | Query String Parser | 2 |
+| `url-parser` | URL Parser | 2 |
+| `markdown-table-generator` | Markdown Table Generator | 1 |
+| `escape-unescape-json-string` | JSON Escape / Unescape | 2 |
+| `number-base-converter` | Number Base Converter | 1 |
+| `svg-optimizer` | SVG Optimizer | 2 |
+| `px-to-rem-converter` | PX to REM Converter | 1 |
+| `css-gradient-generator` | CSS Gradient Generator | 1 |
+| `box-shadow-generator` | CSS Box Shadow Generator | 1 |
+| `border-radius-generator` | CSS Border Radius Generator | 2 |
+| `flexbox-generator` | CSS Flexbox Generator | 2 |
+| `css-grid-generator` | CSS Grid Generator | 2 |
+| `glassmorphism-generator` | Glassmorphism CSS Generator | 2 |
+
+### 4.5 Security and generators (`security`)
+
+| Slug | H1 | P |
+|---|---|---|
+| `password-generator` | Password Generator | 1 |
+| `passphrase-generator` | Passphrase Generator | 2 |
+| `password-strength-checker` | Password Strength Checker | 1 |
+| `random-string-generator` | Random String Generator | 1 |
+| `random-number-generator` | Random Number Generator | 1 |
+| `random-pin-generator` | Random PIN Generator | 2 |
+| `hash-generator` | Hash Generator (MD5, SHA-1, SHA-256) | 1 |
+| `md5-generator` | MD5 Hash Generator | 1 |
+| `sha256-generator` | SHA-256 Hash Generator | 1 |
+| `hmac-generator` | HMAC Generator | 2 |
+| `bcrypt-generator` | Bcrypt Hash Generator | 2 |
+| `file-hash-checker` | File Hash Checker | 1 |
+| `aes-encrypt-decrypt-text` | AES Text Encrypt / Decrypt | 2 |
+| `totp-code-generator` | TOTP Code Generator | 2 |
+
+### 4.6 QR and barcodes (`qr`)
+
+| Slug | H1 | P |
+|---|---|---|
+| `qr-code-generator` | QR Code Generator | 1 |
+| `link-to-qr-generator` ✅ | Link to QR Code Generator | 1 |
+| `wifi-qr-code-generator` | WiFi QR Code Generator | 1 |
+| `upi-qr-code-generator` | UPI QR Code Generator | 1 |
+| `whatsapp-qr-code-generator` | WhatsApp QR Code Generator | 1 |
+| `vcard-qr-code-generator` | vCard QR Code Generator | 2 |
+| `email-qr-code-generator` | Email QR Code Generator | 2 |
+| `sms-qr-code-generator` | SMS QR Code Generator | 2 |
+| `text-to-qr-code` | Text to QR Code | 2 |
+| `qr-code-scanner` | QR Code Scanner | 1 |
+| `barcode-generator` | Barcode Generator | 1 |
+| `barcode-scanner` | Barcode Scanner | 2 |
+| `whatsapp-link-generator` | WhatsApp Link Generator | 1 |
+
+### 4.7 Converters and units (`converters`)
+
+| Slug | H1 | P |
+|---|---|---|
+| `unit-converter` | Unit Converter | 1 |
+| `length-converter` | Length Converter | 1 |
+| `weight-converter` | Weight Converter | 1 |
+| `temperature-converter` | Temperature Converter | 1 |
+| `area-converter` | Area Converter | 1 |
+| `volume-converter` | Volume Converter | 1 |
+| `speed-converter` | Speed Converter | 2 |
+| `time-converter` | Time Converter | 2 |
+| `data-storage-converter` | Data Storage Converter (MB to GB) | 1 |
+| `number-to-words` | Number to Words | 1 |
+| `roman-numeral-converter` | Roman Numeral Converter | 1 |
+| `decimal-to-fraction` | Decimal to Fraction | 1 |
+| `fraction-to-decimal` | Fraction to Decimal | 1 |
+| `hex-to-rgb` | HEX to RGB | 1 |
+| `rgb-to-hex` | RGB to HEX | 1 |
+| `color-converter` | Color Converter (HEX, RGB, HSL, CMYK) | 1 |
+| `timezone-converter` | Time Zone Converter | 1 |
+| `cooking-measurement-converter` | Cooking Measurement Converter | 2 |
+| `cups-to-grams` | Cups to Grams | 2 |
+| `shoe-size-converter` | Shoe Size Converter | 2 |
+| `clothing-size-converter` | Clothing Size Converter | 3 |
+| `acres-to-square-feet` | Acres to Square Feet | 2 |
+| `sq-ft-to-sq-m` | Square Feet to Square Meters | 2 |
+
+### 4.8 Calculators and math (`calculators`)
+
+| Slug | H1 | P |
+|---|---|---|
+| `percentage-calculator` | Percentage Calculator | 1 |
+| `percentage-change-calculator` | Percentage Change Calculator | 1 |
+| `discount-calculator` | Discount Calculator | 1 |
+| `tip-calculator` | Tip Calculator | 1 |
+| `average-calculator` | Average Calculator | 1 |
+| `ratio-calculator` | Ratio Calculator | 2 |
+| `scientific-calculator` | Scientific Calculator | 1 |
+| `fraction-calculator` | Fraction Calculator | 2 |
+| `grade-calculator` | Grade Calculator | 2 |
+| `cgpa-to-percentage-calculator` | CGPA to Percentage Calculator | 1 |
+| `percentage-to-cgpa-calculator` | Percentage to CGPA Calculator | 2 |
+| `aspect-ratio-calculator` | Aspect Ratio Calculator | 1 |
+| `bmi-calculator` | BMI Calculator | 1 |
+| `bmr-calculator` | BMR Calculator | 2 |
+| `calorie-calculator` | Calorie Calculator | 2 |
+| `water-intake-calculator` | Water Intake Calculator | 2 |
+| `prime-number-checker` | Prime Number Checker | 2 |
+| `gcd-lcm-calculator` | GCD and LCM Calculator | 2 |
+| `quadratic-equation-solver` | Quadratic Equation Solver | 2 |
+| `standard-deviation-calculator` | Standard Deviation Calculator | 2 |
+| `permutation-combination-calculator` | Permutation and Combination Calculator | 2 |
+| `matrix-calculator` | Matrix Calculator | 3 |
+
+### 4.9 Finance (`finance`)
+
+| Slug | H1 | P |
+|---|---|---|
+| `emi-calculator` | EMI Calculator | 1 |
+| `loan-calculator` | Loan Calculator | 1 |
+| `sip-calculator` | SIP Calculator | 1 |
+| `lumpsum-calculator` | Lumpsum Calculator | 2 |
+| `fd-calculator` | FD Calculator | 1 |
+| `rd-calculator` | RD Calculator | 2 |
+| `ppf-calculator` | PPF Calculator | 2 |
+| `compound-interest-calculator` | Compound Interest Calculator | 1 |
+| `simple-interest-calculator` | Simple Interest Calculator | 1 |
+| `cagr-calculator` | CAGR Calculator | 1 |
+| `mortgage-calculator` | Mortgage Calculator | 2 |
+| `inflation-calculator` | Inflation Calculator | 2 |
+| `income-tax-calculator-india` | Income Tax Calculator (India) | 1 |
+| `hra-calculator` | HRA Calculator | 2 |
+| `gratuity-calculator` | Gratuity Calculator | 2 |
+| `salary-calculator-india` | In-Hand Salary Calculator (India) | 2 |
+| `tds-calculator` | TDS Calculator | 2 |
+| `break-even-calculator` | Break-Even Calculator | 2 |
+| `profit-margin-calculator` | Profit Margin Calculator | 1 |
+| `markup-calculator` | Markup Calculator | 2 |
+
+### 4.10 India business and GST (`business`)
+
+| Slug | H1 | P |
+|---|---|---|
+| `gst-calculator` | GST Calculator | 1 |
+| `reverse-gst-calculator` | Reverse GST Calculator | 1 |
+| `gst-invoice-generator` | GST Invoice Generator | 1 |
+| `invoice-generator` | Invoice Generator | 1 |
+| `quotation-generator` | Quotation Generator | 1 |
+| `delivery-challan-generator` | Delivery Challan Generator | 2 |
+| `credit-note-generator` | Credit Note Generator | 2 |
+| `purchase-order-generator` | Purchase Order Generator | 2 |
+| `receipt-generator` | Receipt Generator | 1 |
+| `rent-receipt-generator` | Rent Receipt Generator | 1 |
+| `salary-slip-generator` | Salary Slip Generator | 2 |
+| `amount-in-words-converter` | Amount in Words Converter (INR) | 1 |
+| `hsn-code-finder` | HSN Code Finder | 2 |
+| `gstin-validator` | GSTIN Validator | 2 |
+| `pan-number-validator` | PAN Number Validator | 2 |
+| `barcode-label-maker` | Barcode Label Maker | 2 |
+
+Notes: HSN data must be bundled as a static JSON file (no API calls). Tax rates change, so keep them in one data file with a "last updated" date shown on the page.
+
+### 4.11 Date and time (`datetime`)
+
+| Slug | H1 | P |
+|---|---|---|
+| `age-calculator` | Age Calculator | 1 |
+| `date-difference-calculator` | Date Difference Calculator | 1 |
+| `days-between-dates-calculator` | Days Between Dates Calculator | 1 |
+| `add-days-to-date-calculator` | Add Days to Date Calculator | 2 |
+| `business-days-calculator` | Business Days Calculator | 2 |
+| `countdown-timer` | Countdown Timer | 1 |
+| `stopwatch` | Online Stopwatch | 1 |
+| `pomodoro-timer` | Pomodoro Timer | 1 |
+| `world-clock` | World Clock | 2 |
+| `calendar-generator` | Printable Calendar Generator | 2 |
+| `week-number-calculator` | Week Number Calculator | 2 |
+
+### 4.12 Color and design (`design`)
+
+| Slug | H1 | P |
+|---|---|---|
+| `color-picker` | Color Picker | 1 |
+| `color-palette-generator` | Color Palette Generator | 1 |
+| `color-shades-generator` | Color Shades Generator | 2 |
+| `color-contrast-checker` | Color Contrast Checker | 1 |
+| `gradient-generator` | Gradient Generator | 1 |
+| `mesh-gradient-generator` | Mesh Gradient Generator | 2 |
+| `placeholder-image-generator` | Placeholder Image Generator | 2 |
+| `app-icon-generator` | App Icon Generator | 3 |
+| `svg-pattern-generator` | SVG Pattern Generator | 2 |
+
+### 4.13 SEO and web (`seo`)
+
+| Slug | H1 | P |
+|---|---|---|
+| `meta-tag-generator` | Meta Tag Generator | 1 |
+| `open-graph-tag-generator` | Open Graph Tag Generator | 1 |
+| `robots-txt-generator` | Robots.txt Generator | 1 |
+| `utm-link-builder` | UTM Link Builder | 1 |
+| `schema-markup-generator` | Schema Markup Generator | 2 |
+| `faq-schema-generator` | FAQ Schema Generator | 2 |
+| `sitemap-xml-generator` | Sitemap XML Generator | 2 |
+| `social-post-preview` | Social Media Post Preview | 3 |
+
+### 4.14 Random and fun (`fun`)
+
+| Slug | H1 | P |
+|---|---|---|
+| `random-name-picker` | Random Name Picker | 1 |
+| `wheel-spinner` | Spin the Wheel | 1 |
+| `coin-flip` | Coin Flip | 1 |
+| `dice-roller` | Dice Roller | 1 |
+| `random-team-generator` | Random Team Generator | 2 |
+| `secret-santa-generator` | Secret Santa Generator | 2 |
+| `yes-or-no-picker` | Yes or No Picker | 2 |
+
+### 4.15 Audio and video (`media`) — phase 3, lazy only
+
+| Slug | H1 | P |
+|---|---|---|
+| `compress-video` | Compress Video | 3 |
+| `trim-video` | Trim Video | 3 |
+| `video-to-mp3` | Video to MP3 | 3 |
+| `video-to-gif` | Video to GIF | 3 |
+| `gif-to-mp4` | GIF to MP4 | 3 |
+| `mp4-to-webm` | MP4 to WebM | 3 |
+| `mute-video` | Mute Video | 3 |
+| `compress-audio` | Compress Audio | 3 |
+| `trim-audio` | Trim Audio | 3 |
+| `mp3-to-wav` | MP3 to WAV | 3 |
+| `wav-to-mp3` | WAV to MP3 | 3 |
+| `voice-recorder` | Voice Recorder | 2 |
+| `screen-recorder` | Screen Recorder | 2 |
+| `microphone-test` | Microphone Test | 2 |
+| `webcam-test` | Webcam Test | 2 |
+
+## 5. Programmatic variants (long-tail pages from one component)
+
+These pages reuse one component with a preset. Each gets its own URL, title, H1, intro and FAQ, so they rank for the exact phrase. Store the presets in the registry, not in separate components. Each variant must have its own original intro text; do not ship identical pages with only the number changed.
+
+**File size targets (PDF and image):**
+- `compress-pdf-to-50kb`, `-100kb`, `-200kb`, `-300kb`, `-500kb`, `-1mb`, `-2mb`
+- `resize-image-to-20kb`, `-30kb`, `-50kb`, `-100kb`, `-200kb`, `-500kb`
+- `compress-jpg-to-100kb`, `compress-png-to-100kb`
+
+**Photo sizes (India forms):**
+- `passport-size-photo-maker` (35 x 45 mm), `resize-photo-for-aadhaar`, `resize-photo-for-pan-card`, `resize-signature-for-form`
+
+**Unit pairs (each links back to the main converter):**
+- `kg-to-lbs`, `lbs-to-kg`, `cm-to-inches`, `inches-to-cm`, `feet-to-cm`, `celsius-to-fahrenheit`, `fahrenheit-to-celsius`, `km-to-miles`, `miles-to-km`, `mb-to-gb`, `gb-to-mb`, `liters-to-gallons`, `sq-ft-to-sq-m`
+
+**GST rate pages:**
+- `gst-calculator-5-percent`, `-12-percent`, `-18-percent`, `-28-percent`
+
+**Loan and SIP presets:**
+- `home-loan-emi-calculator`, `car-loan-emi-calculator`, `personal-loan-emi-calculator`, `sip-calculator-for-1000-per-month`
+
+Rule of thumb: add a variant only if people search that exact phrase and the page can say something useful that is specific to it.
+
+## 6. Not allowed
+
+- Tools that need a server, an API key or a network call (live currency rates, IP lookup, YouTube downloaders, social-media downloaders, URL shorteners, AI text generators).
+- Tools that upload user files anywhere.
+- Copying competitor names, copy, tool order, layouts or icons.
+- Keyword stuffing, hidden text, or pages with the same body text under different titles.
+- Tool names that are not search phrases (mascots, puns, brand names).
+
+## 7. Checklist for every new tool
+
+- [ ] Slug and H1 match this catalog (or the new tool is added here first, with phase and category).
+- [ ] Added to `src/config/tools.ts` with keyword, aliases, phase, description and lazy `load`.
+- [ ] Title, meta description, intro, steps, FAQ and JSON-LD present and original.
+- [ ] 4–6 related-tool links.
+- [ ] Works offline with no network request (check the Network tab).
+- [ ] Added to the sitemap, and the page is pre-rendered in the HTML.
+- [ ] Uses the bento card, all three themes (light, dark, sketch) and CSS variables only, per `AGENTS.md`.
+- [ ] `next build` passes and route count and build time were checked.
+
+## 8. Counts
+
+About 330 base tools above, plus about 60 programmatic variants (section 5), for about 390 pages without 390 components. To go further, add new categories here first (for example health, students, real estate, legal templates), then build.

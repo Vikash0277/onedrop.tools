@@ -6,15 +6,18 @@ import { Download, Gauge, RefreshCw, Trash2 } from "lucide-react";
 import {
   ImageMime,
   formatBytes,
-  isImageMime,
   outputFileName,
   downloadBlob,
-  processImageFile,
 } from "@/lib/image";
+import {
+  imageCompressEngine,
+  type ImageCompressFormat,
+} from "@/lib/engines/image";
+import { EngineError } from "@/lib/engines/runtime";
 import { usePendingInput } from "@/hooks/usePendingInput";
 import { ImageDropzone } from "@/components/tools/image/ImageDropzone";
 
-type OutputChoice = "auto" | ImageMime;
+type OutputChoice = ImageCompressFormat;
 
 interface QueueItem {
   id: string;
@@ -26,11 +29,6 @@ interface QueueItem {
   outputMime?: ImageMime;
   dimensions?: { width: number; height: number };
   error?: string;
-}
-
-function resolveOutputMime(file: File, choice: OutputChoice): ImageMime {
-  if (choice !== "auto") return choice;
-  return isImageMime(file.type) ? file.type : "image/jpeg";
 }
 
 export function ImageCompressor() {
@@ -61,6 +59,12 @@ export function ImageCompressor() {
       setQueue(items);
 
       const maxWidthValue = Number.parseInt(maxWidth, 10);
+      const options = {
+        format,
+        quality,
+        maxWidth: Number.isFinite(maxWidthValue) ? maxWidthValue : undefined,
+        background,
+      };
 
       for (const item of items) {
         setQueue((prev) =>
@@ -69,17 +73,21 @@ export function ImageCompressor() {
           )
         );
 
-        const outputMime = resolveOutputMime(item.file, format);
-
         try {
-          const result = await processImageFile(item.file, {
-            mime: outputMime,
-            quality,
-            maxWidth: Number.isFinite(maxWidthValue) ? maxWidthValue : undefined,
-            background:
-              outputMime === "image/jpeg" ? background : undefined,
-          });
-          const url = URL.createObjectURL(result.blob);
+          const result = await imageCompressEngine.run(
+            { files: [item.file] },
+            options,
+            { signal: new AbortController().signal }
+          );
+          const output = result.outputs[0];
+          const blob = output?.blob;
+          const data = output?.data;
+          if (!blob || !data) {
+            throw new Error("Compression returned no output.");
+          }
+
+          const outputMime = data.outputMime;
+          const url = URL.createObjectURL(blob);
           outputUrls.current.push(url);
 
           setQueue((prev) =>
@@ -88,24 +96,32 @@ export function ImageCompressor() {
                 ? {
                     ...q,
                     status: "done",
-                    blob: result.blob,
+                    blob,
                     url,
-                    outputSize: result.blob.size,
+                    outputSize: blob.size,
                     outputMime,
-                    dimensions: { width: result.width, height: result.height },
+                    dimensions: {
+                      width: data.width,
+                      height: data.height,
+                    },
                   }
                 : q
             )
           );
         } catch (err) {
+          const message =
+            err instanceof EngineError
+              ? err.issues[0]?.message ?? err.message
+              : err instanceof Error
+                ? err.message
+                : "Compression failed.";
           setQueue((prev) =>
             prev.map((q) =>
               q.id === item.id
                 ? {
                     ...q,
                     status: "error",
-                    error:
-                      err instanceof Error ? err.message : "Compression failed.",
+                    error: message,
                   }
                 : q
             )

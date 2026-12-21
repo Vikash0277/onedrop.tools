@@ -17,6 +17,11 @@ import {
   consumePendingText,
   setPendingText,
 } from "@/lib/pendingInputStore";
+import {
+  formatJsonIfValid,
+  jsonEngine,
+  validateJsonInput,
+} from "@/lib/engines/json";
 
 const SAMPLE_JSON = {
   app: "tooldrop",
@@ -38,11 +43,7 @@ export function JsonFormatter() {
       const pendingText = consumePendingText("json-formatter");
       if (pendingText !== null) {
         queueMicrotask(() => {
-          try {
-            setInput(JSON.stringify(JSON.parse(pendingText), null, 2));
-          } catch {
-            setInput(pendingText);
-          }
+          setInput(formatJsonIfValid(pendingText, 2));
         });
       }
       const pendingFile = consumePendingFile("json-formatter");
@@ -58,19 +59,15 @@ export function JsonFormatter() {
   }, []);
 
   const parsed = useMemo(() => {
-    if (!input.trim()) {
-      return { valid: true, error: null as string | null };
-    }
-    try {
-      JSON.parse(input);
-      return { valid: true, error: null as string | null };
-    } catch (err) {
-      return {
-        valid: false,
-        error: err instanceof Error ? err.message : "Invalid JSON",
-      };
-    }
-  }, [input]);
+    const issues = validateJsonInput(
+      { text: input },
+      { mode: "format", indent }
+    );
+    return {
+      valid: issues.length === 0,
+      error: issues[0]?.message ?? null,
+    };
+  }, [indent, input]);
 
   const stats = useMemo(() => {
     const lines = input ? input.split("\n").length : 0;
@@ -78,22 +75,32 @@ export function JsonFormatter() {
     return { lines, chars };
   }, [input]);
 
-  const handleFormat = (spaces: 2 | 4) => {
+  const handleFormat = async (spaces: 2 | 4) => {
     setIndent(spaces);
     if (!input.trim()) return;
     try {
-      const obj = JSON.parse(input);
-      setInput(JSON.stringify(obj, null, spaces));
+      const result = await jsonEngine.run(
+        { text: input },
+        { mode: "format", indent: spaces },
+        { signal: new AbortController().signal }
+      );
+      const output = result.outputs[0];
+      if (typeof output?.text === "string") setInput(output.text);
     } catch {
       // Error banner already displays syntax issue
     }
   };
 
-  const handleMinify = () => {
+  const handleMinify = async () => {
     if (!input.trim()) return;
     try {
-      const obj = JSON.parse(input);
-      setInput(JSON.stringify(obj));
+      const result = await jsonEngine.run(
+        { text: input },
+        { mode: "minify", indent },
+        { signal: new AbortController().signal }
+      );
+      const output = result.outputs[0];
+      if (typeof output?.text === "string") setInput(output.text);
     } catch {
       // Error banner already displays syntax issue
     }
@@ -137,7 +144,7 @@ export function JsonFormatter() {
         <div className="flex flex-wrap items-center gap-2">
           <button
             type="button"
-            onClick={() => handleFormat(2)}
+            onClick={() => void handleFormat(2)}
             className={`rounded-lg px-3 py-1.5 text-xs font-medium transition-colors ${
               indent === 2
                 ? "bg-[var(--accent-primary)] text-[var(--accent-contrast)]"
@@ -148,7 +155,7 @@ export function JsonFormatter() {
           </button>
           <button
             type="button"
-            onClick={() => handleFormat(4)}
+            onClick={() => void handleFormat(4)}
             className={`rounded-lg px-3 py-1.5 text-xs font-medium transition-colors ${
               indent === 4
                 ? "bg-[var(--accent-primary)] text-[var(--accent-contrast)]"
@@ -159,7 +166,7 @@ export function JsonFormatter() {
           </button>
           <button
             type="button"
-            onClick={handleMinify}
+            onClick={() => void handleMinify()}
             className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-3 py-1.5 text-xs font-medium text-[var(--text-secondary)] transition-colors hover:text-[var(--text-primary)]"
           >
             Minify

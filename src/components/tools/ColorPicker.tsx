@@ -4,93 +4,47 @@ import { useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import { Copy, Check, ArrowRight } from "lucide-react";
 import { setPendingText } from "@/lib/pendingInputStore";
-
-function hexToRgb(hex: string): { r: number; g: number; b: number } | null {
-  const clean = hex.replace("#", "");
-  if (!/^[0-9a-fA-F]{6}$/.test(clean)) return null;
-  return {
-    r: parseInt(clean.slice(0, 2), 16),
-    g: parseInt(clean.slice(2, 4), 16),
-    b: parseInt(clean.slice(4, 6), 16),
-  };
-}
-
-function rgbToHsl(r: number, g: number, b: number): { h: number; s: number; l: number } {
-  const rn = r / 255;
-  const gn = g / 255;
-  const bn = b / 255;
-  const max = Math.max(rn, gn, bn);
-  const min = Math.min(rn, gn, bn);
-  const l = (max + min) / 2;
-  let h = 0;
-  let s = 0;
-
-  if (max !== min) {
-    const d = max - min;
-    s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
-    switch (max) {
-      case rn:
-        h = (gn - bn) / d + (gn < bn ? 6 : 0);
-        break;
-      case gn:
-        h = (bn - rn) / d + 2;
-        break;
-      case bn:
-        h = (rn - gn) / d + 4;
-        break;
-    }
-    h /= 6;
-  }
-
-  return {
-    h: Math.round(h * 360),
-    s: Math.round(s * 100),
-    l: Math.round(l * 100),
-  };
-}
-
-function mixHex(hex: string, target: number, ratio: number): string {
-  const rgb = hexToRgb(hex);
-  if (!rgb) return hex;
-  const mix = (c: number) =>
-    Math.round(c + (target - c) * ratio)
-      .toString(16)
-      .padStart(2, "0");
-  return `#${mix(rgb.r)}${mix(rgb.g)}${mix(rgb.b)}`;
-}
+import {
+  colorEngine,
+  inspectColor,
+  validateColorInput,
+} from "@/lib/engines/color";
+import { EngineError } from "@/lib/engines/runtime";
 
 export function ColorPicker() {
   const router = useRouter();
   const [hexInput, setHexInput] = useState("#2563eb");
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
 
-  const validHex = useMemo(() => {
-    const trimmed = hexInput.trim();
-    const withHash = trimmed.startsWith("#") ? trimmed : `#${trimmed}`;
-    return /^#[0-9a-fA-F]{6}$/.test(withHash) ? withHash.toLowerCase() : "#2563eb";
-  }, [hexInput]);
-
-  const rgb = useMemo(() => hexToRgb(validHex)!, [validHex]);
-  const hsl = useMemo(() => rgbToHsl(rgb.r, rgb.g, rgb.b), [rgb]);
-
-  const formats = [
-    { key: "HEX", value: validHex },
-    { key: "RGB", value: `rgb(${rgb.r}, ${rgb.g}, ${rgb.b})` },
-    { key: "HSL", value: `hsl(${hsl.h}, ${hsl.s}%, ${hsl.l}%)` },
-  ];
-
-  const strip = [
-    mixHex(validHex, 255, 0.7),
-    mixHex(validHex, 255, 0.35),
-    validHex,
-    mixHex(validHex, 0, 0.35),
-    mixHex(validHex, 0, 0.7),
-  ];
+  const issues = useMemo(
+    () => validateColorInput({ text: hexInput }),
+    [hexInput]
+  );
+  const inspection = useMemo(() => inspectColor(hexInput), [hexInput]);
+  const { hex: validHex, formats, strip } = inspection;
 
   const copyValue = async (key: string, value: string) => {
     await navigator.clipboard.writeText(value);
     setCopiedKey(key);
     setTimeout(() => setCopiedKey(null), 1500);
+  };
+
+  const exportPalette = async () => {
+    try {
+      const result = await colorEngine.run(
+        { text: validHex },
+        {},
+        { signal: new AbortController().signal }
+      );
+      const jsonOutput = result.outputs.find((output) => output.id === "json");
+      if (!jsonOutput?.text) return;
+
+      setPendingText("json-formatter", jsonOutput.text);
+      window.dispatchEvent(new CustomEvent("onedrop:pending-input"));
+      router.push("/json-formatter");
+    } catch (error) {
+      if (!(error instanceof EngineError)) throw error;
+    }
   };
 
   return (
@@ -117,8 +71,19 @@ export function ColorPicker() {
             value={hexInput}
             onChange={(e) => setHexInput(e.target.value)}
             placeholder="#2563eb"
+            aria-invalid={issues.length > 0}
+            aria-describedby={issues.length > 0 ? "hex-input-error" : undefined}
             className="w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-3 py-2 font-mono text-sm text-[var(--text-primary)] focus:border-[var(--accent-primary)]"
           />
+          {issues.length > 0 && (
+            <p
+              id="hex-input-error"
+              role="alert"
+              className="mt-1 text-xs text-[var(--danger)]"
+            >
+              {issues[0].message}
+            </p>
+          )}
         </div>
       </div>
 
@@ -183,21 +148,7 @@ export function ColorPicker() {
       <div className="flex justify-end">
         <button
           type="button"
-          onClick={() => {
-            const payload = JSON.stringify(
-              {
-                hex: validHex,
-                rgb: `rgb(${rgb.r}, ${rgb.g}, ${rgb.b})`,
-                hsl: `hsl(${hsl.h}, ${hsl.s}%, ${hsl.l}%)`,
-                shades: strip,
-              },
-              null,
-              2
-            );
-            setPendingText("json-formatter", payload);
-            window.dispatchEvent(new CustomEvent("onedrop:pending-input"));
-            router.push("/json-formatter");
-          }}
+          onClick={() => void exportPalette()}
           className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--accent-primary)] bg-[var(--accent-soft)] px-3.5 py-2 text-xs font-medium text-[var(--accent-primary)] hover:opacity-90"
         >
           <span>Export Palette to JSON Formatter</span>

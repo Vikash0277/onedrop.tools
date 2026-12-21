@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import type { ComponentType } from "react";
 import { TOOLS, getToolBySlug } from "@/config/tools";
+import { SITE_URL } from "@/lib/site";
 import { ToolLayout } from "@/components/tools/ToolLayout";
 import { JsonFormatter } from "@/components/tools/JsonFormatter";
 import { QrGenerator } from "@/components/tools/QrGenerator";
@@ -83,17 +84,19 @@ export async function generateMetadata({
   if (!tool) {
     return { title: "Tool Not Found" };
   }
+  const toolPath = `/${tool.slug}`;
+  const toolUrl = new URL(toolPath, SITE_URL).toString();
   return {
     title: tool.seoTitle,
     description: tool.seoDescription,
     keywords: tool.keywords,
     alternates: {
-      canonical: `/${tool.slug}`,
+      canonical: toolPath,
     },
     openGraph: {
       title: tool.seoTitle,
       description: tool.seoDescription,
-      url: `/${tool.slug}`,
+      url: toolUrl,
       siteName: "tooldrop",
       type: "website",
       images: [
@@ -121,24 +124,64 @@ export default async function RootToolPage({
     notFound();
   }
 
-  const faqSchema = {
+  const toolPath = `/${tool.slug}`;
+  const toolUrl = new URL(toolPath, SITE_URL).toString();
+  const schema = {
     "@context": "https://schema.org",
-    "@type": "FAQPage",
-    mainEntity: tool.faqs.map((faq) => ({
-      "@type": "Question",
-      name: faq.question,
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: faq.answer,
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        name: tool.name,
+        url: toolUrl,
+        description: tool.seoDescription,
+        applicationCategory: "UtilitiesApplication",
+        operatingSystem: "Any",
+        browserRequirements: "Requires JavaScript and a modern web browser.",
+        isAccessibleForFree: true,
+        offers: {
+          "@type": "Offer",
+          price: "0",
+          priceCurrency: "USD",
+        },
       },
-    })),
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          {
+            "@type": "ListItem",
+            position: 1,
+            name: "tooldrop",
+            item: SITE_URL.toString(),
+          },
+          {
+            "@type": "ListItem",
+            position: 2,
+            name: tool.name,
+            item: toolUrl,
+          },
+        ],
+      },
+      {
+        "@type": "FAQPage",
+        mainEntity: tool.faqs.map((faq) => ({
+          "@type": "Question",
+          name: faq.question,
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: faq.answer,
+          },
+        })),
+      },
+    ],
   };
 
   return (
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(schema).replace(/</g, "\\u003c"),
+        }}
       />
       <ToolLayout tool={tool}>
         <ToolComponent />

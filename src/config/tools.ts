@@ -1,3 +1,5 @@
+import { assertValidToolSlugs } from "@/config/slugRules";
+
 export type ToolCategory =
   | "business"
   | "pdf"
@@ -158,10 +160,29 @@ export interface ToolDefinition {
     | "Binary"
     | "Eraser"
     | "PaintBucket"
-    | "Wand2";
+    | "Wand2"
+    | "FileCode2"
+    | "Code2"
+    | "ListChecks"
+    | "Regex"
+    | "Clock"
+    | "KeyRound"
+    | "Fingerprint"
+    | "Table2"
+    | "Hash"
+    | "Ruler"
+    | "FileJson"
+    | "FileType"
+    | "Link2"
+    | "Diff"
+    | "CalendarClock"
+    | "Database";
   seoTitle: string;
   seoDescription: string;
   faqs: ToolFaq[];
+  intro?: string;
+  howTo?: string[];
+  related?: string[];
 }
 
 export const CATEGORY_LABELS: Record<ToolCategory, string> = {
@@ -858,6 +879,8 @@ export const TOOLS: ToolDefinition[] = [
     ],
   },
 ];
+
+assertValidToolSlugs(TOOLS.map((tool) => tool.slug));
 
 export function getToolBySlug(slug: string): ToolDefinition | undefined {
   return TOOLS.find((t) => t.slug === slug);

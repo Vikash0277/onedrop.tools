@@ -4,11 +4,14 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
+    "prebuild": "npm run check:slugs",
     "build": "next build",
     "cf:build": "opennextjs-cloudflare build",
     "deploy": "opennextjs-cloudflare build && wrangler deploy",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "check:slugs": "tsx scripts/check-tool-slugs.ts",
+    "test": "tsx --test src/config/*.test.ts src/lib/engines/*.test.ts"
   },
   "dependencies": {
     "geist": "^1.9.2",
@@ -16,9 +19,13 @@
     "next": "16.5.2",
     "next-themes": "^0.4.6",
     "pdf-lib": "^1.17.1",
+    "prettier": "^3.10.3",
     "qrcode": "^1.5.4",
     "react": "19.3.1",
-    "react-dom": "19.3.1"
+    "react-dom": "19.3.1",
+    "sql-formatter": "^15.10.1",
+    "terser": "^5.51.4",
+    "yaml": "^2.9.1"
   },
   "devDependencies": {
     "@opennextjs/cloudflare": "^1.21.1",
@@ -30,6 +37,7 @@
     "eslint": "^10",
     "eslint-config-next": "16.5.0",
     "tailwindcss": "4.3.3",
+    "tsx": "^4.23.16",
     "typescript": "^5",
     "wrangler": "^4.176.0"
   }
