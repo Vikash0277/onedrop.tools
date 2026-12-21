@@ -71,7 +71,7 @@ export function ThemeToggle({ expanded = false }: ThemeToggleProps) {
               type="button"
               onClick={() => setTheme(id)}
               aria-pressed={isActive}
-              className={`flex flex-col items-center justify-center gap-0.5 rounded-lg px-1 py-1.5 text-[10px] font-medium transition-colors focus-visible:outline-2 focus-visible:outline-[var(--accent-primary)] ${
+              className={`flex flex-col items-center justify-center gap-0.5 rounded-lg px-1 py-1.5 text-xs font-medium transition-colors focus-visible:outline-2 focus-visible:outline-[var(--accent-primary)] ${
                 isActive
                   ? "bg-[var(--bg-card)] text-[var(--text-primary)] shadow-xs"
                   : "text-[var(--text-muted)] hover:text-[var(--text-primary)]"

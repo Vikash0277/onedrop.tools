@@ -287,14 +287,14 @@ export function Dashboard() {
       />
 
       {/* Main Content Area */}
-      <div className="dashboard-content flex min-w-0 flex-1 flex-col px-5 pb-10 pt-6 sm:px-8 md:px-10">
+      <div className="dashboard-content flex min-w-0 max-w-full flex-1 flex-col px-5 pb-10 pt-6 sm:px-8 md:px-10">
         {/* Top Large Search / Paste / Drop Bar + Works Offline Badge */}
-        <header className="dashboard-search mb-10">
+        <header className="dashboard-search mb-10 min-w-0">
           <TopSearchBar onOpenSpotlight={() => setSpotlightOpen(true)} />
         </header>
 
         {/* Headline + One-Click Shortcuts */}
-        <section className="mb-7" aria-labelledby="hero-heading">
+        <section className="mb-7 min-w-0 w-full" aria-labelledby="hero-heading">
           <div className="mb-4 flex flex-wrap items-end justify-between gap-3">
             <div>
               <div className="mb-2 flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.18em] text-[var(--accent-primary)]">
@@ -322,7 +322,7 @@ export function Dashboard() {
             )}
           </div>
 
-          <div className="quick-shortcuts mt-5 flex gap-2 overflow-x-auto pb-1">
+          <div className="quick-shortcuts mt-5 flex w-full max-w-full gap-2 overflow-x-auto pb-1">
             {QUICK_SHORTCUTS.map((shortcut) => (
               <Link
                 key={shortcut.slug}

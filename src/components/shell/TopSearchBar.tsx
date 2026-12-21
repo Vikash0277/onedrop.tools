@@ -182,7 +182,7 @@ export function TopSearchBar({ onOpenSpotlight }: TopSearchBarProps) {
   };
 
   return (
-    <div className="relative flex w-full items-center gap-3">
+    <div className="relative flex w-full min-w-0 items-center gap-3">
       <div
         onDragOver={(e) => {
           if (e.dataTransfer?.types.includes("Files")) {
@@ -204,7 +204,7 @@ export function TopSearchBar({ onOpenSpotlight }: TopSearchBarProps) {
             handleFiles(e.dataTransfer.files);
           }
         }}
-        className={`relative flex h-11 flex-1 items-center gap-2.5 rounded-full border px-4 transition-colors sm:h-12 ${
+        className={`relative flex h-11 min-w-0 flex-1 items-center gap-2.5 rounded-full border px-4 transition-colors sm:h-12 ${
           dragOver
             ? "border-[var(--accent-primary)] bg-[var(--accent-soft)]"
             : "border-[var(--border-subtle)] bg-[var(--bg-card)] focus-within:border-[var(--accent-primary)] hover:border-[var(--border-strong)]"

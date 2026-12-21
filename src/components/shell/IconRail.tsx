@@ -138,7 +138,7 @@ export function IconRail({
             href="/"
             onClick={(e) => handleCategoryClick(e, "all")}
             title="All tools"
-            className={`flex items-center gap-2.5 rounded-xl px-2.5 py-2 text-xs font-medium transition focus-visible:outline-2 focus-visible:outline-[var(--accent-primary)] ${
+            className={`flex items-center gap-2.5 rounded-xl px-2.5 py-2 text-sm font-medium transition focus-visible:outline-2 focus-visible:outline-[var(--accent-primary)] ${
               isHome && activeCategory === "all"
                 ? "bg-[var(--accent-soft)] text-[var(--accent-primary)]"
                 : "text-[var(--text-secondary)] hover:bg-[var(--bg-card-hover)] hover:text-[var(--text-primary)]"
@@ -152,7 +152,7 @@ export function IconRail({
           <Link
             href="/favorites"
             title="Favorites"
-            className={`flex items-center gap-2.5 rounded-xl px-2.5 py-2 text-xs font-medium transition focus-visible:outline-2 focus-visible:outline-[var(--accent-primary)] ${
+            className={`flex items-center gap-2.5 rounded-xl px-2.5 py-2 text-sm font-medium transition focus-visible:outline-2 focus-visible:outline-[var(--accent-primary)] ${
               pathname === "/favorites"
                 ? "bg-[var(--accent-soft)] text-[var(--accent-primary)]"
                 : "text-[var(--text-secondary)] hover:bg-[var(--bg-card-hover)] hover:text-[var(--text-primary)]"
@@ -173,7 +173,7 @@ export function IconRail({
           <Link
             href="/recent"
             title="Recent"
-            className={`flex items-center gap-2.5 rounded-xl px-2.5 py-2 text-xs font-medium transition focus-visible:outline-2 focus-visible:outline-[var(--accent-primary)] ${
+            className={`flex items-center gap-2.5 rounded-xl px-2.5 py-2 text-sm font-medium transition focus-visible:outline-2 focus-visible:outline-[var(--accent-primary)] ${
               pathname === "/recent"
                 ? "bg-[var(--accent-soft)] text-[var(--accent-primary)]"
                 : "text-[var(--text-secondary)] hover:bg-[var(--bg-card-hover)] hover:text-[var(--text-primary)]"
@@ -197,7 +197,7 @@ export function IconRail({
           aria-label="Tool categories"
         >
           {expanded && (
-            <div className="mb-1 px-2.5 text-[10px] font-semibold uppercase tracking-wider text-[var(--text-muted)] max-md:hidden">
+            <div className="mb-1 px-2.5 text-xs font-semibold uppercase tracking-wider text-[var(--text-muted)] max-md:hidden">
               Categories
             </div>
           )}
@@ -213,7 +213,7 @@ export function IconRail({
                 href={`/?category=${cat}`}
                 onClick={(e) => handleCategoryClick(e, cat)}
                 title={`${meta.label} (${count})`}
-                className={`flex items-center gap-2.5 rounded-xl px-2.5 py-1.5 text-xs font-medium transition focus-visible:outline-2 focus-visible:outline-[var(--accent-primary)] ${
+                className={`flex items-center gap-2.5 rounded-xl px-2.5 py-1.5 text-sm font-medium transition focus-visible:outline-2 focus-visible:outline-[var(--accent-primary)] ${
                   isActive
                     ? "bg-[var(--accent-soft)] text-[var(--accent-primary)]"
                     : "text-[var(--text-secondary)] hover:bg-[var(--bg-card-hover)] hover:text-[var(--text-primary)]"
@@ -237,7 +237,7 @@ export function IconRail({
       {/* Bottom Privacy Badge + Theme Switcher */}
       <div className="flex w-full flex-col gap-2.5 pt-3">
         {expanded && (
-          <div className="flex items-center justify-between gap-2 rounded-xl border border-[var(--success)] bg-[var(--success-soft)] px-2.5 py-2 text-[11px] text-[var(--success)] max-md:hidden">
+          <div className="flex items-center justify-between gap-2 rounded-xl border border-[var(--success)] bg-[var(--success-soft)] px-2.5 py-2 text-xs text-[var(--success)] max-md:hidden">
             <span className="flex items-center gap-1.5 leading-tight">
               <ShieldCheck className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
               <span>Processed on your device</span>
