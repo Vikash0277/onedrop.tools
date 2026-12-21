@@ -322,7 +322,7 @@ export function Dashboard() {
             )}
           </div>
 
-          <div className="quick-shortcuts mt-5 flex w-full max-w-full gap-2 overflow-x-auto pb-1">
+          <div className="quick-shortcuts mt-5 flex w-full max-w-full gap-2 overflow-x-auto pt-1 pb-1">
             {QUICK_SHORTCUTS.map((shortcut) => (
               <Link
                 key={shortcut.slug}
