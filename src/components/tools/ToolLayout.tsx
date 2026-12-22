@@ -3,10 +3,11 @@
 import { useEffect } from "react";
 import Link from "next/link";
 import { ArrowLeft, Pin } from "lucide-react";
-import { ToolDefinition, CATEGORY_LABELS } from "@/config/tools";
+import { ToolDefinition, CATEGORY_LABELS, getToolBySlug } from "@/config/tools";
 import { useLocalStorage } from "@/hooks/useLocalStorage";
 import { AppShell } from "@/components/shell/AppShell";
 import { ToolIcon } from "@/components/ui/ToolIcon";
+import { ArrowRight } from "lucide-react";
 
 interface ToolLayoutProps {
   tool: ToolDefinition;
@@ -88,7 +89,76 @@ export function ToolLayout({ tool, children }: ToolLayoutProps) {
         </div>
 
         {/* Main Tool Workspace */}
-        <section className="bento-card p-5 sm:p-6">{children}</section>
+        <section className="bento-card p-5 sm:p-6">
+          {tool.intro && (
+            <p className="mb-5 max-w-3xl text-sm leading-relaxed text-[var(--text-secondary)]">
+              {tool.intro}
+            </p>
+          )}
+          {children}
+        </section>
+
+        {/* How to use */}
+        {tool.howTo && tool.howTo.length > 0 && (
+          <section className="bento-card p-5 sm:p-6">
+            <h2 className="text-sm font-semibold uppercase tracking-wider text-[var(--text-muted)]">
+              How to use {tool.name}
+            </h2>
+            <ol className="mt-4 space-y-2.5">
+              {tool.howTo.map((step, index) => (
+                <li
+                  key={`${index}-${step}`}
+                  className="flex gap-3 text-sm leading-relaxed text-[var(--text-secondary)]"
+                >
+                  <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-lg bg-[var(--accent-soft)] font-mono text-xs font-semibold text-[var(--accent-primary)]">
+                    {index + 1}
+                  </span>
+                  <span>{step}</span>
+                </li>
+              ))}
+            </ol>
+          </section>
+        )}
+
+        {/* Related tools */}
+        {tool.related && tool.related.length > 0 && (
+          <section className="bento-card p-5 sm:p-6">
+            <h2 className="text-sm font-semibold uppercase tracking-wider text-[var(--text-muted)]">
+              Related tools
+            </h2>
+            <div className="mt-4 grid gap-2 sm:grid-cols-2">
+              {tool.related.map((slug) => {
+                const relatedTool = getToolBySlug(slug);
+                if (!relatedTool) return null;
+                return (
+                  <Link
+                    key={slug}
+                    href={`/${slug}`}
+                    className="group flex items-center justify-between gap-3 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-3.5 py-2.5 transition-colors hover:border-[var(--accent-primary)] hover:bg-[var(--bg-card-hover)]"
+                  >
+                    <span className="flex min-w-0 items-center gap-2.5">
+                      <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[var(--accent-soft)] text-[var(--accent-primary)]">
+                        <ToolIcon name={relatedTool.iconName} className="h-3.5 w-3.5" />
+                      </span>
+                      <span className="min-w-0">
+                        <span className="block truncate text-sm font-medium text-[var(--text-primary)] group-hover:text-[var(--accent-primary)]">
+                          {relatedTool.name}
+                        </span>
+                        <span className="block truncate text-xs text-[var(--text-muted)]">
+                          {relatedTool.shortDesc}
+                        </span>
+                      </span>
+                    </span>
+                    <ArrowRight
+                      className="h-3.5 w-3.5 shrink-0 text-[var(--text-muted)] transition-transform group-hover:translate-x-0.5 group-hover:text-[var(--accent-primary)]"
+                      aria-hidden="true"
+                    />
+                  </Link>
+                );
+              })}
+            </div>
+          </section>
+        )}
 
         {/* FAQs */}
         {tool.faqs.length > 0 && (

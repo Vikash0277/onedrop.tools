@@ -14,6 +14,7 @@ import { TOOLS, CATEGORY_META, ToolDefinition } from "@/config/tools";
 import { useLocalStorage } from "@/hooks/useLocalStorage";
 import { AppShell } from "@/components/shell/AppShell";
 import { ToolIcon } from "@/components/ui/ToolIcon";
+import { ToolPreview } from "@/components/bento/ToolPreview";
 
 interface ToolCollectionPageProps {
   mode: "favorites" | "recent";
@@ -159,15 +160,18 @@ export function ToolCollectionPage({ mode }: ToolCollectionPageProps) {
                   className="bento-card flex flex-col justify-between p-4"
                 >
                   <div>
+                    <div className="tool-card-banner mb-3">
+                      <ToolPreview preview={tool.preview} />
+                      <span className="tool-card-icon-badge" aria-hidden="true">
+                        <ToolIcon name={tool.iconName} className="h-3.5 w-3.5" />
+                      </span>
+                    </div>
                     <div className="mb-3 flex items-start justify-between gap-2">
                       <Link
                         href={`/${tool.slug}`}
-                        className="flex items-center gap-2.5 text-sm font-semibold text-[var(--text-primary)] hover:text-[var(--accent-primary)]"
+                        className="text-sm font-semibold text-[var(--text-primary)] hover:text-[var(--accent-primary)]"
                       >
-                        <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[var(--accent-soft)] text-[var(--accent-primary)]">
-                          <ToolIcon name={tool.iconName} className="h-4 w-4" />
-                        </span>
-                        <span>{tool.name}</span>
+                        {tool.name}
                       </Link>
 
                       <div className="flex items-center gap-1">

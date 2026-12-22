@@ -21,7 +21,6 @@ import {
   Wrench,
   Briefcase,
   ArrowRight,
-  Sparkles,
 } from "lucide-react";
 import { useLocalStorage } from "@/hooks/useLocalStorage";
 import {
@@ -39,6 +38,7 @@ import { DropAnywhere } from "@/components/shell/DropAnywhere";
 import { SpotlightModal } from "@/components/shell/SpotlightModal";
 import { TopSearchBar } from "@/components/shell/TopSearchBar";
 import { ToolIcon } from "@/components/ui/ToolIcon";
+import { ToolPreview } from "@/components/bento/ToolPreview";
 
 const SAMPLE_SNIPPET = `{
   "app": "tooldrop",
@@ -863,27 +863,22 @@ export function Dashboard() {
 
           {/* Directory cards for filtered categories without a bespoke Bento widget */}
           {isFiltered &&
-            directoryTools.map((tool, index) => (
+            directoryTools.map((tool) => (
               <Link
                 key={tool.slug}
                 href={`/${tool.slug}`}
                 onClick={() => recordRecent(tool.slug)}
-                className={`category-tool-card group bento-card relative flex flex-col justify-between overflow-hidden p-5 ${index === 0 ? "category-tool-featured md:col-span-6 lg:col-span-6 lg:row-span-2" : index % 4 === 2 ? "md:col-span-3 lg:col-span-6" : "md:col-span-3 lg:col-span-3"}`}
+                className="category-tool-card group bento-card relative flex flex-col justify-between overflow-hidden p-5 md:col-span-3 lg:col-span-3"
               >
                 <div>
-                  <div className={`category-tool-art ${index === 0 ? "category-tool-art-featured" : ""}`} aria-hidden="true">
-                    <span className="category-tool-art-icon">
-                      <ToolIcon name={tool.iconName} className={index === 0 ? "h-8 w-8" : "h-5 w-5"} />
+                  <div className="tool-card-banner mb-4">
+                    <ToolPreview preview={tool.preview} />
+                    <span className="tool-card-icon-badge" aria-hidden="true">
+                      <ToolIcon name={tool.iconName} className="h-3.5 w-3.5" />
                     </span>
-                    {index === 0 ? (
-                      <span className="category-tool-art-caption">A little more done, in a click</span>
-                    ) : (
-                      <Sparkles className="category-tool-art-spark h-4 w-4" aria-hidden="true" />
-                    )}
                   </div>
                   <div className="mb-2 flex items-center gap-2">
                     <span className="text-base font-semibold tracking-tight text-[var(--text-primary)]">{tool.name}</span>
-                    {index === 0 && <span className="rounded-full bg-[var(--accent-soft)] px-2 py-0.5 text-[10px] font-semibold text-[var(--accent-primary)]">Featured</span>}
                   </div>
                   <p className="max-w-sm text-sm leading-relaxed text-[var(--text-secondary)]">{tool.shortDesc}</p>
                 </div>
@@ -1045,29 +1040,27 @@ export function Dashboard() {
                               key={tool.slug}
                               href={`/${tool.slug}`}
                               onClick={() => recordRecent(tool.slug)}
-                              className={`bento-card group flex min-w-0 flex-col justify-between gap-3 p-3.5 ${meta.tileClass} ${rowLimitClass}`}
+                              className={`bento-card group flex min-w-0 flex-col gap-3 p-3.5 ${meta.tileClass} ${rowLimitClass}`}
                             >
-                              <div className="flex items-start justify-between gap-2">
-                                <span
-                                  className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg ${meta.iconBoxClass}`}
-                                >
-                                  <ToolIcon
-                                    name={tool.iconName}
-                                    className="h-4 w-4"
-                                  />
+                              <div className="tool-card-banner">
+                                <ToolPreview preview={tool.preview} />
+                                <span className="tool-card-icon-badge" aria-hidden="true">
+                                  <ToolIcon name={tool.iconName} className="h-3.5 w-3.5" />
                                 </span>
-                                <ArrowRight
-                                  className="mt-1 h-3.5 w-3.5 shrink-0 text-[var(--text-muted)] transition-transform group-hover:translate-x-0.5 group-hover:text-[var(--accent-primary)]"
-                                  aria-hidden="true"
-                                />
                               </div>
-                              <div className="min-w-0">
+                              <div className="min-w-0 flex-1">
                                 <div className="truncate text-sm font-semibold text-[var(--text-primary)] group-hover:text-[var(--accent-primary)]">
                                   {tool.name}
                                 </div>
                                 <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-[var(--text-secondary)]">
                                   {tool.shortDesc}
                                 </p>
+                              </div>
+                              <div className="mt-auto flex items-center justify-between border-t border-[var(--border-subtle)] pt-2.5 text-xs font-medium text-[var(--accent-primary)]">
+                                <span>Open tool</span>
+                                <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[var(--accent-soft)] transition-transform group-hover:translate-x-0.5">
+                                  <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                                </span>
                               </div>
                             </Link>
                           );

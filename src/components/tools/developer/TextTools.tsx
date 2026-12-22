@@ -12,7 +12,6 @@ import {
   jsonToTypeScript,
   jsonToYaml,
   markdownTableFromData,
-  minifyJsonText,
   validateJsonText,
   yamlToJson,
 } from "@/lib/engines/developer/converters";
@@ -24,6 +23,7 @@ import {
   formatXml,
   minifyCss,
   minifyJavaScript,
+  minifyJsonText,
 } from "@/lib/engines/developer/formatters";
 
 const JSON_SAMPLE = `{

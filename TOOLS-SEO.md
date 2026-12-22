@@ -100,7 +100,7 @@ Format: `slug` — H1 — phase. Statuses: ✅ = already in the registry (check 
 |---|---|---|
 | `merge-pdf` | Merge PDF | 1 |
 | `split-pdf` | Split PDF | 1 |
-| `compress-pdf` | Compress PDF | 1 |
+| `compress-pdf` ✅ | Compress PDF | 1 |
 | `rotate-pdf` | Rotate PDF | 1 |
 | `delete-pdf-pages` | Delete PDF Pages | 1 |
 | `extract-pdf-pages` | Extract Pages from PDF | 1 |
@@ -141,10 +141,10 @@ Format: `slug` — H1 — phase. Statuses: ✅ = already in the registry (check 
 | `crop-image` | Crop Image | 1 |
 | `rotate-image` | Rotate Image | 1 |
 | `flip-image` | Flip Image | 1 |
-| `jpg-to-png` | JPG to PNG | 1 |
-| `png-to-jpg` | PNG to JPG | 1 |
+| `jpg-to-png` ✅ | JPG to PNG | 1 |
+| `png-to-jpg` ✅ | PNG to JPG | 1 |
 | `webp-to-jpg` | WebP to JPG | 1 |
-| `webp-to-png` | WebP to PNG | 1 |
+| `webp-to-png` ✅ | WebP to PNG | 1 |
 | `jpg-to-webp` | JPG to WebP | 1 |
 | `png-to-webp` | PNG to WebP | 1 |
 | `heic-to-jpg` | HEIC to JPG | 1 |
@@ -152,7 +152,7 @@ Format: `slug` — H1 — phase. Statuses: ✅ = already in the registry (check 
 | `avif-to-jpg` | AVIF to JPG | 2 |
 | `jpg-to-avif` | JPG to AVIF | 2 |
 | `svg-to-png` | SVG to PNG | 1 |
-| `image-to-base64` | Image to Base64 | 1 |
+| `image-to-base64` ✅ | Image to Base64 | 1 |
 | `base64-to-image` | Base64 to Image | 1 |
 | `passport-photo-maker` | Passport Photo Maker | 1 |
 | `add-text-to-image` | Add Text to Image | 1 |
@@ -173,7 +173,7 @@ Format: `slug` — H1 — phase. Statuses: ✅ = already in the registry (check 
 | `split-gif-frames` | Split GIF into Frames | 2 |
 | `image-to-ascii-art` | Image to ASCII Art | 2 |
 | `social-media-image-resizer` | Social Media Image Resizer | 2 |
-| `favicon-generator` | Favicon Generator | 1 |
+| `favicon-generator` ✅ | Favicon Generator | 1 |
 | `ico-converter` | Image to ICO Converter | 2 |
 | `remove-background` | Remove Image Background | 3 |
 | `image-upscaler` | Image Upscaler | 3 |
@@ -193,7 +193,7 @@ Format: `slug` — H1 — phase. Statuses: ✅ = already in the registry (check 
 | `remove-line-breaks` | Remove Line Breaks | 1 |
 | `find-and-replace-text` | Find and Replace Text | 1 |
 | `text-diff-checker` | Text Diff Checker | 1 |
-| `lorem-ipsum-generator` | Lorem Ipsum Generator | 1 |
+| `lorem-ipsum-generator` ✅ | Lorem Ipsum Generator | 1 |
 | `slug-generator` | Slug Generator | 1 |
 | `reverse-text` | Reverse Text | 2 |
 | `text-repeater` | Text Repeater | 2 |
@@ -224,36 +224,36 @@ Format: `slug` — H1 — phase. Statuses: ✅ = already in the registry (check 
 | Slug | H1 | P |
 |---|---|---|
 | `json-formatter` ✅ | JSON Formatter | 1 |
-| `json-validator` | JSON Validator | 1 |
-| `json-minifier` | JSON Minifier | 1 |
-| `json-to-csv` | JSON to CSV | 1 |
-| `csv-to-json` | CSV to JSON | 1 |
-| `json-to-yaml` | JSON to YAML | 1 |
-| `yaml-to-json` | YAML to JSON | 1 |
+| `json-validator` ✅ | JSON Validator | 1 |
+| `json-minifier` ✅ | JSON Minifier | 1 |
+| `json-to-csv` ✅ | JSON to CSV | 1 |
+| `csv-to-json` ✅ | CSV to JSON | 1 |
+| `json-to-yaml` ✅ | JSON to YAML | 1 |
+| `yaml-to-json` ✅ | YAML to JSON | 1 |
 | `json-to-xml` | JSON to XML | 2 |
 | `xml-to-json` | XML to JSON | 2 |
-| `json-to-typescript` | JSON to TypeScript | 1 |
+| `json-to-typescript` ✅ | JSON to TypeScript | 1 |
 | `json-diff` | JSON Diff | 2 |
 | `json-path-tester` | JSONPath Tester | 2 |
-| `xml-formatter` | XML Formatter | 1 |
-| `html-formatter` | HTML Formatter | 1 |
+| `xml-formatter` ✅ | XML Formatter | 1 |
+| `html-formatter` ✅ | HTML Formatter | 1 |
 | `html-minifier` | HTML Minifier | 2 |
-| `css-formatter` | CSS Formatter | 1 |
-| `css-minifier` | CSS Minifier | 1 |
-| `javascript-formatter` | JavaScript Formatter | 1 |
-| `javascript-minifier` | JavaScript Minifier | 1 |
-| `sql-formatter` | SQL Formatter | 1 |
-| `regex-tester` | Regex Tester | 1 |
-| `base64-encoder-decoder` | Base64 Encoder / Decoder | 1 |
-| `url-encoder-decoder` | URL Encoder / Decoder | 1 |
+| `css-formatter` ✅ | CSS Formatter | 1 |
+| `css-minifier` ✅ | CSS Minifier | 1 |
+| `javascript-formatter` ✅ | JavaScript Formatter | 1 |
+| `javascript-minifier` ✅ | JavaScript Minifier | 1 |
+| `sql-formatter` ✅ | SQL Formatter | 1 |
+| `regex-tester` ✅ | Regex Tester | 1 |
+| `base64-encoder-decoder` ✅ | Base64 Encoder / Decoder | 1 |
+| `url-encoder-decoder` ✅ | URL Encoder / Decoder | 1 |
 | `html-entity-encoder-decoder` | HTML Entity Encoder / Decoder | 2 |
-| `jwt-decoder` | JWT Decoder | 1 |
-| `uuid-generator` | UUID Generator | 1 |
+| `jwt-decoder` ✅ | JWT Decoder | 1 |
+| `uuid-generator` ✅ | UUID Generator | 1 |
 | `ulid-generator` | ULID Generator | 2 |
-| `unix-timestamp-converter` | Unix Timestamp Converter | 1 |
-| `cron-expression-generator` | Cron Expression Generator | 1 |
+| `unix-timestamp-converter` ✅ | Unix Timestamp Converter | 1 |
+| `cron-expression-generator` ✅ | Cron Expression Generator | 1 |
 | `cron-expression-explainer` | Cron Expression Explainer | 2 |
-| `diff-checker` | Diff Checker | 1 |
+| `diff-checker` ✅ | Diff Checker | 1 |
 | `user-agent-parser` | User Agent Parser | 2 |
 | `http-status-codes` | HTTP Status Codes Reference | 2 |
 | `chmod-calculator` | Chmod Calculator | 2 |
@@ -262,11 +262,11 @@ Format: `slug` — H1 — phase. Statuses: ✅ = already in the registry (check 
 | `curl-to-fetch` | cURL to Fetch Converter | 2 |
 | `query-string-parser` | Query String Parser | 2 |
 | `url-parser` | URL Parser | 2 |
-| `markdown-table-generator` | Markdown Table Generator | 1 |
+| `markdown-table-generator` ✅ | Markdown Table Generator | 1 |
 | `escape-unescape-json-string` | JSON Escape / Unescape | 2 |
-| `number-base-converter` | Number Base Converter | 1 |
+| `number-base-converter` ✅ | Number Base Converter | 1 |
 | `svg-optimizer` | SVG Optimizer | 2 |
-| `px-to-rem-converter` | PX to REM Converter | 1 |
+| `px-to-rem-converter` ✅ | PX to REM Converter | 1 |
 | `css-gradient-generator` | CSS Gradient Generator | 1 |
 | `box-shadow-generator` | CSS Box Shadow Generator | 1 |
 | `border-radius-generator` | CSS Border Radius Generator | 2 |
@@ -395,13 +395,13 @@ Format: `slug` — H1 — phase. Statuses: ✅ = already in the registry (check 
 
 | Slug | H1 | P |
 |---|---|---|
-| `gst-calculator` | GST Calculator | 1 |
-| `reverse-gst-calculator` | Reverse GST Calculator | 1 |
-| `gst-invoice-generator` | GST Invoice Generator | 1 |
+| `gst-calculator` ✅ | GST Calculator | 1 |
+| `reverse-gst-calculator` ✅ | Reverse GST Calculator | 1 |
+| `gst-invoice-generator` ✅ | GST Invoice Generator | 1 |
 | `invoice-generator` | Invoice Generator | 1 |
 | `quotation-generator` | Quotation Generator | 1 |
-| `delivery-challan-generator` | Delivery Challan Generator | 2 |
-| `credit-note-generator` | Credit Note Generator | 2 |
+| `delivery-challan-generator` ✅ | Delivery Challan Generator | 2 |
+| `credit-note-generator` ✅ | Credit Note Generator | 2 |
 | `purchase-order-generator` | Purchase Order Generator | 2 |
 | `receipt-generator` | Receipt Generator | 1 |
 | `rent-receipt-generator` | Rent Receipt Generator | 1 |
@@ -410,7 +410,7 @@ Format: `slug` — H1 — phase. Statuses: ✅ = already in the registry (check 
 | `hsn-code-finder` | HSN Code Finder | 2 |
 | `gstin-validator` | GSTIN Validator | 2 |
 | `pan-number-validator` | PAN Number Validator | 2 |
-| `barcode-label-maker` | Barcode Label Maker | 2 |
+| `barcode-label-maker` ✅ | Barcode Label Maker | 2 |
 
 Notes: HSN data must be bundled as a static JSON file (no API calls). Tax rates change, so keep them in one data file with a "last updated" date shown on the page.
 
@@ -434,7 +434,7 @@ Notes: HSN data must be bundled as a static JSON file (no API calls). Tax rates 
 
 | Slug | H1 | P |
 |---|---|---|
-| `color-picker` | Color Picker | 1 |
+| `color-picker` ✅ | Color Picker | 1 |
 | `color-palette-generator` | Color Palette Generator | 1 |
 | `color-shades-generator` | Color Shades Generator | 2 |
 | `color-contrast-checker` | Color Contrast Checker | 1 |

@@ -1,0 +1,140 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { TOOLS, type ToolPreview } from "./tools";
+
+const PREVIEW_KINDS: ToolPreview["kind"][] = [
+  "equation",
+  "before-after",
+  "mini-doc",
+  "search",
+  "badge",
+  "pages",
+  "snippet",
+  "swatches",
+  "grid",
+];
+
+function previewStrings(preview: ToolPreview): string[] {
+  switch (preview.kind) {
+    case "equation":
+    case "snippet":
+      return preview.lines;
+    case "before-after":
+      return [
+        ...(preview.fromLabel ? [preview.fromLabel] : []),
+        preview.from,
+        ...(preview.toLabel ? [preview.toLabel] : []),
+        preview.to,
+      ];
+    case "mini-doc":
+      return [
+        preview.title,
+        ...(preview.total ? [preview.total] : []),
+        ...(preview.stamp ? [preview.stamp] : []),
+      ];
+    case "search":
+      return [preview.query, preview.result];
+    case "badge":
+      return [preview.value];
+    case "pages":
+      return [String(preview.from), String(preview.to), ...(preview.label ? [preview.label] : [])];
+    case "swatches":
+      return preview.colors;
+    case "grid":
+      return preview.cells;
+  }
+}
+
+test("every tool has a valid preview kind", () => {
+  for (const tool of TOOLS) {
+    assert.ok(tool.preview, `${tool.slug} is missing a preview`);
+    assert.ok(
+      PREVIEW_KINDS.includes(tool.preview.kind),
+      `${tool.slug} has an unknown preview kind: ${tool.preview.kind}`
+    );
+  }
+});
+
+test("no two tools share the same preview content", () => {
+  const seen = new Map<string, string>();
+  for (const tool of TOOLS) {
+    const key = JSON.stringify(tool.preview);
+    const existing = seen.get(key);
+    assert.equal(existing, undefined, `${tool.slug} duplicates preview of ${existing}`);
+    seen.set(key, tool.slug);
+  }
+});
+
+test("preview strings stay within the card limits", () => {
+  for (const tool of TOOLS) {
+    for (const line of previewStrings(tool.preview)) {
+      assert.ok(
+        line.length <= 28,
+        `${tool.slug} preview line is ${line.length} chars (max 28): ${line}`
+      );
+      assert.doesNotMatch(line, /#[0-9a-fA-F]{3,8}\b/, `${tool.slug} preview contains a hex colour`);
+      assert.doesNotMatch(line, /\blorem\b/i, `${tool.slug} preview contains Lorem`);
+    }
+  }
+});
+
+test("every tool description has at least 8 words", () => {
+  for (const tool of TOOLS) {
+    assert.ok(
+      tool.shortDesc.trim().split(/\s+/).length >= 8,
+      `${tool.slug} shortDesc has fewer than 8 words`
+    );
+  }
+});
+
+test("new developer tools meet the SEO content requirements", () => {
+  const newSlugs = new Set([
+    "json-validator",
+    "json-minifier",
+    "json-to-csv",
+    "csv-to-json",
+    "json-to-yaml",
+    "yaml-to-json",
+    "json-to-typescript",
+    "xml-formatter",
+    "html-formatter",
+    "css-formatter",
+    "css-minifier",
+    "javascript-formatter",
+    "javascript-minifier",
+    "sql-formatter",
+    "regex-tester",
+    "base64-encoder-decoder",
+    "url-encoder-decoder",
+    "jwt-decoder",
+    "uuid-generator",
+    "unix-timestamp-converter",
+    "cron-expression-generator",
+    "diff-checker",
+    "markdown-table-generator",
+    "number-base-converter",
+    "px-to-rem-converter",
+  ]);
+  const tools = TOOLS.filter((tool) => newSlugs.has(tool.slug));
+  assert.equal(tools.length, 25);
+  for (const tool of tools) {
+    assert.ok(tool.seoTitle.length <= 60, `${tool.slug} seoTitle is too long`);
+    assert.ok(
+      tool.seoDescription.length >= 140 && tool.seoDescription.length <= 160,
+      `${tool.slug} seoDescription length is ${tool.seoDescription.length}`
+    );
+    assert.ok(tool.intro && tool.intro.length > 80, `${tool.slug} needs an intro`);
+    assert.ok(
+      tool.howTo && tool.howTo.length >= 3 && tool.howTo.length <= 5,
+      `${tool.slug} needs 3-5 how-to steps`
+    );
+    assert.ok(tool.faqs.length >= 3 && tool.faqs.length <= 5, `${tool.slug} needs 3-5 FAQs`);
+    assert.ok(
+      tool.related && tool.related.length >= 4 && tool.related.length <= 6,
+      `${tool.slug} needs 4-6 related links`
+    );
+    for (const related of tool.related ?? []) {
+      assert.ok(TOOLS.some((t) => t.slug === related), `${tool.slug} related slug missing: ${related}`);
+    }
+  }
+});

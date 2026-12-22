@@ -5,6 +5,35 @@ import { TOOLS, getToolBySlug } from "@/config/tools";
 import { SITE_URL } from "@/lib/site";
 import { ToolLayout } from "@/components/tools/ToolLayout";
 import { JsonFormatter } from "@/components/tools/JsonFormatter";
+import {
+  Base64EncoderDecoder,
+  CssFormatter,
+  CssMinifier,
+  CsvToJson,
+  HtmlFormatter,
+  JavascriptFormatter,
+  JavascriptMinifier,
+  JsonMinifier,
+  JsonToCsv,
+  JsonToTypeScript,
+  JsonToYaml,
+  JsonValidator,
+  JwtDecoder,
+  MarkdownTableGenerator,
+  SqlFormatter,
+  UrlEncoderDecoder,
+  XmlFormatter,
+  YamlToJson,
+} from "@/components/tools/developer/TextTools";
+import {
+  CronExpressionGenerator,
+  DiffChecker,
+  NumberBaseConverter,
+  PxToRemConverter,
+  RegexTester,
+  UnixTimestampConverter,
+  UuidGenerator,
+} from "@/components/tools/developer/AnalyzerTools";
 import { QrGenerator } from "@/components/tools/QrGenerator";
 import { ImageConverter } from "@/components/tools/ImageConverter";
 import {
@@ -41,6 +70,31 @@ import { BarcodeLabelMaker } from "@/components/tools/business/BarcodeLabelMaker
 
 const TOOL_COMPONENTS: Record<string, ComponentType> = {
   "json-formatter": JsonFormatter,
+  "json-validator": JsonValidator,
+  "json-minifier": JsonMinifier,
+  "json-to-csv": JsonToCsv,
+  "csv-to-json": CsvToJson,
+  "json-to-yaml": JsonToYaml,
+  "yaml-to-json": YamlToJson,
+  "json-to-typescript": JsonToTypeScript,
+  "xml-formatter": XmlFormatter,
+  "html-formatter": HtmlFormatter,
+  "css-formatter": CssFormatter,
+  "css-minifier": CssMinifier,
+  "javascript-formatter": JavascriptFormatter,
+  "javascript-minifier": JavascriptMinifier,
+  "sql-formatter": SqlFormatter,
+  "regex-tester": RegexTester,
+  "base64-encoder-decoder": Base64EncoderDecoder,
+  "url-encoder-decoder": UrlEncoderDecoder,
+  "jwt-decoder": JwtDecoder,
+  "uuid-generator": UuidGenerator,
+  "unix-timestamp-converter": UnixTimestampConverter,
+  "cron-expression-generator": CronExpressionGenerator,
+  "diff-checker": DiffChecker,
+  "markdown-table-generator": MarkdownTableGenerator,
+  "number-base-converter": NumberBaseConverter,
+  "px-to-rem-converter": PxToRemConverter,
   "link-to-qr-generator": QrGenerator,
   "image-converter": ImageConverter,
   "png-to-jpg": PngToJpgConverter,

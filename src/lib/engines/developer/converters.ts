@@ -485,7 +485,7 @@ export function convertNumberBase(
     throw new Error("Enter digits only — prefixes such as 0x and 0b are not used here.");
   }
 
-  let result = 0n;
+  let result = BigInt(0);
   for (const char of body) {
     const digit = digitValue(char);
     if (digit < 0 || digit >= fromBase) {
@@ -494,7 +494,7 @@ export function convertNumberBase(
     result = result * BigInt(fromBase) + BigInt(digit);
   }
 
-  if (result === 0n) return "0";
+  if (result === BigInt(0)) return "0";
   const converted = result.toString(toBase).toUpperCase();
   return negative ? `-${converted}` : converted;
 }
