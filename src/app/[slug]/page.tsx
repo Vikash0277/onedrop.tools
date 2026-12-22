@@ -114,6 +114,38 @@ import {
   PngBackgroundRemover,
 } from "@/components/tools/image/BackgroundTools";
 import { PdfCompressor } from "@/components/tools/PdfCompressor";
+import {
+  MergePdf,
+  SplitPdf,
+  RotatePdf,
+  DeletePdfPages,
+  ExtractPdfPages,
+  ReorderPdfPages,
+} from "@/components/tools/pdf/PdfOrganizeTools";
+import {
+  JpgToPdf,
+  PngToPdf,
+  ImageToPdf,
+  TextToPdf,
+  AddPageNumbersToPdf,
+  AddWatermarkToPdf,
+} from "@/components/tools/pdf/PdfCreateTools";
+import { PdfToJpg, PdfToPng } from "@/components/tools/pdf/PdfConvertTools";
+import {
+  WebpToJpgConverter,
+  JpgToWebpConverter,
+  PngToWebpConverter,
+} from "@/components/tools/image/FormatConverters";
+import {
+  CompressImage,
+  CompressJpg,
+  CompressPng,
+  ResizeImageTool,
+  CropImageTool,
+  RotateImageTool,
+  FlipImageTool,
+} from "@/components/tools/image/ImageBatchTools";
+import { HeicToJpg } from "@/components/tools/image/HeicToJpg";
 import { ColorPicker } from "@/components/tools/ColorPicker";
 import { LoremIpsumGenerator } from "@/components/tools/LoremIpsumGenerator";
 import {
@@ -233,6 +265,31 @@ const TOOL_COMPONENTS: Record<string, ComponentType> = {
   "hsn-sac-code-finder": HsnSacFinder,
   "gstin-format-checker": GstinChecker,
   "barcode-label-maker": BarcodeLabelMaker,
+  "merge-pdf": MergePdf,
+  "split-pdf": SplitPdf,
+  "rotate-pdf": RotatePdf,
+  "delete-pdf-pages": DeletePdfPages,
+  "extract-pdf-pages": ExtractPdfPages,
+  "reorder-pdf-pages": ReorderPdfPages,
+  "jpg-to-pdf": JpgToPdf,
+  "png-to-pdf": PngToPdf,
+  "image-to-pdf": ImageToPdf,
+  "text-to-pdf": TextToPdf,
+  "pdf-to-jpg": PdfToJpg,
+  "pdf-to-png": PdfToPng,
+  "add-page-numbers-to-pdf": AddPageNumbersToPdf,
+  "add-watermark-to-pdf": AddWatermarkToPdf,
+  "compress-image": CompressImage,
+  "compress-jpg": CompressJpg,
+  "compress-png": CompressPng,
+  "resize-image": ResizeImageTool,
+  "crop-image": CropImageTool,
+  "rotate-image": RotateImageTool,
+  "flip-image": FlipImageTool,
+  "webp-to-jpg": WebpToJpgConverter,
+  "jpg-to-webp": JpgToWebpConverter,
+  "png-to-webp": PngToWebpConverter,
+  "heic-to-jpg": HeicToJpg,
 };
 
 export function generateStaticParams() {

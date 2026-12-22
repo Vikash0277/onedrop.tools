@@ -18,7 +18,7 @@ import { ImageDropzone } from "@/components/tools/image/ImageDropzone";
 
 const PERCENT_PRESETS = [25, 50, 75, 100];
 
-export function ImageResizer() {
+export function ImageResizer({ pendingKey = "image-resizer" }: { pendingKey?: string } = {}) {
   const [source, setSource] = useState<LoadedImage | null>(null);
   const [file, setFile] = useState<File | null>(null);
   const [widthInput, setWidthInput] = useState("");
@@ -84,7 +84,7 @@ export function ImageResizer() {
     [revokeResult]
   );
 
-  usePendingInput("image-resizer", (files) => {
+  usePendingInput(pendingKey, (files) => {
     void acceptFile(files);
   });
 

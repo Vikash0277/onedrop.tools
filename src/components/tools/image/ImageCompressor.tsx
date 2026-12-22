@@ -31,10 +31,28 @@ interface QueueItem {
   error?: string;
 }
 
-export function ImageCompressor() {
+interface ImageCompressorProps {
+  pendingKey?: string;
+  defaultFormat?: OutputChoice;
+  formats?: OutputChoice[];
+  accept?: string;
+  title?: string;
+  hint?: string;
+  initialQuality?: number;
+}
+
+export function ImageCompressor({
+  pendingKey = "image-compressor",
+  defaultFormat = "image/webp",
+  formats = ["image/webp", "auto", "image/jpeg", "image/png"],
+  accept,
+  title = "Drop images to compress",
+  hint = "PNG · JPG · WebP · batch supported · nothing uploaded",
+  initialQuality = 0.7,
+}: ImageCompressorProps = {}) {
   const [queue, setQueue] = useState<QueueItem[]>([]);
-  const [quality, setQuality] = useState(0.7);
-  const [format, setFormat] = useState<OutputChoice>("image/webp");
+  const [quality, setQuality] = useState(initialQuality);
+  const [format, setFormat] = useState<OutputChoice>(defaultFormat);
   const [maxWidth, setMaxWidth] = useState("");
   const [background, setBackground] = useState("#ffffff");
   const outputUrls = useRef<string[]>([]);
@@ -132,7 +150,7 @@ export function ImageCompressor() {
     [background, format, maxWidth, quality, revokeOutputs]
   );
 
-  usePendingInput("image-compressor", (files) => {
+  usePendingInput(pendingKey, (files) => {
     void compressFiles(files);
   });
 
@@ -155,8 +173,9 @@ export function ImageCompressor() {
       <ImageDropzone
         onFiles={(files) => void compressFiles(files)}
         multiple
-        title="Drop images to compress"
-        hint="PNG · JPG · WebP · batch supported · nothing uploaded"
+        accept={accept}
+        title={title}
+        hint={hint}
         compact={queue.length > 0}
       />
 
@@ -174,10 +193,17 @@ export function ImageCompressor() {
             onChange={(e) => setFormat(e.target.value as OutputChoice)}
             className="w-full rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-3 py-2 text-xs text-[var(--text-primary)]"
           >
-            <option value="image/webp">WebP (best savings)</option>
-            <option value="auto">Keep original</option>
-            <option value="image/jpeg">JPG</option>
-            <option value="image/png">PNG</option>
+            {formats.map((option) => (
+              <option key={option} value={option}>
+                {option === "image/webp"
+                  ? "WebP (best savings)"
+                  : option === "auto"
+                    ? "Keep original"
+                    : option === "image/jpeg"
+                      ? "JPG"
+                      : "PNG"}
+              </option>
+            ))}
           </select>
         </div>
 
@@ -219,6 +245,7 @@ export function ImageCompressor() {
           />
         </div>
 
+        {formats.includes("image/jpeg") && (
         <div>
           <label
             htmlFor="compress-background"
@@ -239,6 +266,7 @@ export function ImageCompressor() {
             </span>
           </div>
         </div>
+        )}
       </div>
 
       <div className="flex flex-wrap items-center gap-2">

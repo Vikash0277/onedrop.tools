@@ -34,3 +34,36 @@ export function WebpToPngConverter() {
     />
   );
 }
+
+export function WebpToJpgConverter() {
+  return (
+    <ImageFormatConverter
+      pendingKey="webp-to-jpg"
+      target="image/jpeg"
+      accept="image/webp,.webp"
+      hint="WebP in · JPG out · transparency flattened to your background"
+    />
+  );
+}
+
+export function JpgToWebpConverter() {
+  return (
+    <ImageFormatConverter
+      pendingKey="jpg-to-webp"
+      target="image/webp"
+      accept="image/jpeg,.jpg,.jpeg"
+      hint="JPG in · WebP out · smaller modern format"
+    />
+  );
+}
+
+export function PngToWebpConverter() {
+  return (
+    <ImageFormatConverter
+      pendingKey="png-to-webp"
+      target="image/webp"
+      accept="image/png,.png"
+      hint="PNG in · WebP out · transparency preserved"
+    />
+  );
+}

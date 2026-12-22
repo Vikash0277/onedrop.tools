@@ -244,3 +244,56 @@ test("phase 1 batch 3 tools meet the SEO content requirements", () => {
     }
   }
 });
+
+
+test("phase 1 batch 4 pdf and image tools meet the SEO content requirements", () => {
+  const batchSlugs = new Set([
+    "merge-pdf",
+    "split-pdf",
+    "rotate-pdf",
+    "delete-pdf-pages",
+    "extract-pdf-pages",
+    "reorder-pdf-pages",
+    "jpg-to-pdf",
+    "png-to-pdf",
+    "image-to-pdf",
+    "text-to-pdf",
+    "pdf-to-jpg",
+    "pdf-to-png",
+    "add-page-numbers-to-pdf",
+    "add-watermark-to-pdf",
+    "compress-image",
+    "compress-jpg",
+    "compress-png",
+    "resize-image",
+    "crop-image",
+    "rotate-image",
+    "flip-image",
+    "webp-to-jpg",
+    "jpg-to-webp",
+    "png-to-webp",
+    "heic-to-jpg",
+  ]);
+  const tools = TOOLS.filter((tool) => batchSlugs.has(tool.slug));
+  assert.equal(tools.length, 25);
+  for (const tool of tools) {
+    assert.ok(tool.seoTitle.length <= 60, `${tool.slug} seoTitle is too long`);
+    assert.ok(
+      tool.seoDescription.length >= 140 && tool.seoDescription.length <= 160,
+      `${tool.slug} seoDescription length is ${tool.seoDescription.length}`
+    );
+    assert.ok(tool.intro && tool.intro.length > 80, `${tool.slug} needs an intro`);
+    assert.ok(
+      tool.howTo && tool.howTo.length >= 3 && tool.howTo.length <= 5,
+      `${tool.slug} needs 3-5 how-to steps`
+    );
+    assert.ok(tool.faqs.length >= 3 && tool.faqs.length <= 5, `${tool.slug} needs 3-5 FAQs`);
+    assert.ok(
+      tool.related && tool.related.length >= 4 && tool.related.length <= 6,
+      `${tool.slug} needs 4-6 related links`
+    );
+    for (const related of tool.related ?? []) {
+      assert.ok(TOOLS.some((entry) => entry.slug === related), `${tool.slug} related slug missing: ${related}`);
+    }
+  }
+});

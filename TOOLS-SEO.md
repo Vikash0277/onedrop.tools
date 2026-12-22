@@ -98,21 +98,21 @@ Format: `slug` — H1 — phase. Statuses: ✅ = already in the registry (check 
 
 | Slug | H1 | P |
 |---|---|---|
-| `merge-pdf` | Merge PDF | 1 |
-| `split-pdf` | Split PDF | 1 |
+| `merge-pdf` ✅ | Merge PDF | 1 |
+| `split-pdf` ✅ | Split PDF | 1 |
 | `compress-pdf` ✅ | Compress PDF | 1 |
-| `rotate-pdf` | Rotate PDF | 1 |
-| `delete-pdf-pages` | Delete PDF Pages | 1 |
-| `extract-pdf-pages` | Extract Pages from PDF | 1 |
-| `reorder-pdf-pages` | Reorder PDF Pages | 1 |
-| `jpg-to-pdf` | JPG to PDF | 1 |
-| `png-to-pdf` | PNG to PDF | 1 |
-| `image-to-pdf` | Image to PDF | 1 |
-| `text-to-pdf` | Text to PDF | 1 |
-| `pdf-to-jpg` | PDF to JPG | 1 |
-| `pdf-to-png` | PDF to PNG | 1 |
-| `add-page-numbers-to-pdf` | Add Page Numbers to PDF | 1 |
-| `add-watermark-to-pdf` | Add Watermark to PDF | 1 |
+| `rotate-pdf` ✅ | Rotate PDF | 1 |
+| `delete-pdf-pages` ✅ | Delete PDF Pages | 1 |
+| `extract-pdf-pages` ✅ | Extract Pages from PDF | 1 |
+| `reorder-pdf-pages` ✅ | Reorder PDF Pages | 1 |
+| `jpg-to-pdf` ✅ | JPG to PDF | 1 |
+| `png-to-pdf` ✅ | PNG to PDF | 1 |
+| `image-to-pdf` ✅ | Image to PDF | 1 |
+| `text-to-pdf` ✅ | Text to PDF | 1 |
+| `pdf-to-jpg` ✅ | PDF to JPG | 1 |
+| `pdf-to-png` ✅ | PDF to PNG | 1 |
+| `add-page-numbers-to-pdf` ✅ | Add Page Numbers to PDF | 1 |
+| `add-watermark-to-pdf` ✅ | Add Watermark to PDF | 1 |
 | `sign-pdf` | Sign PDF | 2 |
 | `crop-pdf` | Crop PDF | 2 |
 | `resize-pdf-pages` | Resize PDF Pages | 2 |
@@ -134,20 +134,20 @@ Format: `slug` — H1 — phase. Statuses: ✅ = already in the registry (check 
 
 | Slug | H1 | P |
 |---|---|---|
-| `compress-image` | Compress Image | 1 |
-| `compress-jpg` | Compress JPG | 1 |
-| `compress-png` | Compress PNG | 1 |
-| `resize-image` | Resize Image | 1 |
-| `crop-image` | Crop Image | 1 |
-| `rotate-image` | Rotate Image | 1 |
-| `flip-image` | Flip Image | 1 |
+| `compress-image` ✅ | Compress Image | 1 |
+| `compress-jpg` ✅ | Compress JPG | 1 |
+| `compress-png` ✅ | Compress PNG | 1 |
+| `resize-image` ✅ | Resize Image | 1 |
+| `crop-image` ✅ | Crop Image | 1 |
+| `rotate-image` ✅ | Rotate Image | 1 |
+| `flip-image` ✅ | Flip Image | 1 |
 | `jpg-to-png` ✅ | JPG to PNG | 1 |
 | `png-to-jpg` ✅ | PNG to JPG | 1 |
-| `webp-to-jpg` | WebP to JPG | 1 |
+| `webp-to-jpg` ✅ | WebP to JPG | 1 |
 | `webp-to-png` ✅ | WebP to PNG | 1 |
-| `jpg-to-webp` | JPG to WebP | 1 |
-| `png-to-webp` | PNG to WebP | 1 |
-| `heic-to-jpg` | HEIC to JPG | 1 |
+| `jpg-to-webp` ✅ | JPG to WebP | 1 |
+| `png-to-webp` ✅ | PNG to WebP | 1 |
+| `heic-to-jpg` ✅ | HEIC to JPG | 1 |
 | `heic-to-png` | HEIC to PNG | 2 |
 | `avif-to-jpg` | AVIF to JPG | 2 |
 | `jpg-to-avif` | JPG to AVIF | 2 |

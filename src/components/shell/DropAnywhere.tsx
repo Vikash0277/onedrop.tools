@@ -43,7 +43,7 @@ async function extractFilesFromDrop(dataTransfer: DataTransfer): Promise<File[]>
 function isInsideImageDropzone(target: EventTarget | null): boolean {
   return (
     target instanceof Element &&
-    Boolean(target.closest("[data-image-dropzone]"))
+    Boolean(target.closest("[data-image-dropzone], [data-file-dropzone]"))
   );
 }
 

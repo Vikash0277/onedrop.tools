@@ -77,7 +77,7 @@ function constrainCrop(rect: CropRect, width: number, height: number): CropRect 
   };
 }
 
-export function ImageCropper() {
+export function ImageCropper({ pendingKey = "image-cropper" }: { pendingKey?: string } = {}) {
   const [source, setSource] = useState<LoadedImage | null>(null);
   const [file, setFile] = useState<File | null>(null);
   const [crop, setCrop] = useState<CropRect>({ x: 0, y: 0, width: 0, height: 0 });
@@ -142,7 +142,7 @@ export function ImageCropper() {
     [aspect, revokeResult]
   );
 
-  usePendingInput("image-cropper", (files) => {
+  usePendingInput(pendingKey, (files) => {
     void acceptFile(files);
   });
 
