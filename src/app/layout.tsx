@@ -129,7 +129,7 @@ export default function RootLayout({
         >
           {children}
         </ThemeProvider>
-        <GoogleAnalytics gaId="G-190F7R3C47" />
+        <GoogleAnalytics gaId="G-R0Y1H1VDB1" />
       </body>
     </html>
   );
