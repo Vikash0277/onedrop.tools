@@ -261,9 +261,9 @@ export const TOOLS: ToolDefinition[] = [
   {
     slug: "link-to-qr-generator",
     name: "QR Code Generator",
-    shortDesc: "Generate crisp PNG & SVG QR codes from any URL or text with custom colors.",
+    shortDesc: "Generate custom QR codes with your logo and export as PNG or SVG.",
     category: "utilities",
-    keywords: ["qr", "qr code", "link", "url", "barcode", "svg", "png"],
+    keywords: ["qr", "qr code", "logo", "link", "url", "barcode", "svg", "png"],
     acceptedExtensions: [],
     acceptedMimeTypes: [],
     span: "md",
@@ -274,11 +274,15 @@ export const TOOLS: ToolDefinition[] = [
     },
     seoTitle: "Link to QR Code Generator — Free PNG & SVG Export",
     seoDescription:
-      "Create high-resolution QR codes from URLs or text in your browser. Customize error correction, size, and colors, and export as PNG or SVG.",
+      "Create high-resolution QR codes with a company logo from URLs or text in your browser. Customize error correction, size, and colors, and export as PNG or SVG.",
     faqs: [
       {
         question: "Can I export QR codes as vector SVG?",
         answer: "Yes, you can download both crisp PNG images and scalable SVG files.",
+      },
+      {
+        question: "Can I add my company logo to a QR code?",
+        answer: "Yes. Add a PNG, JPEG, or WebP logo and it will appear in the QR code preview and both exports. Your logo is processed locally in your browser.",
       },
       {
         question: "Which error correction level should I choose?",

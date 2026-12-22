@@ -19,6 +19,52 @@ export interface WhatsAppLinkOptions {
   message?: string;
 }
 
+export function embedLogoInQrSvg(
+  svg: string,
+  logoDataUrl: string,
+  backgroundColor: string
+): string {
+  const viewBox = svg.match(
+    /viewBox=["'](-?[\d.]+)\s+(-?[\d.]+)\s+([\d.]+)\s+([\d.]+)["']/
+  );
+  const closingTag = svg.lastIndexOf("</svg>");
+  if (!viewBox || closingTag < 0) {
+    throw new Error("Could not embed the logo in this QR code SVG.");
+  }
+
+  const [, originXText, originYText, widthText, heightText] = viewBox;
+  const originX = Number(originXText);
+  const originY = Number(originYText);
+  const width = Number(widthText);
+  const height = Number(heightText);
+  const side = Math.min(width, height);
+  if (![originX, originY, width, height].every(Number.isFinite) || side <= 0) {
+    throw new Error("Could not determine the QR code SVG dimensions.");
+  }
+
+  const plateSize = side * 0.28;
+  const imageSize = side * 0.2;
+  const x = originX + (width - plateSize) / 2;
+  const y = originY + (height - plateSize) / 2;
+  const imageX = originX + (width - imageSize) / 2;
+  const imageY = originY + (height - imageSize) / 2;
+  const format = (value: number) => value.toFixed(2);
+  const safeLogoDataUrl = logoDataUrl
+    .replace(/&/g, "&amp;")
+    .replace(/"/g, "&quot;")
+    .replace(/</g, "&lt;");
+  const safeBackgroundColor = backgroundColor
+    .replace(/&/g, "&amp;")
+    .replace(/"/g, "&quot;")
+    .replace(/</g, "&lt;");
+  const overlay = [
+    `<rect x="${format(x)}" y="${format(y)}" width="${format(plateSize)}" height="${format(plateSize)}" rx="${format(side * 0.035)}" fill="${safeBackgroundColor}"/>`,
+    `<image href="${safeLogoDataUrl}" x="${format(imageX)}" y="${format(imageY)}" width="${format(imageSize)}" height="${format(imageSize)}" preserveAspectRatio="xMidYMid meet"/>`,
+  ].join("");
+
+  return `${svg.slice(0, closingTag)}${overlay}${svg.slice(closingTag)}`;
+}
+
 export function escapeWifiField(value: string): string {
   return value.replace(/([\\;,:"])/g, "\\$1");
 }

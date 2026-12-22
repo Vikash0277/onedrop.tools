@@ -3,10 +3,55 @@
 import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import QRCode from "qrcode";
-import { Download, Copy, Check, RotateCcw, ArrowRight } from "lucide-react";
+import {
+  Download,
+  Copy,
+  Check,
+  RotateCcw,
+  ArrowRight,
+  X,
+} from "lucide-react";
 import { consumePendingText, setPendingFile } from "@/lib/pendingInputStore";
+import { embedLogoInQrSvg } from "@/lib/engines/qr";
 
 type ErrorCorrection = "L" | "M" | "Q" | "H";
+const MAX_LOGO_BYTES = 2 * 1024 * 1024;
+const ACCEPTED_LOGO_TYPES = ["image/png", "image/jpeg", "image/webp"];
+
+function readLogoFile(file: File): Promise<string> {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onerror = () => reject(new Error("Could not read the logo file."));
+    reader.onload = () => {
+      const result = reader.result;
+      if (typeof result !== "string") {
+        reject(new Error("Could not read the logo file."));
+        return;
+      }
+
+      const image = new Image();
+      image.onerror = () =>
+        reject(new Error("This logo file is invalid or unsupported."));
+      image.onload = () => {
+        if (!image.naturalWidth || !image.naturalHeight) {
+          reject(new Error("This logo file is invalid or unsupported."));
+          return;
+        }
+        if (
+          image.naturalWidth > 4096 ||
+          image.naturalHeight > 4096 ||
+          image.naturalWidth * image.naturalHeight > 16_000_000
+        ) {
+          reject(new Error("Choose a logo no larger than 16 megapixels."));
+          return;
+        }
+        resolve(result);
+      };
+      image.src = result;
+    };
+    reader.readAsDataURL(file);
+  });
+}
 
 export function QrGenerator() {
   const router = useRouter();
@@ -17,7 +62,12 @@ export function QrGenerator() {
   const [bgColor, setBgColor] = useState("#ffffff");
   const [copied, setCopied] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [logoDataUrl, setLogoDataUrl] = useState<string | null>(null);
+  const [logoFileName, setLogoFileName] = useState<string | null>(null);
+  const [logoError, setLogoError] = useState<string | null>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const logoInputRef = useRef<HTMLInputElement>(null);
+  const logoLoadId = useRef(0);
 
   useEffect(() => {
     const loadPending = () => {
@@ -35,6 +85,7 @@ export function QrGenerator() {
     const canvas = canvasRef.current;
     if (!canvas) return;
     const value = text.trim() || " ";
+    let cancelled = false;
     QRCode.toCanvas(
       canvas,
       value,
@@ -48,14 +99,95 @@ export function QrGenerator() {
         },
       },
       (err) => {
+        if (cancelled) return;
         if (err) {
           setError(err.message);
-        } else {
-          setError(null);
+          return;
         }
+
+        if (!logoDataUrl) {
+          setError(null);
+          return;
+        }
+
+        const logo = new Image();
+        logo.onerror = () => {
+          if (!cancelled) setError("Could not render the selected logo.");
+        };
+        logo.onload = () => {
+          if (cancelled) return;
+          const context = canvas.getContext("2d");
+          if (!context) {
+            setError("Could not render the logo in this browser.");
+            return;
+          }
+
+          const side = Math.min(canvas.width, canvas.height);
+          const logoSide = side * 0.2;
+          const plateSide = side * 0.28;
+          const left = (canvas.width - plateSide) / 2;
+          const top = (canvas.height - plateSide) / 2;
+          context.fillStyle = bgColor;
+          context.fillRect(left, top, plateSide, plateSide);
+
+          const scale = Math.min(
+            logoSide / logo.naturalWidth,
+            logoSide / logo.naturalHeight
+          );
+          const width = logo.naturalWidth * scale;
+          const height = logo.naturalHeight * scale;
+          context.drawImage(
+            logo,
+            (canvas.width - width) / 2,
+            (canvas.height - height) / 2,
+            width,
+            height
+          );
+          setError(null);
+        };
+        logo.src = logoDataUrl;
       }
     );
-  }, [text, size, ecLevel, fgColor, bgColor]);
+    return () => {
+      cancelled = true;
+    };
+  }, [text, size, ecLevel, fgColor, bgColor, logoDataUrl]);
+
+  const selectLogo = async (file: File | undefined) => {
+    if (!file) return;
+    const loadId = ++logoLoadId.current;
+    setLogoError(null);
+
+    try {
+      if (file.size > MAX_LOGO_BYTES) {
+        throw new Error("Choose a logo smaller than 2 MB.");
+      }
+      if (!ACCEPTED_LOGO_TYPES.includes(file.type)) {
+        throw new Error("Choose a PNG, JPEG, or WebP logo.");
+      }
+
+      const dataUrl = await readLogoFile(file);
+      if (loadId !== logoLoadId.current) return;
+      setLogoDataUrl(dataUrl);
+      setLogoFileName(file.name);
+      setEcLevel("H");
+    } catch (err) {
+      if (loadId !== logoLoadId.current) return;
+      setLogoDataUrl(null);
+      setLogoFileName(null);
+      setLogoError(
+        err instanceof Error ? err.message : "Could not load this logo."
+      );
+    }
+  };
+
+  const removeLogo = () => {
+    logoLoadId.current += 1;
+    setLogoDataUrl(null);
+    setLogoFileName(null);
+    setLogoError(null);
+    if (logoInputRef.current) logoInputRef.current.value = "";
+  };
 
   const downloadPng = () => {
     const canvas = canvasRef.current;
@@ -77,7 +209,10 @@ export function QrGenerator() {
           light: bgColor,
         },
       });
-      const blob = new Blob([svg], { type: "image/svg+xml" });
+      const brandedSvg = logoDataUrl
+        ? embedLogoInQrSvg(svg, logoDataUrl, bgColor)
+        : svg;
+      const blob = new Blob([brandedSvg], { type: "image/svg+xml" });
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
@@ -125,6 +260,7 @@ export function QrGenerator() {
     setFgColor("#09090b");
     setBgColor("#ffffff");
     setError(null);
+    removeLogo();
   };
 
   return (
@@ -219,6 +355,63 @@ export function QrGenerator() {
               className="h-9 w-full cursor-pointer rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-1"
             />
           </div>
+        </div>
+
+        <div className="space-y-1.5">
+          <p className="block text-xs font-medium text-[var(--text-secondary)]">
+            Company logo (optional)
+          </p>
+          <div className="flex flex-wrap items-center gap-2">
+            <input
+              ref={logoInputRef}
+              id="qr-logo"
+              type="file"
+              accept="image/png,image/jpeg,image/webp"
+              aria-describedby="qr-logo-help"
+              onChange={(event) => {
+                void selectLogo(event.currentTarget.files?.[0]);
+                event.currentTarget.value = "";
+              }}
+              className="peer sr-only"
+            />
+            <label
+              htmlFor="qr-logo"
+              className="inline-flex cursor-pointer items-center rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-3 py-1.5 text-xs text-[var(--text-primary)] hover:border-[var(--border-strong)] peer-focus-visible:outline-2 peer-focus-visible:outline-[var(--accent-primary)]"
+            >
+              Choose logo
+            </label>
+            {logoFileName ? (
+              <>
+                <span
+                  className="max-w-48 truncate text-xs text-[var(--text-secondary)]"
+                  title={logoFileName}
+                >
+                  {logoFileName}
+                </span>
+                <button
+                  type="button"
+                  onClick={removeLogo}
+                  className="inline-flex items-center gap-1 rounded-lg border border-[var(--border-subtle)] px-2 py-1 text-xs text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+                >
+                  <X className="h-3 w-3" aria-hidden="true" />
+                  Remove logo
+                </button>
+              </>
+            ) : (
+              <span className="text-xs text-[var(--text-muted)]">
+                No logo selected
+              </span>
+            )}
+          </div>
+          <p id="qr-logo-help" className="text-xs text-[var(--text-muted)]">
+            PNG, JPEG, or WebP up to 2 MB. Processed only in your browser. High
+            error correction is selected when a logo is added.
+          </p>
+          {logoError && (
+            <p role="alert" className="text-xs text-[var(--danger)]">
+              {logoError}
+            </p>
+          )}
         </div>
 
         {error && (
