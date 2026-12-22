@@ -8,6 +8,30 @@ Read this file before creating or changing any tool card, tool grid or category 
 
 Every tool card shows a **tool-specific preview** in its banner: a tiny picture of the input and the output. A banner that contains only an icon, an empty colour block, or text shared by many cards is not allowed.
 
+### 1.1 Visual standard: the "mini-tool" card (reference = the current home dashboard)
+
+The cards on the home dashboard (JSON Formatter, QR Code, Color Picker, Image Converter, PDF Compressor, Lorem Ipsum) are the **visual standard for every tool card, now and in the future**. Copy that pattern for all tools, existing and new:
+
+1. **Header row:** small tool icon + tool name on the left, a short status or detail on the right (`ready`, `112 px`, `PNG to WebP`, `4.2 MB → 1.6 MB`).
+2. **Body = a miniature of the real tool at work**, filled with real sample data, not a generic icon or coloured block. Examples of what is already right on the dashboard:
+   - JSON Formatter: a formatted JSON snippet with Beautify / Minify / Validate chips.
+   - QR Code: a real QR image plus the URL field.
+   - Color Picker: a big colour swatch with its HEX and RGB values.
+   - Image Converter: a before/after split with a checkerboard for transparency.
+   - PDF Compressor: file name, progress bar, struck-through old size and new size.
+   - Lorem Ipsum: a text sample.
+3. **Optional action chips** under the body (`Beautify`, `Minify`, `Compress`, `Optimize`) that show what the tool can do.
+4. **The body looks like the tool's own result**, so a visitor recognises the tool from the card alone.
+
+Two card layouts share this body:
+
+| Layout | Where | Contains |
+|---|---|---|
+| `widget` | Home dashboard, "Recent", "Favorites" | Header row + mini body + optional chips. Whole card is the link. |
+| `listing` | Category pages, search results | Same mini body, then the tool title (with optional "Featured" tag), a one-line description, and "Open tool". |
+
+Use `widget` on the dashboard and `listing` on category pages. The previews described in sections 3 to 5 are the **body** of both layouts. The old empty green banner with only an icon is removed everywhere.
+
 ## 2. What is forbidden
 
 - Empty banners (a coloured box with only a small icon).
@@ -59,6 +83,43 @@ export type ToolPreview =
 ```
 
 Choose the kind by what the tool does, not by its category. Add a new kind only after adding it here with an example.
+
+### 3.1 Extra kinds and common fields (needed to match the dashboard cards)
+
+Add these kinds to the union above:
+
+```ts
+  | { kind: "progress"; file: string; fromSize: string; toSize: string; percent: number }
+  // Compressors and optimisers. The PDF Compressor card: report.pdf, bar at 62%, 4.2 MB struck out, 1.6 MB.
+
+  | { kind: "image-compare"; leftLabel: string; rightLabel: string; transparency?: boolean }
+  // Image converters, resizers, background tools. Split before/after; checkerboard on the transparent side.
+  // The sample image is a local file in /public/previews/ (original or generated), never a competitor's or a stock photo.
+
+  | { kind: "qr"; value: string }
+  // QR tools. Render a real QR for `value` with the same local QR code library the tool uses.
+
+  | { kind: "color"; hex: string; rgb: string }
+  // Colour tools. Big swatch, HEX badge, RGB line. Colours come from `src/config/preview-colors.ts`.
+
+  | { kind: "text-sample"; lines: string[] }
+  // Text tools (Lorem Ipsum, word counter, case converter): 2–3 lines of sample text.
+```
+
+Every preview may also carry these common fields:
+
+```ts
+type PreviewCommon = {
+  status?: string;      // right side of the header row: "ready", "112 px", "PNG to WebP"
+  actions?: string[];   // action chips under the body: ["Beautify", "Minify", "Validate"], max 3
+};
+```
+
+Rules:
+- `status` is max 16 characters. `actions` are verbs, max 3, each max 12 characters.
+- Sample images, QR codes and colours must be generated locally or stored in `/public/previews/` (small, under 20 KB each, WebP or SVG). No remote images.
+- Previews are static. They show a fixed good example, and they never run the real tool on the card.
+- Sample data must be believable and consistent with what the tool really outputs.
 
 ## 4. Preview content rules
 
@@ -293,12 +354,51 @@ Add to `globals.css`. The tokens already exist in `:root`, `.dark` and `.sketch`
 .sketch .tool-preview { font-family: var(--font-code); }
 ```
 
+Extra styles for the `widget` header row, chips and the new kinds (same rules: variables only):
+
+```css
+.tool-widget { display: grid; gap: 10px; padding: 14px; }
+.tool-widget-head { display: flex; align-items: center; gap: 8px; font-size: 0.8rem; color: var(--text-primary); }
+.tool-widget-head .tw-icon { width: 16px; height: 16px; color: var(--text-secondary); }
+.tool-widget-head .tw-status { margin-left: auto; font-family: var(--font-code); font-size: 0.7rem; color: var(--text-muted); }
+
+.tp-chips { display: flex; gap: 6px; flex-wrap: wrap; }
+.tp-chip {
+  font-size: 0.7rem; padding: 2px 10px;
+  border: var(--bw, 1px) solid var(--border-subtle);
+  border-radius: 999px; background: var(--bg-card); color: var(--text-secondary);
+}
+
+/* progress */
+.tp-progress-file { font-family: var(--font-code); font-size: 0.8rem; }
+.tp-progress-bar { height: 6px; border-radius: 999px; background: var(--border-subtle); opacity: 1; overflow: hidden; }
+.tp-progress-bar > i { display: block; height: 100%; background: var(--accent-primary); }
+.tp-progress-sizes { display: flex; justify-content: space-between; font-size: 0.7rem; color: var(--text-muted); }
+.tp-progress-sizes s { opacity: 0.7; }
+.tp-progress-sizes b { color: var(--accent-primary); }
+
+/* image compare */
+.tp-compare { position: relative; display: grid; grid-template-columns: 1fr 1fr; min-height: 96px; overflow: hidden;
+  border-radius: var(--radius-ctl, 12px); border: var(--bw, 1px) solid var(--border-subtle); }
+.tp-compare .tp-checker {
+  background-image: conic-gradient(var(--border-subtle) 25%, transparent 0 50%, var(--border-subtle) 0 75%, transparent 0);
+  background-size: 12px 12px; opacity: 0.5;
+}
+
+/* qr + color */
+.tp-qr { display: grid; place-items: center; padding: 8px; background: var(--bg-card); border-radius: var(--radius-ctl, 12px); border: var(--bw, 1px) solid var(--border-subtle); }
+.tp-swatch { height: 72px; border-radius: var(--radius-ctl, 12px); border: var(--bw, 1px) solid var(--border-subtle); }
+```
+
+The colour of `.tp-swatch` is set from the data (`style={{ background: preview.hex }}`) because it is user-facing sample data, the one allowed use of an inline colour. It must come from `preview-colors.ts`, never typed in a component.
+
 If a `--accent-danger` token is added later, use it for error states. Until then, do not add new colours.
 
 ## 8. Card layout rules
 
-1. Card order inside the card: banner (preview) → title (with optional "Featured" tag) → one-line description → footer ("Open tool" + arrow).
-2. Banner height is the same on every normal card (`min-height: 112px`). A featured card may be taller, but its preview must scale up (larger text and more rows), not leave empty space.
+1. **`widget` layout** (dashboard): header row (icon, name, `status`) → mini body → optional `actions` chips. No description, no "Open tool" row. The whole card is the link.
+   **`listing` layout** (category pages, search): mini body → title (with optional "Featured" tag) → one-line description → footer ("Open tool" + arrow).
+2. Body height is similar on every normal card (`min-height: 112px`). A featured card may be taller, but its preview must scale up (larger text and more rows), not leave empty space.
 3. The description is one or two lines, written specifically for this tool. It must include what the tool takes and what it gives, for example "Add or remove GST at 5, 12, 18 or 28% with CGST/SGST split".
 4. The card icon is a small badge in the banner corner. It does not replace the preview.
 5. No tagline or marketing line inside the banner.
@@ -317,6 +417,8 @@ Add a test (for example `src/config/tools.test.ts`):
 
 ## 10. Definition of done
 
+- [ ] Dashboard cards use the `widget` layout and look like the current home dashboard (section 1.1).
+- [ ] Category and search cards use the `listing` layout.
 - [ ] All existing tools have a `preview` written from section 5 or the category defaults.
 - [ ] `ToolPreview` component is the only place previews are rendered.
 - [ ] Previews look right in light, dark and sketch themes (check all three).
