@@ -315,22 +315,22 @@ Format: `slug` — H1 — phase. Statuses: ✅ = already in the registry (check 
 
 | Slug | H1 | P |
 |---|---|---|
-| `unit-converter` | Unit Converter | 1 |
-| `length-converter` | Length Converter | 1 |
-| `weight-converter` | Weight Converter | 1 |
-| `temperature-converter` | Temperature Converter | 1 |
-| `area-converter` | Area Converter | 1 |
-| `volume-converter` | Volume Converter | 1 |
+| `unit-converter` ✅ | Unit Converter | 1 |
+| `length-converter` ✅ | Length Converter | 1 |
+| `weight-converter` ✅ | Weight Converter | 1 |
+| `temperature-converter` ✅ | Temperature Converter | 1 |
+| `area-converter` ✅ | Area Converter | 1 |
+| `volume-converter` ✅ | Volume Converter | 1 |
 | `speed-converter` | Speed Converter | 2 |
 | `time-converter` | Time Converter | 2 |
-| `data-storage-converter` | Data Storage Converter (MB to GB) | 1 |
-| `number-to-words` | Number to Words | 1 |
-| `roman-numeral-converter` | Roman Numeral Converter | 1 |
-| `decimal-to-fraction` | Decimal to Fraction | 1 |
-| `fraction-to-decimal` | Fraction to Decimal | 1 |
-| `hex-to-rgb` | HEX to RGB | 1 |
-| `rgb-to-hex` | RGB to HEX | 1 |
-| `color-converter` | Color Converter (HEX, RGB, HSL, CMYK) | 1 |
+| `data-storage-converter` ✅ | Data Storage Converter (MB to GB) | 1 |
+| `number-to-words` ✅ | Number to Words | 1 |
+| `roman-numeral-converter` ✅ | Roman Numeral Converter | 1 |
+| `decimal-to-fraction` ✅ | Decimal to Fraction | 1 |
+| `fraction-to-decimal` ✅ | Fraction to Decimal | 1 |
+| `hex-to-rgb` ✅ | HEX to RGB | 1 |
+| `rgb-to-hex` ✅ | RGB to HEX | 1 |
+| `color-converter` ✅ | Color Converter (HEX, RGB, HSL, CMYK) | 1 |
 | `timezone-converter` | Time Zone Converter | 1 |
 | `cooking-measurement-converter` | Cooking Measurement Converter | 2 |
 | `cups-to-grams` | Cups to Grams | 2 |
@@ -343,19 +343,19 @@ Format: `slug` — H1 — phase. Statuses: ✅ = already in the registry (check 
 
 | Slug | H1 | P |
 |---|---|---|
-| `percentage-calculator` | Percentage Calculator | 1 |
-| `percentage-change-calculator` | Percentage Change Calculator | 1 |
-| `discount-calculator` | Discount Calculator | 1 |
-| `tip-calculator` | Tip Calculator | 1 |
-| `average-calculator` | Average Calculator | 1 |
+| `percentage-calculator` ✅ | Percentage Calculator | 1 |
+| `percentage-change-calculator` ✅ | Percentage Change Calculator | 1 |
+| `discount-calculator` ✅ | Discount Calculator | 1 |
+| `tip-calculator` ✅ | Tip Calculator | 1 |
+| `average-calculator` ✅ | Average Calculator | 1 |
 | `ratio-calculator` | Ratio Calculator | 2 |
 | `scientific-calculator` | Scientific Calculator | 1 |
 | `fraction-calculator` | Fraction Calculator | 2 |
 | `grade-calculator` | Grade Calculator | 2 |
 | `cgpa-to-percentage-calculator` | CGPA to Percentage Calculator | 1 |
 | `percentage-to-cgpa-calculator` | Percentage to CGPA Calculator | 2 |
-| `aspect-ratio-calculator` | Aspect Ratio Calculator | 1 |
-| `bmi-calculator` | BMI Calculator | 1 |
+| `aspect-ratio-calculator` ✅ | Aspect Ratio Calculator | 1 |
+| `bmi-calculator` ✅ | BMI Calculator | 1 |
 | `bmr-calculator` | BMR Calculator | 2 |
 | `calorie-calculator` | Calorie Calculator | 2 |
 | `water-intake-calculator` | Water Intake Calculator | 2 |
@@ -418,8 +418,8 @@ Notes: HSN data must be bundled as a static JSON file (no API calls). Tax rates 
 
 | Slug | H1 | P |
 |---|---|---|
-| `age-calculator` | Age Calculator | 1 |
-| `date-difference-calculator` | Date Difference Calculator | 1 |
+| `age-calculator` ✅ | Age Calculator | 1 |
+| `date-difference-calculator` ✅ | Date Difference Calculator | 1 |
 | `days-between-dates-calculator` | Days Between Dates Calculator | 1 |
 | `add-days-to-date-calculator` | Add Days to Date Calculator | 2 |
 | `business-days-calculator` | Business Days Calculator | 2 |
@@ -435,9 +435,9 @@ Notes: HSN data must be bundled as a static JSON file (no API calls). Tax rates 
 | Slug | H1 | P |
 |---|---|---|
 | `color-picker` ✅ | Color Picker | 1 |
-| `color-palette-generator` | Color Palette Generator | 1 |
+| `color-palette-generator` ✅ | Color Palette Generator | 1 |
 | `color-shades-generator` | Color Shades Generator | 2 |
-| `color-contrast-checker` | Color Contrast Checker | 1 |
+| `color-contrast-checker` ✅ | Color Contrast Checker | 1 |
 | `gradient-generator` | Gradient Generator | 1 |
 | `mesh-gradient-generator` | Mesh Gradient Generator | 2 |
 | `placeholder-image-generator` | Placeholder Image Generator | 2 |
