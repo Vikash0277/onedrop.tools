@@ -14,6 +14,7 @@
     "test": "tsx --test src/config/*.test.ts src/lib/engines/*.test.ts"
   },
   "dependencies": {
+    "@next/third-parties": "^16.5.3",
     "geist": "^1.9.2",
     "heic2any": "^0.0.4",
     "lucide-react": "^1.88.0",
