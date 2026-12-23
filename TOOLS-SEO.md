@@ -113,18 +113,18 @@ Format: `slug` — H1 — phase. Statuses: ✅ = already in the registry (check 
 | `pdf-to-png` ✅ | PDF to PNG | 1 |
 | `add-page-numbers-to-pdf` ✅ | Add Page Numbers to PDF | 1 |
 | `add-watermark-to-pdf` ✅ | Add Watermark to PDF | 1 |
-| `sign-pdf` | Sign PDF | 2 |
-| `crop-pdf` | Crop PDF | 2 |
-| `resize-pdf-pages` | Resize PDF Pages | 2 |
-| `pdf-to-text` | PDF to Text | 2 |
-| `pdf-to-grayscale` | Convert PDF to Grayscale | 2 |
-| `flatten-pdf` | Flatten PDF | 2 |
-| `edit-pdf-metadata` | Edit PDF Metadata | 2 |
-| `remove-pdf-metadata` | Remove PDF Metadata | 2 |
-| `extract-images-from-pdf` | Extract Images from PDF | 2 |
-| `combine-pdf-pages-on-one-sheet` | Combine PDF Pages on One Sheet | 2 |
-| `protect-pdf-with-password` | Protect PDF with Password | 2 |
-| `unlock-pdf` | Unlock PDF | 2 |
+| `sign-pdf` ✅ | Sign PDF | 2 |
+| `crop-pdf` ✅ | Crop PDF | 2 |
+| `resize-pdf-pages` ✅ | Resize PDF Pages | 2 |
+| `pdf-to-text` ✅ | PDF to Text | 2 |
+| `pdf-to-grayscale` ✅ | Convert PDF to Grayscale | 2 |
+| `flatten-pdf` ✅ | Flatten PDF | 2 |
+| `edit-pdf-metadata` ✅ | Edit PDF Metadata | 2 |
+| `remove-pdf-metadata` ✅ | Remove PDF Metadata | 2 |
+| `extract-images-from-pdf` ✅ | Extract Images from PDF | 2 |
+| `combine-pdf-pages-on-one-sheet` ✅ | Combine PDF Pages on One Sheet | 2 |
+| `protect-pdf-with-password` ✅ | Protect PDF with Password | 2 |
+| `unlock-pdf` ✅ | Unlock PDF | 2 |
 | `repair-pdf` | Repair PDF | 3 |
 | `compare-pdfs` | Compare PDFs | 3 |
 | `ocr-pdf` | OCR PDF (Make PDF Searchable) | 3 |
@@ -148,27 +148,27 @@ Format: `slug` — H1 — phase. Statuses: ✅ = already in the registry (check 
 | `jpg-to-webp` ✅ | JPG to WebP | 1 |
 | `png-to-webp` ✅ | PNG to WebP | 1 |
 | `heic-to-jpg` ✅ | HEIC to JPG | 1 |
-| `heic-to-png` | HEIC to PNG | 2 |
-| `avif-to-jpg` | AVIF to JPG | 2 |
-| `jpg-to-avif` | JPG to AVIF | 2 |
+| `heic-to-png` ✅ | HEIC to PNG | 2 |
+| `avif-to-jpg` ✅ | AVIF to JPG | 2 |
+| `jpg-to-avif` ✅ | JPG to AVIF | 2 |
 | `svg-to-png` ✅ | SVG to PNG | 1 |
 | `image-to-base64` ✅ | Image to Base64 | 1 |
 | `base64-to-image` ✅ | Base64 to Image | 1 |
 | `passport-photo-maker` ✅ | Passport Photo Maker | 1 |
 | `add-text-to-image` ✅ | Add Text to Image | 1 |
 | `add-watermark-to-image` ✅ | Add Watermark to Image | 1 |
-| `blur-image` | Blur Image | 2 |
-| `pixelate-image` | Pixelate Image | 2 |
-| `image-to-grayscale` | Convert Image to Grayscale | 2 |
-| `invert-image-colors` | Invert Image Colors | 2 |
-| `round-image-corners` | Round Image Corners | 2 |
-| `add-border-to-image` | Add Border to Image | 2 |
+| `blur-image` ✅ | Blur Image | 2 |
+| `pixelate-image` ✅ | Pixelate Image | 2 |
+| `image-to-grayscale` ✅ | Convert Image to Grayscale | 2 |
+| `invert-image-colors` ✅ | Invert Image Colors | 2 |
+| `round-image-corners` ✅ | Round Image Corners | 2 |
+| `add-border-to-image` ✅ | Add Border to Image | 2 |
 | `image-color-picker` ✅ | Image Color Picker | 1 |
-| `extract-colors-from-image` | Extract Colors from Image | 2 |
-| `exif-viewer` | EXIF Data Viewer | 2 |
+| `extract-colors-from-image` ✅ | Extract Colors from Image | 2 |
+| `exif-viewer` ✅ | EXIF Data Viewer | 2 |
 | `remove-exif-data` ✅ | Remove EXIF Data | 1 |
-| `photo-collage-maker` | Photo Collage Maker | 2 |
-| `meme-generator` | Meme Generator | 2 |
+| `photo-collage-maker` ✅ | Photo Collage Maker | 2 |
+| `meme-generator` ✅ | Meme Generator | 2 |
 | `gif-maker` | GIF Maker | 2 |
 | `split-gif-frames` | Split GIF into Frames | 2 |
 | `image-to-ascii-art` | Image to ASCII Art | 2 |
@@ -184,8 +184,8 @@ Format: `slug` — H1 — phase. Statuses: ✅ = already in the registry (check 
 |---|---|---|
 | `word-counter` ✅ | Word Counter | 1 |
 | `character-counter` ✅ | Character Counter | 1 |
-| `sentence-counter` | Sentence Counter | 2 |
-| `paragraph-counter` | Paragraph Counter | 2 |
+| `sentence-counter` ✅ | Sentence Counter | 2 |
+| `paragraph-counter` ✅ | Paragraph Counter | 2 |
 | `case-converter` ✅ | Case Converter | 1 |
 | `remove-duplicate-lines` ✅ | Remove Duplicate Lines | 1 |
 | `sort-lines` ✅ | Sort Lines Alphabetically | 1 |
@@ -195,28 +195,28 @@ Format: `slug` — H1 — phase. Statuses: ✅ = already in the registry (check 
 | `text-diff-checker` ✅ | Text Diff Checker | 1 |
 | `lorem-ipsum-generator` ✅ | Lorem Ipsum Generator | 1 |
 | `slug-generator` ✅ | Slug Generator | 1 |
-| `reverse-text` | Reverse Text | 2 |
-| `text-repeater` | Text Repeater | 2 |
-| `upside-down-text` | Upside Down Text Generator | 2 |
-| `fancy-text-generator` | Fancy Text Generator | 2 |
+| `reverse-text` ✅ | Reverse Text | 2 |
+| `text-repeater` ✅ | Text Repeater | 2 |
+| `upside-down-text` ✅ | Upside Down Text Generator | 2 |
+| `fancy-text-generator` ✅ | Fancy Text Generator | 2 |
 | `text-to-binary` ✅ | Text to Binary | 1 |
 | `binary-to-text` ✅ | Binary to Text | 1 |
-| `text-to-morse-code` | Text to Morse Code | 2 |
-| `morse-code-translator` | Morse Code Translator | 2 |
-| `rot13-encoder-decoder` | ROT13 Encoder / Decoder | 2 |
-| `remove-accents` | Remove Accents from Text | 2 |
-| `remove-emojis` | Remove Emojis from Text | 2 |
+| `text-to-morse-code` ✅ | Text to Morse Code | 2 |
+| `morse-code-translator` ✅ | Morse Code Translator | 2 |
+| `rot13-encoder-decoder` ✅ | ROT13 Encoder / Decoder | 2 |
+| `remove-accents` ✅ | Remove Accents from Text | 2 |
+| `remove-emojis` ✅ | Remove Emojis from Text | 2 |
 | `reading-time-calculator` ✅ | Reading Time Calculator | 1 |
-| `readability-score-checker` | Readability Score Checker | 2 |
-| `keyword-density-checker` | Keyword Density Checker | 2 |
-| `text-to-list` | Text to List Converter | 2 |
-| `list-randomizer` | List Randomizer | 2 |
-| `random-word-generator` | Random Word Generator | 2 |
+| `readability-score-checker` ✅ | Readability Score Checker | 2 |
+| `keyword-density-checker` ✅ | Keyword Density Checker | 2 |
+| `text-to-list` ✅ | Text to List Converter | 2 |
+| `list-randomizer` ✅ | List Randomizer | 2 |
+| `random-word-generator` ✅ | Random Word Generator | 2 |
 | `markdown-editor` ✅ | Markdown Editor | 1 |
 | `markdown-to-html` ✅ | Markdown to HTML | 1 |
-| `html-to-markdown` | HTML to Markdown | 2 |
-| `text-to-handwriting` | Text to Handwriting | 2 |
-| `text-to-speech` | Text to Speech | 2 |
+| `html-to-markdown` ✅ | HTML to Markdown | 2 |
+| `text-to-handwriting` ✅ | Text to Handwriting | 2 |
+| `text-to-speech` ✅ | Text to Speech | 2 |
 | `speech-to-text` | Speech to Text | 3 |
 
 ### 4.4 Developer (`developer`)
@@ -279,19 +279,19 @@ Format: `slug` — H1 — phase. Statuses: ✅ = already in the registry (check 
 | Slug | H1 | P |
 |---|---|---|
 | `password-generator` ✅ | Password Generator | 1 |
-| `passphrase-generator` | Passphrase Generator | 2 |
+| `passphrase-generator` ✅ | Passphrase Generator | 2 |
 | `password-strength-checker` ✅ | Password Strength Checker | 1 |
 | `random-string-generator` ✅ | Random String Generator | 1 |
 | `random-number-generator` ✅ | Random Number Generator | 1 |
-| `random-pin-generator` | Random PIN Generator | 2 |
+| `random-pin-generator` ✅ | Random PIN Generator | 2 |
 | `hash-generator` ✅ | Hash Generator (MD5, SHA-1, SHA-256) | 1 |
 | `md5-generator` ✅ | MD5 Hash Generator | 1 |
 | `sha256-generator` ✅ | SHA-256 Hash Generator | 1 |
-| `hmac-generator` | HMAC Generator | 2 |
-| `bcrypt-generator` | Bcrypt Hash Generator | 2 |
+| `hmac-generator` ✅ | HMAC Generator | 2 |
+| `bcrypt-generator` ✅ | Bcrypt Hash Generator | 2 |
 | `file-hash-checker` ✅ | File Hash Checker | 1 |
-| `aes-encrypt-decrypt-text` | AES Text Encrypt / Decrypt | 2 |
-| `totp-code-generator` | TOTP Code Generator | 2 |
+| `aes-encrypt-decrypt-text` ✅ | AES Text Encrypt / Decrypt | 2 |
+| `totp-code-generator` ✅ | TOTP Code Generator | 2 |
 
 ### 4.6 QR and barcodes (`qr`)
 

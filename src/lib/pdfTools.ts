@@ -5,7 +5,7 @@ import {
   rgb,
   type PDFFont,
   type PDFPage,
-} from "pdf-lib";
+} from "@cantoo/pdf-lib";
 
 export interface NamedPdfBytes {
   name: string;

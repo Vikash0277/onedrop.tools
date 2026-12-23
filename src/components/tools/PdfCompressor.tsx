@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { PDFDocument } from "pdf-lib";
+import { PDFDocument } from "@cantoo/pdf-lib";
 import { Upload, Download, FileArchive, Info, RefreshCw } from "lucide-react";
 import { consumePendingFiles } from "@/lib/pendingInputStore";
 

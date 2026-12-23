@@ -1,4 +1,4 @@
-import { PDFDocument, StandardFonts, rgb, type PDFFont, type PDFPage } from "pdf-lib";
+import { PDFDocument, StandardFonts, rgb, type PDFFont, type PDFPage } from "@cantoo/pdf-lib";
 import { formatIndianCurrency, numberToIndianWords } from "@/lib/indianGst";
 import { formatMonthLabel } from "@/lib/engines/dateTools";
 
