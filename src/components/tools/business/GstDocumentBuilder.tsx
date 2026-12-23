@@ -71,46 +71,37 @@ const DOC_CONFIG: Record<
 
 export function GstDocumentBuilder({ kind }: GstDocumentBuilderProps) {
   const cfg = DOC_CONFIG[kind];
-  const [docNumber, setDocNumber] = useState(cfg.prefix);
+  const [docNumber, setDocNumber] = useState("");
   const [docDate, setDocDate] = useState("");
-  const [dueDateOrRef, setDueDateOrRef] = useState(cfg.dueDefault);
+  const [dueDateOrRef, setDueDateOrRef] = useState("");
 
   useEffect(() => {
     queueMicrotask(() => {
       setDocDate((prev) => prev || new Date().toISOString().slice(0, 10));
     });
   }, []);
-  const [reasonOrTerms, setReasonOrTerms] = useState(cfg.reasonDefault);
+  const [reasonOrTerms, setReasonOrTerms] = useState("");
 
-  const [sellerName, setSellerName] = useState("Acme Tech Solutions Pvt Ltd");
-  const [sellerGstin, setSellerGstin] = useState("27AABCU9603R1ZM");
-  const [sellerAddress, setSellerAddress] = useState("Andheri East, Mumbai, Maharashtra");
+  const [sellerName, setSellerName] = useState("");
+  const [sellerGstin, setSellerGstin] = useState("");
+  const [sellerAddress, setSellerAddress] = useState("");
   const [sellerStateCode, setSellerStateCode] = useState("27");
 
-  const [buyerName, setBuyerName] = useState("Bharat Retail Enterprises");
-  const [buyerGstin, setBuyerGstin] = useState("27AAACB2894G1Z1");
-  const [buyerAddress, setBuyerAddress] = useState("Baner Road, Pune, Maharashtra");
+  const [buyerName, setBuyerName] = useState("");
+  const [buyerGstin, setBuyerGstin] = useState("");
+  const [buyerAddress, setBuyerAddress] = useState("");
   const [buyerStateCode, setBuyerStateCode] = useState("27");
 
-  const [notes, setNotes] = useState("Thank you for your business. Subject to local jurisdiction.");
+  const [notes, setNotes] = useState("");
   const [generating, setGenerating] = useState(false);
 
   const [items, setItems] = useState<BusinessLineItem[]>([
     {
       id: "1",
-      description: "Web Application Development & GST Integration",
-      hsnSac: "998314",
-      qty: 1,
-      rate: 25000,
-      gstRate: 18,
-      discountPct: 0,
-    },
-    {
-      id: "2",
-      description: "Cloud Setup & Annual Maintenance",
-      hsnSac: "998313",
-      qty: 1,
-      rate: 5000,
+      description: "",
+      hsnSac: "",
+      qty: 0,
+      rate: 0,
       gstRate: 18,
       discountPct: 0,
     },
@@ -161,9 +152,9 @@ export function GstDocumentBuilder({ kind }: GstDocumentBuilderProps) {
       {
         id: String(Date.now()),
         description: "",
-        hsnSac: "998314",
-        qty: 1,
-        rate: 1000,
+        hsnSac: "",
+        qty: 0,
+        rate: 0,
         gstRate: 18,
         discountPct: 0,
       },
@@ -200,7 +191,7 @@ export function GstDocumentBuilder({ kind }: GstDocumentBuilderProps) {
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
-      a.download = `${docNumber || cfg.downloadName}.pdf`;
+      a.download = docNumber.trim() ? `${docNumber.trim()}.pdf` : cfg.downloadName;
       a.click();
       URL.revokeObjectURL(url);
     } finally {
@@ -220,6 +211,7 @@ export function GstDocumentBuilder({ kind }: GstDocumentBuilderProps) {
             type="text"
             value={docNumber}
             onChange={(e) => setDocNumber(e.target.value)}
+            placeholder={cfg.prefix}
             className="w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-3 py-2 font-mono text-sm text-[var(--text-primary)] focus:border-[var(--accent-primary)]"
           />
         </div>
@@ -242,6 +234,7 @@ export function GstDocumentBuilder({ kind }: GstDocumentBuilderProps) {
             type="text"
             value={dueDateOrRef}
             onChange={(e) => setDueDateOrRef(e.target.value)}
+            placeholder={cfg.dueDefault}
             className="w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-3 py-2 text-sm text-[var(--text-primary)] focus:border-[var(--accent-primary)]"
           />
         </div>
@@ -253,6 +246,7 @@ export function GstDocumentBuilder({ kind }: GstDocumentBuilderProps) {
             type="text"
             value={reasonOrTerms}
             onChange={(e) => setReasonOrTerms(e.target.value)}
+            placeholder={cfg.reasonDefault}
             className="w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-3 py-2 text-sm text-[var(--text-primary)] focus:border-[var(--accent-primary)]"
           />
         </div>
@@ -439,7 +433,7 @@ export function GstDocumentBuilder({ kind }: GstDocumentBuilderProps) {
                 <input
                   type="number"
                   min={0}
-                  value={item.qty}
+                  value={item.qty || ""}
                   onChange={(e) => updateItem(item.id, { qty: Number(e.target.value) })}
                   placeholder="Qty"
                   aria-label="Quantity"
@@ -448,7 +442,7 @@ export function GstDocumentBuilder({ kind }: GstDocumentBuilderProps) {
                 <input
                   type="number"
                   min={0}
-                  value={item.rate}
+                  value={item.rate || ""}
                   onChange={(e) => updateItem(item.id, { rate: Number(e.target.value) })}
                   placeholder="Rate"
                   aria-label="Unit rate"
@@ -503,6 +497,7 @@ export function GstDocumentBuilder({ kind }: GstDocumentBuilderProps) {
               rows={2}
               value={notes}
               onChange={(e) => setNotes(e.target.value)}
+              placeholder="Notes, bank details, or additional terms"
               className="w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card)] px-3 py-2 text-xs text-[var(--text-primary)] focus:border-[var(--accent-primary)]"
             />
           </div>

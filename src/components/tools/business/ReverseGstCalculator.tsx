@@ -10,16 +10,18 @@ import {
 } from "@/lib/indianGst";
 
 export function ReverseGstCalculator() {
-  const [inclusiveInput, setInclusiveInput] = useState("11800");
+  const [inclusiveInput, setInclusiveInput] = useState("");
   const [rate, setRate] = useState<number>(18);
   const [copied, setCopied] = useState(false);
 
+  const hasAmount = inclusiveInput.trim().length > 0;
   const inclusive = parseFloat(inclusiveInput) || 0;
   const result = calculateGst(inclusive, rate, "inclusive", "intra");
   const taxSharePct =
     result.totalAmount > 0 ? (result.gstAmount / result.totalAmount) * 100 : 0;
 
   const copyBase = async () => {
+    if (!hasAmount) return;
     await navigator.clipboard.writeText(result.baseAmount.toFixed(2));
     setCopied(true);
     window.setTimeout(() => setCopied(false), 1600);
@@ -42,6 +44,7 @@ export function ReverseGstCalculator() {
             step="any"
             value={inclusiveInput}
             onChange={(e) => setInclusiveInput(e.target.value)}
+            placeholder="11800"
             className="w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-4 py-3 font-mono text-lg font-semibold text-[var(--text-primary)] focus:border-[var(--accent-primary)]"
           />
         </div>
@@ -74,11 +77,12 @@ export function ReverseGstCalculator() {
         <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-4">
           <div className="text-xs text-[var(--text-muted)]">Pre-Tax Base Price</div>
           <div className="mt-1 font-mono text-xl font-bold text-[var(--success)]">
-            {formatIndianCurrency(result.baseAmount)}
+            {hasAmount ? formatIndianCurrency(result.baseAmount) : "—"}
           </div>
           <button
             type="button"
             onClick={() => void copyBase()}
+            disabled={!hasAmount}
             className="mt-2 inline-flex items-center gap-1 text-[11px] font-medium text-[var(--accent-primary)] hover:underline"
           >
             {copied ? <Check className="h-3 w-3" /> : <Copy className="h-3 w-3" />}
@@ -91,17 +95,19 @@ export function ReverseGstCalculator() {
             Extracted GST ({rate}%)
           </div>
           <div className="mt-1 font-mono text-xl font-bold text-[var(--accent-primary)]">
-            {formatIndianCurrency(result.gstAmount)}
+            {hasAmount ? formatIndianCurrency(result.gstAmount) : "—"}
           </div>
           <div className="mt-1 font-mono text-[11px] text-[var(--text-secondary)]">
-            CGST {formatIndianCurrency(result.cgst)} · SGST {formatIndianCurrency(result.sgst)}
+            {hasAmount
+              ? `CGST ${formatIndianCurrency(result.cgst)} · SGST ${formatIndianCurrency(result.sgst)}`
+              : "Enter an amount to calculate GST"}
           </div>
         </div>
 
         <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-4">
           <div className="text-xs text-[var(--text-muted)]">Effective Tax Share</div>
           <div className="mt-1 font-mono text-xl font-bold text-[var(--text-primary)]">
-            {taxSharePct.toFixed(2)}%
+            {hasAmount ? `${taxSharePct.toFixed(2)}%` : "—"}
           </div>
           <div className="mt-1 text-[11px] text-[var(--text-secondary)]">
             of final inclusive price
@@ -111,7 +117,7 @@ export function ReverseGstCalculator() {
 
       <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-4 py-3 text-xs text-[var(--text-secondary)]">
         <span className="font-semibold text-[var(--text-primary)]">Base Amount in Words: </span>
-        {numberToIndianWords(result.baseAmount)}
+        {hasAmount ? numberToIndianWords(result.baseAmount) : "—"}
       </div>
     </div>
   );

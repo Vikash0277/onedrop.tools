@@ -53,10 +53,13 @@ function StatBox({ label, value }: { label: string; value: string }) {
 
 export function PercentageCalculator() {
   const [mode, setMode] = useState<PercentageMode>("of");
-  const [first, setFirst] = useState("20");
-  const [second, setSecond] = useState("450");
+  const [first, setFirst] = useState("");
+  const [second, setSecond] = useState("");
 
   const outcome = useMemo(() => {
+    if (!first.trim() || !second.trim()) {
+      return { result: null, error: null as string | null };
+    }
     try {
       return {
         result: calculatePercentage(mode, parseInputNumber(first), parseInputNumber(second)),
@@ -135,6 +138,7 @@ export function PercentageCalculator() {
             step="any"
             value={first}
             onChange={(event) => setFirst(event.target.value)}
+            placeholder="20"
             className={inputClass}
           />
         </div>
@@ -148,6 +152,7 @@ export function PercentageCalculator() {
             step="any"
             value={second}
             onChange={(event) => setSecond(event.target.value)}
+            placeholder="450"
             className={inputClass}
           />
         </div>
@@ -176,10 +181,13 @@ export function PercentageCalculator() {
 }
 
 export function PercentageChangeCalculator() {
-  const [oldValue, setOldValue] = useState("80");
-  const [newValue, setNewValue] = useState("100");
+  const [oldValue, setOldValue] = useState("");
+  const [newValue, setNewValue] = useState("");
 
   const outcome = useMemo(() => {
+    if (!oldValue.trim() || !newValue.trim()) {
+      return { result: null, error: null as string | null };
+    }
     try {
       return {
         result: percentageChange(parseInputNumber(oldValue), parseInputNumber(newValue)),
@@ -213,6 +221,7 @@ export function PercentageChangeCalculator() {
             step="any"
             value={oldValue}
             onChange={(event) => setOldValue(event.target.value)}
+            placeholder="80"
             className={inputClass}
           />
         </div>
@@ -226,6 +235,7 @@ export function PercentageChangeCalculator() {
             step="any"
             value={newValue}
             onChange={(event) => setNewValue(event.target.value)}
+            placeholder="100"
             className={inputClass}
           />
         </div>
@@ -263,9 +273,12 @@ export function PercentageChangeCalculator() {
 }
 
 export function AverageCalculator() {
-  const [input, setInput] = useState("12, 18, 25, 18, 30");
+  const [input, setInput] = useState("");
 
   const outcome = useMemo(() => {
+    if (!input.trim()) {
+      return { values: [], stats: null, error: null as string | null };
+    }
     try {
       const values = parseNumberList(input);
       return { values, stats: calculateStatistics(values), error: null as string | null };
@@ -313,7 +326,7 @@ export function AverageCalculator() {
           onChange={(event) => setInput(event.target.value)}
           rows={5}
           spellCheck={false}
-          placeholder="10, 20, 30, 40"
+          placeholder="12, 18, 25, 18, 30"
           className={inputClass}
         />
       </div>
@@ -353,10 +366,13 @@ export function AverageCalculator() {
 }
 
 export function DiscountCalculator() {
-  const [price, setPrice] = useState("1200");
-  const [discount, setDiscount] = useState("25");
+  const [price, setPrice] = useState("");
+  const [discount, setDiscount] = useState("");
 
   const outcome = useMemo(() => {
+    if (!price.trim() || !discount.trim()) {
+      return { result: null, error: null as string | null };
+    }
     try {
       return {
         result: calculateDiscount(parseInputNumber(price), parseInputNumber(discount)),
@@ -391,6 +407,7 @@ export function DiscountCalculator() {
             step="any"
             value={price}
             onChange={(event) => setPrice(event.target.value)}
+            placeholder="1200"
             className={inputClass}
           />
         </div>
@@ -406,6 +423,7 @@ export function DiscountCalculator() {
             step="any"
             value={discount}
             onChange={(event) => setDiscount(event.target.value)}
+            placeholder="25"
             className={inputClass}
           />
         </div>
@@ -449,11 +467,14 @@ export function DiscountCalculator() {
 }
 
 export function TipCalculator() {
-  const [bill, setBill] = useState("2000");
-  const [tipPercent, setTipPercent] = useState("10");
-  const [people, setPeople] = useState("4");
+  const [bill, setBill] = useState("");
+  const [tipPercent, setTipPercent] = useState("");
+  const [people, setPeople] = useState("");
 
   const outcome = useMemo(() => {
+    if (!bill.trim() || !tipPercent.trim() || !people.trim()) {
+      return { result: null, error: null as string | null };
+    }
     try {
       return {
         result: calculateTip(
@@ -494,6 +515,7 @@ export function TipCalculator() {
             step="any"
             value={bill}
             onChange={(event) => setBill(event.target.value)}
+            placeholder="2000"
             className={inputClass}
           />
         </div>
@@ -508,6 +530,7 @@ export function TipCalculator() {
             step="any"
             value={tipPercent}
             onChange={(event) => setTipPercent(event.target.value)}
+            placeholder="10"
             className={inputClass}
           />
         </div>
@@ -522,6 +545,7 @@ export function TipCalculator() {
             step={1}
             value={people}
             onChange={(event) => setPeople(event.target.value)}
+            placeholder="4"
             className={inputClass}
           />
         </div>
@@ -564,10 +588,13 @@ export function TipCalculator() {
 
 export function BmiCalculator() {
   const [unit, setUnit] = useState<"metric" | "imperial">("metric");
-  const [weight, setWeight] = useState("60");
-  const [height, setHeight] = useState("170");
+  const [weight, setWeight] = useState("");
+  const [height, setHeight] = useState("");
 
   const outcome = useMemo(() => {
+    if (!weight.trim() || !height.trim()) {
+      return { result: null, error: null as string | null };
+    }
     try {
       const weightValue = parseInputNumber(weight);
       const heightValue = parseInputNumber(height);
@@ -592,13 +619,8 @@ export function BmiCalculator() {
 
   const switchUnit = (next: "metric" | "imperial") => {
     setUnit(next);
-    if (next === "imperial") {
-      setWeight("132");
-      setHeight("67");
-    } else {
-      setWeight("60");
-      setHeight("170");
-    }
+    setWeight("");
+    setHeight("");
   };
 
   return (
@@ -639,6 +661,7 @@ export function BmiCalculator() {
             step="any"
             value={weight}
             onChange={(event) => setWeight(event.target.value)}
+            placeholder={unit === "metric" ? "60" : "132"}
             className={inputClass}
           />
         </div>
@@ -653,6 +676,7 @@ export function BmiCalculator() {
             step="any"
             value={height}
             onChange={(event) => setHeight(event.target.value)}
+            placeholder={unit === "metric" ? "170" : "67"}
             className={inputClass}
           />
         </div>
@@ -683,10 +707,13 @@ export function BmiCalculator() {
 }
 
 export function AgeCalculator() {
-  const [dob, setDob] = useState("1995-06-15");
+  const [dob, setDob] = useState("");
   const [asOf, setAsOf] = useState("");
 
   const outcome = useMemo(() => {
+    if (!dob.trim()) {
+      return { result: null, error: null as string | null };
+    }
     try {
       return {
         result: calculateAge(dob, asOf || undefined),
@@ -759,10 +786,13 @@ export function AgeCalculator() {
 }
 
 export function DateDifferenceCalculator() {
-  const [start, setStart] = useState("2026-01-01");
-  const [end, setEnd] = useState("2026-12-31");
+  const [start, setStart] = useState("");
+  const [end, setEnd] = useState("");
 
   const outcome = useMemo(() => {
+    if (!start.trim() || !end.trim()) {
+      return { result: null, error: null as string | null };
+    }
     try {
       return {
         result: dateDifference(start, end),

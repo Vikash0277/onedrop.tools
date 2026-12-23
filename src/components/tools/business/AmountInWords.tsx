@@ -7,7 +7,7 @@ import { formatIndianCurrency, numberToIndianWords } from "@/lib/indianGst";
 const PRESETS = ["1250", "45800", "125450.50", "1500000", "25000000"];
 
 export function AmountInWords() {
-  const [amountInput, setAmountInput] = useState("125450.50");
+  const [amountInput, setAmountInput] = useState("");
   const [includePrefix, setIncludePrefix] = useState(true);
   const [includeOnly, setIncludeOnly] = useState(true);
   const [copied, setCopied] = useState(false);
@@ -19,7 +19,9 @@ export function AmountInWords() {
         includeRupeesPrefix: includePrefix,
         includeOnlySuffix: includeOnly,
       })
-    : "Enter a valid non-negative number";
+    : amountInput.trim()
+      ? "Enter a valid non-negative number"
+      : "Enter an amount to see it in words.";
 
   const copyWords = async () => {
     if (!valid) return;
@@ -45,6 +47,7 @@ export function AmountInWords() {
             step="any"
             value={amountInput}
             onChange={(e) => setAmountInput(e.target.value)}
+            placeholder="125450.50"
             className="w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-4 py-3 font-mono text-lg font-semibold text-[var(--text-primary)] focus:border-[var(--accent-primary)]"
           />
         </div>

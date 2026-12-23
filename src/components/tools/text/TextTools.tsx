@@ -351,26 +351,8 @@ export function FindReplaceText() {
   );
 }
 
-const MARKDOWN_SAMPLE = `# Project notes
-
-Write in **Markdown** and see the formatted preview instantly.
-
-## Checklist
-
-- Draft the outline
-- Review *tone and clarity*
-- Publish the page
-
-> Keep formatting simple and readable.
-
-\`\`\`js
-const ready = true;
-\`\`\`
-
-[Learn more](https://example.com)`;
-
 export function MarkdownEditor() {
-  const [markdown, setMarkdown] = useState(MARKDOWN_SAMPLE);
+  const [markdown, setMarkdown] = useState("");
   const [copied, setCopied] = useState(false);
 
   const html = useMemo(() => {
@@ -440,6 +422,7 @@ export function MarkdownEditor() {
             onChange={(event) => setMarkdown(event.target.value)}
             rows={18}
             spellCheck={false}
+            placeholder="Type or paste Markdown here…"
             className="w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-3 font-mono text-base leading-relaxed text-[var(--text-primary)] focus:border-[var(--accent-primary)]"
           />
         </div>

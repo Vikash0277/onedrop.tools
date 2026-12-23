@@ -13,11 +13,11 @@ import { EngineError } from "@/lib/engines/runtime";
 
 export function ColorPicker() {
   const router = useRouter();
-  const [hexInput, setHexInput] = useState("#2563eb");
+  const [hexInput, setHexInput] = useState("");
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
 
   const issues = useMemo(
-    () => validateColorInput({ text: hexInput }),
+    () => (hexInput.trim() ? validateColorInput({ text: hexInput }) : []),
     [hexInput]
   );
   const inspection = useMemo(() => inspectColor(hexInput), [hexInput]);

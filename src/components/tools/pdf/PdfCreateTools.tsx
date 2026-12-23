@@ -718,7 +718,7 @@ export function AddPageNumbersToPdf() {
 
 export function AddWatermarkToPdf() {
   const { source, error, setError, loading, acceptFiles } = usePdfFile("add-watermark-to-pdf");
-  const [text, setText] = useState("CONFIDENTIAL");
+  const [text, setText] = useState("");
   const [opacity, setOpacity] = useState(0.22);
   const [fontSize, setFontSize] = useState("54");
   const [rotation, setRotation] = useState("-45");

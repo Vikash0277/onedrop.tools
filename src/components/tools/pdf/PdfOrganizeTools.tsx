@@ -279,7 +279,7 @@ export function SplitPdf() {
   const { source, error, setError, loading, acceptFiles } = useSinglePdf("split-pdf");
   const [mode, setMode] = useState<"each" | "chunks" | "custom">("each");
   const [chunkSize, setChunkSize] = useState("2");
-  const [ranges, setRanges] = useState("1-2, 3-4");
+  const [ranges, setRanges] = useState("");
   const [results, setResults] = useState<SplitResult[]>([]);
   const [busy, setBusy] = useState(false);
 
@@ -588,7 +588,7 @@ export function RotatePdf() {
 
 export function DeletePdfPages() {
   const { source, error, setError, loading, acceptFiles } = useSinglePdf("delete-pdf-pages");
-  const [pagesInput, setPagesInput] = useState("1");
+  const [pagesInput, setPagesInput] = useState("");
   const [result, setResult] = useState<{ bytes: Uint8Array; pages: number } | null>(null);
   const [busy, setBusy] = useState(false);
 
@@ -673,7 +673,7 @@ export function DeletePdfPages() {
 
 export function ExtractPdfPages() {
   const { source, error, setError, loading, acceptFiles } = useSinglePdf("extract-pdf-pages");
-  const [pagesInput, setPagesInput] = useState("1-2");
+  const [pagesInput, setPagesInput] = useState("");
   const [result, setResult] = useState<{ bytes: Uint8Array; pages: number } | null>(null);
   const [busy, setBusy] = useState(false);
 
@@ -758,7 +758,7 @@ export function ExtractPdfPages() {
 
 export function ReorderPdfPages() {
   const { source, setSource, error, setError, loading, acceptFiles } = useSinglePdf("reorder-pdf-pages");
-  const [orderInput, setOrderInput] = useState("1, 2, 3");
+  const [orderInput, setOrderInput] = useState("");
   const [result, setResult] = useState<Uint8Array | null>(null);
   const [busy, setBusy] = useState(false);
 
@@ -766,9 +766,7 @@ export function ReorderPdfPages() {
     setResult(null);
     const loaded = await acceptFiles(files);
     if (loaded) {
-      setOrderInput(
-        Array.from({ length: loaded.pageCount }, (_, index) => index + 1).join(", ")
-      );
+      setOrderInput("");
     }
   };
 

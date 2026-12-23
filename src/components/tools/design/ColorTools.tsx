@@ -29,10 +29,13 @@ function isHexInput(value: string): boolean {
 }
 
 export function ColorPaletteGenerator() {
-  const [color, setColor] = useState("#2563eb");
+  const [color, setColor] = useState("");
   const [mode, setMode] = useState<PaletteMode>("analogous");
 
   const outcome = useMemo(() => {
+    if (!color.trim()) {
+      return { palette: [], error: null as string | null };
+    }
     try {
       return { palette: generatePalette(color, mode), error: null as string | null };
     } catch (error) {
@@ -151,10 +154,13 @@ function ContrastBadge({ label, passed }: { label: string; passed: boolean }) {
 }
 
 export function ColorContrastChecker() {
-  const [foreground, setForeground] = useState("#17231c");
-  const [background, setBackground] = useState("#ffffff");
+  const [foreground, setForeground] = useState("");
+  const [background, setBackground] = useState("");
 
   const outcome = useMemo(() => {
+    if (!foreground.trim() || !background.trim()) {
+      return { report: null, error: null as string | null };
+    }
     try {
       return { report: contrastRatio(foreground, background), error: null as string | null };
     } catch (error) {

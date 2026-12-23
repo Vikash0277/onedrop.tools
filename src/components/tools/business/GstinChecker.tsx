@@ -11,8 +11,8 @@ const SAMPLES = [
 ];
 
 export function GstinChecker() {
-  const [gstin, setGstin] = useState("27AABCU9603R1ZM");
-  const result = validateGstin(gstin);
+  const [gstin, setGstin] = useState("");
+  const result = gstin.trim() ? validateGstin(gstin) : null;
 
   return (
     <div className="space-y-5">
@@ -48,37 +48,41 @@ export function GstinChecker() {
         />
       </div>
 
-      {/* Status Banner */}
-      <div
-        className={`flex items-start gap-3 rounded-2xl border p-4 ${
-          result.isValid
-            ? "border-[var(--success)] bg-[var(--success-soft)] text-[var(--success)]"
-            : "border-[var(--danger)] bg-[var(--danger-soft)] text-[var(--danger)]"
-        }`}
-      >
-        {result.isValid ? (
-          <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0" aria-hidden="true" />
-        ) : (
-          <XCircle className="mt-0.5 h-5 w-5 shrink-0" aria-hidden="true" />
-        )}
-        <div>
-          <div className="text-sm font-semibold">
-            {result.isValid
-              ? "Valid GSTIN Format & Mod-36 Checksum"
-              : "Invalid GSTIN"}
-          </div>
-          {result.errors.length > 0 && (
-            <ul className="mt-1 list-disc pl-4 text-xs">
-              {result.errors.map((err) => (
-                <li key={err}>{err}</li>
-              ))}
-            </ul>
+      {result ? (
+        <div
+          className={`flex items-start gap-3 rounded-2xl border p-4 ${
+            result.isValid
+              ? "border-[var(--success)] bg-[var(--success-soft)] text-[var(--success)]"
+              : "border-[var(--danger)] bg-[var(--danger-soft)] text-[var(--danger)]"
+          }`}
+        >
+          {result.isValid ? (
+            <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0" aria-hidden="true" />
+          ) : (
+            <XCircle className="mt-0.5 h-5 w-5 shrink-0" aria-hidden="true" />
           )}
+          <div>
+            <div className="text-sm font-semibold">
+              {result.isValid
+                ? "Valid GSTIN Format & Mod-36 Checksum"
+                : "Invalid GSTIN"}
+            </div>
+            {result.errors.length > 0 && (
+              <ul className="mt-1 list-disc pl-4 text-xs">
+                {result.errors.map((err) => (
+                  <li key={err}>{err}</li>
+                ))}
+              </ul>
+            )}
+          </div>
         </div>
-      </div>
+      ) : (
+        <p className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-4 text-sm text-[var(--text-secondary)]">
+          Enter a GSTIN or choose a sample to validate it.
+        </p>
+      )}
 
-      {/* Parsed Segments */}
-      <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+      {result && <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
         <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-3.5">
           <div className="text-[11px] text-[var(--text-muted)]">State / UT</div>
           <div className="mt-1 font-mono text-sm font-bold text-[var(--text-primary)]">
@@ -117,7 +121,7 @@ export function GstinChecker() {
           </div>
           <div className="text-xs text-[var(--text-secondary)]">Mod-36</div>
         </div>
-      </div>
+      </div>}
     </div>
   );
 }

@@ -5,18 +5,22 @@ import { Download } from "lucide-react";
 import { encodeCode39 } from "@/lib/barcode";
 
 export function BarcodeLabelMaker() {
-  const [title, setTitle] = useState("Organic Cotton Tee · M");
-  const [code, setCode] = useState("SKU-1048-BLK");
-  const [price, setPrice] = useState("MRP ₹799");
+  const [title, setTitle] = useState("");
+  const [code, setCode] = useState("");
+  const [price, setPrice] = useState("");
   const [barHeight, setBarHeight] = useState(64);
 
-  const encoded = useMemo(() => encodeCode39(code, 2, 2.5), [code]);
+  const encoded = useMemo(
+    () => (code.trim() ? encodeCode39(code, 2, 2.5) : null),
+    [code]
+  );
   const padX = 20;
-  const svgWidth = Math.max(240, encoded.totalWidth + padX * 2);
+  const svgWidth = Math.max(240, (encoded?.totalWidth ?? 0) + padX * 2);
   const svgHeight = barHeight + 68;
 
   // Exported SVG/PNG labels use fixed black-on-white print inks, not UI theme tokens.
   const downloadSvg = () => {
+    if (!encoded) return;
     const barsSvg = encoded.bars
       .map(
         (b) =>
@@ -42,6 +46,7 @@ export function BarcodeLabelMaker() {
   };
 
   const downloadPng = () => {
+    if (!encoded) return;
     const scale = 2;
     const canvas = document.createElement("canvas");
     canvas.width = svgWidth * scale;
@@ -86,6 +91,7 @@ export function BarcodeLabelMaker() {
             type="text"
             value={code}
             onChange={(e) => setCode(e.target.value.toUpperCase())}
+            placeholder="SKU-1048-BLK"
             className="w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-3 py-2 font-mono text-sm text-[var(--text-primary)] focus:border-[var(--accent-primary)]"
           />
         </div>
@@ -98,6 +104,7 @@ export function BarcodeLabelMaker() {
             type="text"
             value={title}
             onChange={(e) => setTitle(e.target.value)}
+            placeholder="Organic Cotton Tee · M"
             className="w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-3 py-2 text-sm text-[var(--text-primary)] focus:border-[var(--accent-primary)]"
           />
         </div>
@@ -110,6 +117,7 @@ export function BarcodeLabelMaker() {
             type="text"
             value={price}
             onChange={(e) => setPrice(e.target.value)}
+            placeholder="MRP ₹799"
             className="w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-3 py-2 text-sm text-[var(--text-primary)] focus:border-[var(--accent-primary)]"
           />
         </div>
@@ -137,9 +145,13 @@ export function BarcodeLabelMaker() {
             height={svgHeight}
             viewBox={`0 0 ${svgWidth} ${svgHeight}`}
             role="img"
-            aria-label={`Barcode label for ${encoded.normalizedText}`}
+            aria-label={
+              encoded
+                ? `Barcode label for ${encoded.normalizedText}`
+                : "Barcode preview"
+            }
           >
-            <text
+            {encoded && <text
               x={svgWidth / 2}
               y={20}
               textAnchor="middle"
@@ -149,8 +161,8 @@ export function BarcodeLabelMaker() {
               fill="#09090b"
             >
               {title}
-            </text>
-            {encoded.bars.map((b, i) => (
+            </text>}
+            {encoded?.bars.map((b, i) => (
               <rect
                 key={`${b.x}-${i}`}
                 x={padX + b.x}
@@ -160,7 +172,7 @@ export function BarcodeLabelMaker() {
                 fill="#09090b"
               />
             ))}
-            <text
+            {encoded && <text
               x={svgWidth / 2}
               y={30 + barHeight + 16}
               textAnchor="middle"
@@ -170,8 +182,8 @@ export function BarcodeLabelMaker() {
               fill="#09090b"
             >
               {encoded.normalizedText}
-            </text>
-            <text
+            </text>}
+            {encoded && <text
               x={svgWidth / 2}
               y={30 + barHeight + 31}
               textAnchor="middle"
@@ -180,14 +192,21 @@ export function BarcodeLabelMaker() {
               fill="#52525b"
             >
               {price}
-            </text>
+            </text>}
           </svg>
         </div>
+
+        {!encoded && (
+          <p className="mt-3 text-xs text-[var(--text-muted)]">
+            Enter a SKU or barcode value to preview the label.
+          </p>
+        )}
 
         <div className="mt-5 flex flex-wrap gap-3">
           <button
             type="button"
             onClick={downloadPng}
+            disabled={!encoded}
             className="inline-flex items-center gap-2 rounded-xl bg-[var(--accent-primary)] px-4 py-2 text-xs font-semibold text-[var(--accent-contrast)] transition hover:bg-[var(--accent-primary-hover)]"
           >
             <Download className="h-4 w-4" aria-hidden="true" />
@@ -196,6 +215,7 @@ export function BarcodeLabelMaker() {
           <button
             type="button"
             onClick={downloadSvg}
+            disabled={!encoded}
             className="inline-flex items-center gap-2 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card)] px-4 py-2 text-xs font-semibold text-[var(--text-primary)] hover:border-[var(--border-strong)]"
           >
             <Download className="h-4 w-4" aria-hidden="true" />

@@ -10,16 +10,18 @@ import {
 } from "@/lib/indianGst";
 
 export function GstCalculator() {
-  const [amountInput, setAmountInput] = useState("10000");
+  const [amountInput, setAmountInput] = useState("");
   const [rate, setRate] = useState<number>(18);
   const [mode, setMode] = useState<"exclusive" | "inclusive">("exclusive");
   const [supplyType, setSupplyType] = useState<"intra" | "inter">("intra");
   const [copied, setCopied] = useState(false);
 
+  const hasAmount = amountInput.trim().length > 0;
   const amount = parseFloat(amountInput) || 0;
   const result = calculateGst(amount, rate, mode, supplyType);
 
   const copySummary = async () => {
+    if (!hasAmount) return;
     const lines = [
       `Mode: ${mode === "exclusive" ? "Add GST (Exclusive)" : "Remove GST (Inclusive)"}`,
       `Base Amount: ${formatIndianCurrency(result.baseAmount)}`,
@@ -112,6 +114,7 @@ export function GstCalculator() {
             step="any"
             value={amountInput}
             onChange={(e) => setAmountInput(e.target.value)}
+            placeholder="10000"
             className="w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-4 py-3 font-mono text-lg font-semibold text-[var(--text-primary)] focus:border-[var(--accent-primary)]"
           />
         </div>
@@ -154,7 +157,7 @@ export function GstCalculator() {
         <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-4">
           <div className="text-xs text-[var(--text-muted)]">Base Amount</div>
           <div className="mt-1 font-mono text-xl font-bold text-[var(--text-primary)]">
-            {formatIndianCurrency(result.baseAmount)}
+            {hasAmount ? formatIndianCurrency(result.baseAmount) : "—"}
           </div>
         </div>
 
@@ -163,19 +166,23 @@ export function GstCalculator() {
             Total GST ({rate}%)
           </div>
           <div className="mt-1 font-mono text-xl font-bold text-[var(--accent-primary)]">
-            {formatIndianCurrency(result.gstAmount)}
+            {hasAmount ? formatIndianCurrency(result.gstAmount) : "—"}
           </div>
           <div className="mt-1 font-mono text-[11px] text-[var(--text-secondary)]">
             {supplyType === "intra"
-              ? `CGST ${formatIndianCurrency(result.cgst)} + SGST ${formatIndianCurrency(result.sgst)}`
-              : `IGST ${formatIndianCurrency(result.igst)}`}
+              ? hasAmount
+                ? `CGST ${formatIndianCurrency(result.cgst)} + SGST ${formatIndianCurrency(result.sgst)}`
+                : "Enter an amount to calculate GST"
+              : hasAmount
+                ? `IGST ${formatIndianCurrency(result.igst)}`
+                : "Enter an amount to calculate GST"}
           </div>
         </div>
 
         <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-4">
           <div className="text-xs text-[var(--text-muted)]">Gross Total</div>
           <div className="mt-1 font-mono text-xl font-bold text-[var(--success)]">
-            {formatIndianCurrency(result.totalAmount)}
+            {hasAmount ? formatIndianCurrency(result.totalAmount) : "—"}
           </div>
         </div>
       </div>
@@ -183,11 +190,12 @@ export function GstCalculator() {
       <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-4 py-3">
         <p className="text-xs text-[var(--text-secondary)]">
           <span className="font-semibold text-[var(--text-primary)]">In Words: </span>
-          {numberToIndianWords(result.totalAmount)}
+          {hasAmount ? numberToIndianWords(result.totalAmount) : "—"}
         </p>
         <button
           type="button"
           onClick={() => void copySummary()}
+          disabled={!hasAmount}
           className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-card)] px-3 py-1.5 text-xs font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
         >
           {copied ? (

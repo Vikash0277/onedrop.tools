@@ -58,7 +58,7 @@ const primaryButton =
   "inline-flex items-center gap-1.5 rounded-xl bg-[var(--accent-primary)] px-3.5 py-2 text-xs font-medium text-[var(--accent-contrast)] hover:bg-[var(--accent-primary-hover)] disabled:opacity-50";
 
 export function RegexTester() {
-  const [pattern, setPattern] = useState("(\\w+)=(\\d+)");
+  const [pattern, setPattern] = useState("");
   const [flags, setFlags] = useState("g");
   const [text, setText] = useState("");
   const [result, setResult] = useState<RegexRunResult | null>(null);
@@ -526,12 +526,12 @@ function TimestampDetailsGrid({ details }: { details: TimestampDetails }) {
 }
 
 export function UnixTimestampConverter() {
-  const [timestamp, setTimestamp] = useState("1700000000");
+  const [timestamp, setTimestamp] = useState("");
   const [mode, setMode] = useState<"auto" | "seconds" | "milliseconds">("auto");
   const [timestampDetails, setTimestampDetails] =
     useState<TimestampDetails | null>(null);
   const [timestampError, setTimestampError] = useState<string | null>(null);
-  const [dateInput, setDateInput] = useState("2026-12-21T10:30:00Z");
+  const [dateInput, setDateInput] = useState("");
   const [dateDetails, setDateDetails] = useState<TimestampDetails | null>(null);
   const [dateError, setDateError] = useState<string | null>(null);
 
@@ -866,16 +866,18 @@ export function CronExpressionGenerator() {
 }
 
 export function NumberBaseConverter() {
-  const [value, setValue] = useState("255");
+  const [value, setValue] = useState("");
   const [fromBase, setFromBase] = useState(10);
   const [toBase, setToBase] = useState(16);
 
   let result = "";
   let error: string | null = null;
-  try {
-    result = convertNumberBase(value, fromBase, toBase);
-  } catch (err) {
-    error = errorMessage(err, "Could not convert that number.");
+  if (value.trim()) {
+    try {
+      result = convertNumberBase(value, fromBase, toBase);
+    } catch (err) {
+      error = errorMessage(err, "Could not convert that number.");
+    }
   }
 
   return (
@@ -938,7 +940,7 @@ export function NumberBaseConverter() {
 
       {error ? (
         <ErrorAlert message={error} />
-      ) : (
+      ) : value.trim() ? (
         <div className="space-y-2 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card)] p-4">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
@@ -960,6 +962,10 @@ export function NumberBaseConverter() {
             Digits A–Z represent values 10–35 in bases above 10.
           </p>
         </div>
+      ) : (
+        <p className="text-sm text-[var(--text-muted)]">
+          Enter a number to convert between bases.
+        </p>
       )}
     </div>
   );
@@ -967,22 +973,23 @@ export function NumberBaseConverter() {
 
 export function PxToRemConverter() {
   const [mode, setMode] = useState<"px-to-rem" | "rem-to-px">("px-to-rem");
-  const [value, setValue] = useState("24");
+  const [value, setValue] = useState("");
   const [rootSize, setRootSize] = useState("16");
 
   let result = "";
   let error: string | null = null;
-  try {
-    if (!value.trim()) throw new Error("Enter a value to convert.");
-    if (!rootSize.trim()) throw new Error("Enter a root font size.");
-    const numericValue = Number(value);
-    const numericRoot = Number(rootSize);
-    result =
-      mode === "px-to-rem"
-        ? pxToRem(numericValue, numericRoot)
-        : remToPx(numericValue, numericRoot);
-  } catch (err) {
-    error = errorMessage(err, "Could not convert that value.");
+  if (value.trim()) {
+    try {
+      if (!rootSize.trim()) throw new Error("Enter a root font size.");
+      const numericValue = Number(value);
+      const numericRoot = Number(rootSize);
+      result =
+        mode === "px-to-rem"
+          ? pxToRem(numericValue, numericRoot)
+          : remToPx(numericValue, numericRoot);
+    } catch (err) {
+      error = errorMessage(err, "Could not convert that value.");
+    }
   }
 
   const inputUnit = mode === "px-to-rem" ? "px" : "rem";
@@ -1038,7 +1045,7 @@ export function PxToRemConverter() {
 
       {error ? (
         <ErrorAlert message={error} />
-      ) : (
+      ) : result ? (
         <div className="space-y-2 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card)] p-4">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
@@ -1061,6 +1068,10 @@ export function PxToRemConverter() {
               : "Multiplies the REM value by the root font size."}
           </p>
         </div>
+      ) : (
+        <p className="text-sm text-[var(--text-muted)]">
+          Enter a value to convert between px and rem.
+        </p>
       )}
     </div>
   );

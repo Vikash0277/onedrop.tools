@@ -45,7 +45,7 @@ function ErrorAlert({ message }: { message: string }) {
 
 function UnitConverterTool({ defaultCategory }: { defaultCategory?: UnitCategory }) {
   const [category, setCategory] = useState<UnitCategory>(defaultCategory ?? "length");
-  const [value, setValue] = useState("1");
+  const [value, setValue] = useState("");
   const [fromUnit, setFromUnit] = useState(CATEGORY_DEFAULTS[defaultCategory ?? "length"].from);
   const [toUnit, setToUnit] = useState(CATEGORY_DEFAULTS[defaultCategory ?? "length"].to);
 
@@ -202,7 +202,7 @@ export function DataStorageConverter() {
 }
 
 export function NumberToWordsTool() {
-  const [input, setInput] = useState("12500");
+  const [input, setInput] = useState("");
   const outcome = useMemo(() => {
     if (!input.trim()) return { words: "", error: null as string | null };
     try {
@@ -246,7 +246,7 @@ export function NumberToWordsTool() {
 
 export function RomanNumeralConverter() {
   const [mode, setMode] = useState<"to-roman" | "to-number">("to-roman");
-  const [input, setInput] = useState("2026");
+  const [input, setInput] = useState("");
 
   const outcome = useMemo(() => {
     if (!input.trim()) return { result: "", error: null as string | null };
@@ -278,7 +278,7 @@ export function RomanNumeralConverter() {
             type="button"
             onClick={() => {
               setMode(option.id as "to-roman" | "to-number");
-              setInput(option.id === "to-roman" ? "2026" : "MMXXVI");
+              setInput("");
             }}
             className={`rounded-lg px-3.5 py-1.5 text-xs font-semibold transition-colors ${
               mode === option.id
@@ -318,7 +318,7 @@ export function RomanNumeralConverter() {
 }
 
 export function DecimalToFractionTool() {
-  const [input, setInput] = useState("0.375");
+  const [input, setInput] = useState("");
   const outcome = useMemo(() => {
     if (!input.trim()) return { result: null, error: null as string | null };
     try {
@@ -375,7 +375,7 @@ export function DecimalToFractionTool() {
 }
 
 export function FractionToDecimalTool() {
-  const [input, setInput] = useState("3/4");
+  const [input, setInput] = useState("");
   const outcome = useMemo(() => {
     if (!input.trim()) return { result: null, error: null as string | null };
     try {
@@ -426,9 +426,12 @@ export function FractionToDecimalTool() {
 }
 
 export function HexToRgbTool() {
-  const [input, setInput] = useState("#2563eb");
+  const [input, setInput] = useState("");
   const validHex = /^#?[0-9a-fA-F]{3}$|^#?[0-9a-fA-F]{6}$/.test(input.trim());
   const outcome = useMemo(() => {
+    if (!input.trim()) {
+      return { converted: null, error: null as string | null };
+    }
     try {
       const converted = convertColor(input);
       return { converted, error: null as string | null };
@@ -493,11 +496,14 @@ export function HexToRgbTool() {
 }
 
 export function RgbToHexTool() {
-  const [red, setRed] = useState("37");
-  const [green, setGreen] = useState("99");
-  const [blue, setBlue] = useState("235");
+  const [red, setRed] = useState("");
+  const [green, setGreen] = useState("");
+  const [blue, setBlue] = useState("");
 
   const outcome = useMemo(() => {
+    if (!red.trim() || !green.trim() || !blue.trim()) {
+      return { converted: null, error: null as string | null };
+    }
     try {
       const converted = convertColor(`rgb(${red}, ${green}, ${blue})`);
       return { converted, error: null as string | null };
@@ -514,9 +520,9 @@ export function RgbToHexTool() {
     <div className="space-y-5">
       <div className="grid gap-4 sm:grid-cols-3">
         {[
-          { id: "rgb-red", label: "Red (0–255)", value: red, set: setRed },
-          { id: "rgb-green", label: "Green (0–255)", value: green, set: setGreen },
-          { id: "rgb-blue", label: "Blue (0–255)", value: blue, set: setBlue },
+          { id: "rgb-red", label: "Red (0–255)", value: red, set: setRed, example: "37" },
+          { id: "rgb-green", label: "Green (0–255)", value: green, set: setGreen, example: "99" },
+          { id: "rgb-blue", label: "Blue (0–255)", value: blue, set: setBlue, example: "235" },
         ].map((channel) => (
           <div key={channel.id} className="space-y-1.5">
             <label htmlFor={channel.id} className={labelClass}>
@@ -529,6 +535,7 @@ export function RgbToHexTool() {
               max={255}
               value={channel.value}
               onChange={(event) => channel.set(event.target.value)}
+              placeholder={channel.example}
               className={inputClass}
             />
           </div>
@@ -557,8 +564,11 @@ export function RgbToHexTool() {
 }
 
 export function ColorConverterTool() {
-  const [input, setInput] = useState("#2563eb");
+  const [input, setInput] = useState("");
   const outcome = useMemo(() => {
+    if (!input.trim()) {
+      return { converted: null, error: null as string | null };
+    }
     try {
       return { converted: convertColor(input), error: null as string | null };
     } catch (error) {
@@ -640,9 +650,12 @@ export function ColorConverterTool() {
 }
 
 export function AspectRatioCalculatorTool() {
-  const [width, setWidth] = useState("1920");
-  const [height, setHeight] = useState("1080");
+  const [width, setWidth] = useState("");
+  const [height, setHeight] = useState("");
   const outcome = useMemo(() => {
+    if (!width.trim() || !height.trim()) {
+      return { result: null, error: null as string | null };
+    }
     try {
       const result = simplifyAspectRatio(Number(width), Number(height));
       return { result, error: null as string | null };
@@ -671,6 +684,7 @@ export function AspectRatioCalculatorTool() {
             min={0}
             value={width}
             onChange={(event) => setWidth(event.target.value)}
+            placeholder="1920"
             className={inputClass}
           />
         </div>
@@ -684,6 +698,7 @@ export function AspectRatioCalculatorTool() {
             min={0}
             value={height}
             onChange={(event) => setHeight(event.target.value)}
+            placeholder="1080"
             className={inputClass}
           />
         </div>
@@ -713,8 +728,8 @@ export function AspectRatioCalculatorTool() {
         <button
           type="button"
           onClick={() => {
-            setWidth("1920");
-            setHeight("1080");
+            setWidth("");
+            setHeight("");
           }}
           className={secondaryButton}
         >
