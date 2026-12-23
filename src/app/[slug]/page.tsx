@@ -383,6 +383,40 @@ import {
   WorldClock,
   YesOrNoPicker,
 } from "@/components/tools/utilities/MiscPhase2Tools";
+import {
+  ComparePdfs,
+  HtmlToPdf,
+  OcrPdf,
+  RepairPdf,
+} from "@/components/tools/pdf/PdfPhase3Tools";
+import {
+  MicrophoneTest,
+  ScreenRecorder,
+  VoiceRecorder,
+  WebcamTest,
+} from "@/components/tools/media/MediaPhase2Tools";
+import {
+  AppIconGenerator,
+  ClothingSizeConverter,
+  HtaccessGenerator,
+  ImageUpscaler,
+  MatrixCalculator,
+  SocialPostPreview,
+  SpeechToText,
+} from "@/components/tools/utilities/MiscPhase3Tools";
+import {
+  CompressAudio,
+  CompressVideo,
+  GifToMp4,
+  Mp3ToWav,
+  Mp4ToWebm,
+  MuteVideo,
+  TrimAudio,
+  TrimVideo,
+  VideoToGif,
+  VideoToMp3,
+  WavToMp3,
+} from "@/components/tools/media/FfmpegMediaTools";
 
 const TOOL_COMPONENTS: Record<string, ComponentType> = {
   "json-formatter": JsonFormatter,
@@ -688,6 +722,33 @@ const TOOL_COMPONENTS: Record<string, ComponentType> = {
   "random-team-generator": RandomTeamGenerator,
   "secret-santa-generator": SecretSantaGenerator,
   "yes-or-no-picker": YesOrNoPicker,
+  "repair-pdf": RepairPdf,
+  "compare-pdfs": ComparePdfs,
+  "ocr-pdf": OcrPdf,
+  "html-to-pdf": HtmlToPdf,
+  "remove-background": BackgroundRemover,
+  "image-upscaler": ImageUpscaler,
+  "speech-to-text": SpeechToText,
+  "htaccess-generator": HtaccessGenerator,
+  "clothing-size-converter": ClothingSizeConverter,
+  "matrix-calculator": MatrixCalculator,
+  "app-icon-generator": AppIconGenerator,
+  "social-post-preview": SocialPostPreview,
+  "voice-recorder": VoiceRecorder,
+  "screen-recorder": ScreenRecorder,
+  "microphone-test": MicrophoneTest,
+  "webcam-test": WebcamTest,
+  "compress-video": CompressVideo,
+  "trim-video": TrimVideo,
+  "video-to-mp3": VideoToMp3,
+  "video-to-gif": VideoToGif,
+  "gif-to-mp4": GifToMp4,
+  "mp4-to-webm": Mp4ToWebm,
+  "mute-video": MuteVideo,
+  "compress-audio": CompressAudio,
+  "trim-audio": TrimAudio,
+  "mp3-to-wav": Mp3ToWav,
+  "wav-to-mp3": WavToMp3,
 };
 
 export function generateStaticParams() {

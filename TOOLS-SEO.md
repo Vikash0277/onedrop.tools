@@ -125,10 +125,10 @@ Format: `slug` — H1 — phase. Statuses: ✅ = already in the registry (check 
 | `combine-pdf-pages-on-one-sheet` ✅ | Combine PDF Pages on One Sheet | 2 |
 | `protect-pdf-with-password` ✅ | Protect PDF with Password | 2 |
 | `unlock-pdf` ✅ | Unlock PDF | 2 |
-| `repair-pdf` | Repair PDF | 3 |
-| `compare-pdfs` | Compare PDFs | 3 |
-| `ocr-pdf` | OCR PDF (Make PDF Searchable) | 3 |
-| `html-to-pdf` | HTML to PDF | 3 |
+| `repair-pdf` ✅ | Repair PDF | 3 |
+| `compare-pdfs` ✅ | Compare PDFs | 3 |
+| `ocr-pdf` ✅ | OCR PDF (Make PDF Searchable) | 3 |
+| `html-to-pdf` ✅ | HTML to PDF | 3 |
 
 ### 4.2 Image (`image`)
 
@@ -175,8 +175,8 @@ Format: `slug` — H1 — phase. Statuses: ✅ = already in the registry (check 
 | `social-media-image-resizer` ✅ | Social Media Image Resizer | 2 |
 | `favicon-generator` ✅ | Favicon Generator | 1 |
 | `ico-converter` ✅ | Image to ICO Converter | 2 |
-| `remove-background` | Remove Image Background | 3 |
-| `image-upscaler` | Image Upscaler | 3 |
+| `remove-background` ✅ | Remove Image Background | 3 |
+| `image-upscaler` ✅ | Image Upscaler | 3 |
 
 ### 4.3 Text (`text`)
 
@@ -217,7 +217,7 @@ Format: `slug` — H1 — phase. Statuses: ✅ = already in the registry (check 
 | `html-to-markdown` ✅ | HTML to Markdown | 2 |
 | `text-to-handwriting` ✅ | Text to Handwriting | 2 |
 | `text-to-speech` ✅ | Text to Speech | 2 |
-| `speech-to-text` | Speech to Text | 3 |
+| `speech-to-text` ✅ | Speech to Text | 3 |
 
 ### 4.4 Developer (`developer`)
 
@@ -258,7 +258,7 @@ Format: `slug` — H1 — phase. Statuses: ✅ = already in the registry (check 
 | `http-status-codes` ✅ | HTTP Status Codes Reference | 2 |
 | `chmod-calculator` ✅ | Chmod Calculator | 2 |
 | `gitignore-generator` ✅ | .gitignore Generator | 2 |
-| `htaccess-generator` | .htaccess Generator | 3 |
+| `htaccess-generator` ✅ | .htaccess Generator | 3 |
 | `curl-to-fetch` ✅ | cURL to Fetch Converter | 2 |
 | `query-string-parser` ✅ | Query String Parser | 2 |
 | `url-parser` ✅ | URL Parser | 2 |
@@ -335,7 +335,7 @@ Format: `slug` — H1 — phase. Statuses: ✅ = already in the registry (check 
 | `cooking-measurement-converter` ✅ | Cooking Measurement Converter | 2 |
 | `cups-to-grams` ✅ | Cups to Grams | 2 |
 | `shoe-size-converter` ✅ | Shoe Size Converter | 2 |
-| `clothing-size-converter` | Clothing Size Converter | 3 |
+| `clothing-size-converter` ✅ | Clothing Size Converter | 3 |
 | `acres-to-square-feet` ✅ | Acres to Square Feet | 2 |
 | `sq-ft-to-sq-m` ✅ | Square Feet to Square Meters | 2 |
 
@@ -364,7 +364,7 @@ Format: `slug` — H1 — phase. Statuses: ✅ = already in the registry (check 
 | `quadratic-equation-solver` ✅ | Quadratic Equation Solver | 2 |
 | `standard-deviation-calculator` ✅ | Standard Deviation Calculator | 2 |
 | `permutation-combination-calculator` ✅ | Permutation and Combination Calculator | 2 |
-| `matrix-calculator` | Matrix Calculator | 3 |
+| `matrix-calculator` ✅ | Matrix Calculator | 3 |
 
 ### 4.9 Finance (`finance`)
 
@@ -441,7 +441,7 @@ Notes: HSN data must be bundled as a static JSON file (no API calls). Tax rates 
 | `gradient-generator` ✅ | Gradient Generator | 1 |
 | `mesh-gradient-generator` ✅ | Mesh Gradient Generator | 2 |
 | `placeholder-image-generator` ✅ | Placeholder Image Generator | 2 |
-| `app-icon-generator` | App Icon Generator | 3 |
+| `app-icon-generator` ✅ | App Icon Generator | 3 |
 | `svg-pattern-generator` ✅ | SVG Pattern Generator | 2 |
 
 ### 4.13 SEO and web (`seo`)
@@ -455,7 +455,7 @@ Notes: HSN data must be bundled as a static JSON file (no API calls). Tax rates 
 | `schema-markup-generator` ✅ | Schema Markup Generator | 2 |
 | `faq-schema-generator` ✅ | FAQ Schema Generator | 2 |
 | `sitemap-xml-generator` ✅ | Sitemap XML Generator | 2 |
-| `social-post-preview` | Social Media Post Preview | 3 |
+| `social-post-preview` ✅ | Social Media Post Preview | 3 |
 
 ### 4.14 Random and fun (`fun`)
 
@@ -473,21 +473,21 @@ Notes: HSN data must be bundled as a static JSON file (no API calls). Tax rates 
 
 | Slug | H1 | P |
 |---|---|---|
-| `compress-video` | Compress Video | 3 |
-| `trim-video` | Trim Video | 3 |
-| `video-to-mp3` | Video to MP3 | 3 |
-| `video-to-gif` | Video to GIF | 3 |
-| `gif-to-mp4` | GIF to MP4 | 3 |
-| `mp4-to-webm` | MP4 to WebM | 3 |
-| `mute-video` | Mute Video | 3 |
-| `compress-audio` | Compress Audio | 3 |
-| `trim-audio` | Trim Audio | 3 |
-| `mp3-to-wav` | MP3 to WAV | 3 |
-| `wav-to-mp3` | WAV to MP3 | 3 |
-| `voice-recorder` | Voice Recorder | 2 |
-| `screen-recorder` | Screen Recorder | 2 |
-| `microphone-test` | Microphone Test | 2 |
-| `webcam-test` | Webcam Test | 2 |
+| `compress-video` ✅ | Compress Video | 3 |
+| `trim-video` ✅ | Trim Video | 3 |
+| `video-to-mp3` ✅ | Video to MP3 | 3 |
+| `video-to-gif` ✅ | Video to GIF | 3 |
+| `gif-to-mp4` ✅ | GIF to MP4 | 3 |
+| `mp4-to-webm` ✅ | MP4 to WebM | 3 |
+| `mute-video` ✅ | Mute Video | 3 |
+| `compress-audio` ✅ | Compress Audio | 3 |
+| `trim-audio` ✅ | Trim Audio | 3 |
+| `mp3-to-wav` ✅ | MP3 to WAV | 3 |
+| `wav-to-mp3` ✅ | WAV to MP3 | 3 |
+| `voice-recorder` ✅ | Voice Recorder | 2 |
+| `screen-recorder` ✅ | Screen Recorder | 2 |
+| `microphone-test` ✅ | Microphone Test | 2 |
+| `webcam-test` ✅ | Webcam Test | 2 |
 
 ## 5. Programmatic variants (long-tail pages from one component)
 
