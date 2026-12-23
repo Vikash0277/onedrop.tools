@@ -230,14 +230,14 @@ Format: `slug` — H1 — phase. Statuses: ✅ = already in the registry (check 
 | `csv-to-json` ✅ | CSV to JSON | 1 |
 | `json-to-yaml` ✅ | JSON to YAML | 1 |
 | `yaml-to-json` ✅ | YAML to JSON | 1 |
-| `json-to-xml` | JSON to XML | 2 |
-| `xml-to-json` | XML to JSON | 2 |
+| `json-to-xml` ✅ | JSON to XML | 2 |
+| `xml-to-json` ✅ | XML to JSON | 2 |
 | `json-to-typescript` ✅ | JSON to TypeScript | 1 |
-| `json-diff` | JSON Diff | 2 |
-| `json-path-tester` | JSONPath Tester | 2 |
+| `json-diff` ✅ | JSON Diff | 2 |
+| `json-path-tester` ✅ | JSONPath Tester | 2 |
 | `xml-formatter` ✅ | XML Formatter | 1 |
 | `html-formatter` ✅ | HTML Formatter | 1 |
-| `html-minifier` | HTML Minifier | 2 |
+| `html-minifier` ✅ | HTML Minifier | 2 |
 | `css-formatter` ✅ | CSS Formatter | 1 |
 | `css-minifier` ✅ | CSS Minifier | 1 |
 | `javascript-formatter` ✅ | JavaScript Formatter | 1 |
@@ -246,33 +246,33 @@ Format: `slug` — H1 — phase. Statuses: ✅ = already in the registry (check 
 | `regex-tester` ✅ | Regex Tester | 1 |
 | `base64-encoder-decoder` ✅ | Base64 Encoder / Decoder | 1 |
 | `url-encoder-decoder` ✅ | URL Encoder / Decoder | 1 |
-| `html-entity-encoder-decoder` | HTML Entity Encoder / Decoder | 2 |
+| `html-entity-encoder-decoder` ✅ | HTML Entity Encoder / Decoder | 2 |
 | `jwt-decoder` ✅ | JWT Decoder | 1 |
 | `uuid-generator` ✅ | UUID Generator | 1 |
-| `ulid-generator` | ULID Generator | 2 |
+| `ulid-generator` ✅ | ULID Generator | 2 |
 | `unix-timestamp-converter` ✅ | Unix Timestamp Converter | 1 |
 | `cron-expression-generator` ✅ | Cron Expression Generator | 1 |
-| `cron-expression-explainer` | Cron Expression Explainer | 2 |
+| `cron-expression-explainer` ✅ | Cron Expression Explainer | 2 |
 | `diff-checker` ✅ | Diff Checker | 1 |
-| `user-agent-parser` | User Agent Parser | 2 |
-| `http-status-codes` | HTTP Status Codes Reference | 2 |
-| `chmod-calculator` | Chmod Calculator | 2 |
-| `gitignore-generator` | .gitignore Generator | 2 |
+| `user-agent-parser` ✅ | User Agent Parser | 2 |
+| `http-status-codes` ✅ | HTTP Status Codes Reference | 2 |
+| `chmod-calculator` ✅ | Chmod Calculator | 2 |
+| `gitignore-generator` ✅ | .gitignore Generator | 2 |
 | `htaccess-generator` | .htaccess Generator | 3 |
-| `curl-to-fetch` | cURL to Fetch Converter | 2 |
-| `query-string-parser` | Query String Parser | 2 |
-| `url-parser` | URL Parser | 2 |
+| `curl-to-fetch` ✅ | cURL to Fetch Converter | 2 |
+| `query-string-parser` ✅ | Query String Parser | 2 |
+| `url-parser` ✅ | URL Parser | 2 |
 | `markdown-table-generator` ✅ | Markdown Table Generator | 1 |
-| `escape-unescape-json-string` | JSON Escape / Unescape | 2 |
+| `escape-unescape-json-string` ✅ | JSON Escape / Unescape | 2 |
 | `number-base-converter` ✅ | Number Base Converter | 1 |
-| `svg-optimizer` | SVG Optimizer | 2 |
+| `svg-optimizer` ✅ | SVG Optimizer | 2 |
 | `px-to-rem-converter` ✅ | PX to REM Converter | 1 |
 | `css-gradient-generator` ✅ | CSS Gradient Generator | 1 |
 | `box-shadow-generator` ✅ | CSS Box Shadow Generator | 1 |
-| `border-radius-generator` | CSS Border Radius Generator | 2 |
-| `flexbox-generator` | CSS Flexbox Generator | 2 |
-| `css-grid-generator` | CSS Grid Generator | 2 |
-| `glassmorphism-generator` | Glassmorphism CSS Generator | 2 |
+| `border-radius-generator` ✅ | CSS Border Radius Generator | 2 |
+| `flexbox-generator` ✅ | CSS Flexbox Generator | 2 |
+| `css-grid-generator` ✅ | CSS Grid Generator | 2 |
+| `glassmorphism-generator` ✅ | Glassmorphism CSS Generator | 2 |
 
 ### 4.5 Security and generators (`security`)
 
@@ -321,8 +321,8 @@ Format: `slug` — H1 — phase. Statuses: ✅ = already in the registry (check 
 | `temperature-converter` ✅ | Temperature Converter | 1 |
 | `area-converter` ✅ | Area Converter | 1 |
 | `volume-converter` ✅ | Volume Converter | 1 |
-| `speed-converter` | Speed Converter | 2 |
-| `time-converter` | Time Converter | 2 |
+| `speed-converter` ✅ | Speed Converter | 2 |
+| `time-converter` ✅ | Time Converter | 2 |
 | `data-storage-converter` ✅ | Data Storage Converter (MB to GB) | 1 |
 | `number-to-words` ✅ | Number to Words | 1 |
 | `roman-numeral-converter` ✅ | Roman Numeral Converter | 1 |
@@ -332,12 +332,12 @@ Format: `slug` — H1 — phase. Statuses: ✅ = already in the registry (check 
 | `rgb-to-hex` ✅ | RGB to HEX | 1 |
 | `color-converter` ✅ | Color Converter (HEX, RGB, HSL, CMYK) | 1 |
 | `timezone-converter` ✅ | Time Zone Converter | 1 |
-| `cooking-measurement-converter` | Cooking Measurement Converter | 2 |
-| `cups-to-grams` | Cups to Grams | 2 |
-| `shoe-size-converter` | Shoe Size Converter | 2 |
+| `cooking-measurement-converter` ✅ | Cooking Measurement Converter | 2 |
+| `cups-to-grams` ✅ | Cups to Grams | 2 |
+| `shoe-size-converter` ✅ | Shoe Size Converter | 2 |
 | `clothing-size-converter` | Clothing Size Converter | 3 |
-| `acres-to-square-feet` | Acres to Square Feet | 2 |
-| `sq-ft-to-sq-m` | Square Feet to Square Meters | 2 |
+| `acres-to-square-feet` ✅ | Acres to Square Feet | 2 |
+| `sq-ft-to-sq-m` ✅ | Square Feet to Square Meters | 2 |
 
 ### 4.8 Calculators and math (`calculators`)
 
@@ -350,20 +350,20 @@ Format: `slug` — H1 — phase. Statuses: ✅ = already in the registry (check 
 | `average-calculator` ✅ | Average Calculator | 1 |
 | `ratio-calculator` ✅ | Ratio Calculator | 2 |
 | `scientific-calculator` ✅ | Scientific Calculator | 1 |
-| `fraction-calculator` | Fraction Calculator | 2 |
-| `grade-calculator` | Grade Calculator | 2 |
+| `fraction-calculator` ✅ | Fraction Calculator | 2 |
+| `grade-calculator` ✅ | Grade Calculator | 2 |
 | `cgpa-to-percentage-calculator` ✅ | CGPA to Percentage Calculator | 1 |
-| `percentage-to-cgpa-calculator` | Percentage to CGPA Calculator | 2 |
+| `percentage-to-cgpa-calculator` ✅ | Percentage to CGPA Calculator | 2 |
 | `aspect-ratio-calculator` ✅ | Aspect Ratio Calculator | 1 |
 | `bmi-calculator` ✅ | BMI Calculator | 1 |
-| `bmr-calculator` | BMR Calculator | 2 |
-| `calorie-calculator` | Calorie Calculator | 2 |
-| `water-intake-calculator` | Water Intake Calculator | 2 |
-| `prime-number-checker` | Prime Number Checker | 2 |
-| `gcd-lcm-calculator` | GCD and LCM Calculator | 2 |
-| `quadratic-equation-solver` | Quadratic Equation Solver | 2 |
-| `standard-deviation-calculator` | Standard Deviation Calculator | 2 |
-| `permutation-combination-calculator` | Permutation and Combination Calculator | 2 |
+| `bmr-calculator` ✅ | BMR Calculator | 2 |
+| `calorie-calculator` ✅ | Calorie Calculator | 2 |
+| `water-intake-calculator` ✅ | Water Intake Calculator | 2 |
+| `prime-number-checker` ✅ | Prime Number Checker | 2 |
+| `gcd-lcm-calculator` ✅ | GCD and LCM Calculator | 2 |
+| `quadratic-equation-solver` ✅ | Quadratic Equation Solver | 2 |
+| `standard-deviation-calculator` ✅ | Standard Deviation Calculator | 2 |
+| `permutation-combination-calculator` ✅ | Permutation and Combination Calculator | 2 |
 | `matrix-calculator` | Matrix Calculator | 3 |
 
 ### 4.9 Finance (`finance`)
@@ -380,14 +380,14 @@ Format: `slug` — H1 — phase. Statuses: ✅ = already in the registry (check 
 | `compound-interest-calculator` ✅ | Compound Interest Calculator | 1 |
 | `simple-interest-calculator` ✅ | Simple Interest Calculator | 1 |
 | `cagr-calculator` ✅ | CAGR Calculator | 1 |
-| `mortgage-calculator` | Mortgage Calculator | 2 |
-| `inflation-calculator` | Inflation Calculator | 2 |
+| `mortgage-calculator` ✅ | Mortgage Calculator | 2 |
+| `inflation-calculator` ✅ | Inflation Calculator | 2 |
 | `income-tax-calculator-india` ✅ | Income Tax Calculator (India) | 1 |
-| `hra-calculator` | HRA Calculator | 2 |
-| `gratuity-calculator` | Gratuity Calculator | 2 |
-| `salary-calculator-india` | In-Hand Salary Calculator (India) | 2 |
-| `tds-calculator` | TDS Calculator | 2 |
-| `break-even-calculator` | Break-Even Calculator | 2 |
+| `hra-calculator` ✅ | HRA Calculator | 2 |
+| `gratuity-calculator` ✅ | Gratuity Calculator | 2 |
+| `salary-calculator-india` ✅ | In-Hand Salary Calculator (India) | 2 |
+| `tds-calculator` ✅ | TDS Calculator | 2 |
+| `break-even-calculator` ✅ | Break-Even Calculator | 2 |
 | `profit-margin-calculator` ✅ | Profit Margin Calculator | 1 |
 | `markup-calculator` ✅ | Markup Calculator | 2 |
 
@@ -436,13 +436,13 @@ Notes: HSN data must be bundled as a static JSON file (no API calls). Tax rates 
 |---|---|---|
 | `color-picker` ✅ | Color Picker | 1 |
 | `color-palette-generator` ✅ | Color Palette Generator | 1 |
-| `color-shades-generator` | Color Shades Generator | 2 |
+| `color-shades-generator` ✅ | Color Shades Generator | 2 |
 | `color-contrast-checker` ✅ | Color Contrast Checker | 1 |
 | `gradient-generator` ✅ | Gradient Generator | 1 |
-| `mesh-gradient-generator` | Mesh Gradient Generator | 2 |
-| `placeholder-image-generator` | Placeholder Image Generator | 2 |
+| `mesh-gradient-generator` ✅ | Mesh Gradient Generator | 2 |
+| `placeholder-image-generator` ✅ | Placeholder Image Generator | 2 |
 | `app-icon-generator` | App Icon Generator | 3 |
-| `svg-pattern-generator` | SVG Pattern Generator | 2 |
+| `svg-pattern-generator` ✅ | SVG Pattern Generator | 2 |
 
 ### 4.13 SEO and web (`seo`)
 
