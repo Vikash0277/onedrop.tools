@@ -153,7 +153,7 @@ Format: `slug` — H1 — phase. Statuses: ✅ = already in the registry (check 
 | `jpg-to-avif` | JPG to AVIF | 2 |
 | `svg-to-png` ✅ | SVG to PNG | 1 |
 | `image-to-base64` ✅ | Image to Base64 | 1 |
-| `base64-to-image` | Base64 to Image | 1 |
+| `base64-to-image` ✅ | Base64 to Image | 1 |
 | `passport-photo-maker` ✅ | Passport Photo Maker | 1 |
 | `add-text-to-image` ✅ | Add Text to Image | 1 |
 | `add-watermark-to-image` ✅ | Add Watermark to Image | 1 |
@@ -348,11 +348,11 @@ Format: `slug` — H1 — phase. Statuses: ✅ = already in the registry (check 
 | `discount-calculator` ✅ | Discount Calculator | 1 |
 | `tip-calculator` ✅ | Tip Calculator | 1 |
 | `average-calculator` ✅ | Average Calculator | 1 |
-| `ratio-calculator` | Ratio Calculator | 2 |
-| `scientific-calculator` | Scientific Calculator | 1 |
+| `ratio-calculator` ✅ | Ratio Calculator | 2 |
+| `scientific-calculator` ✅ | Scientific Calculator | 1 |
 | `fraction-calculator` | Fraction Calculator | 2 |
 | `grade-calculator` | Grade Calculator | 2 |
-| `cgpa-to-percentage-calculator` | CGPA to Percentage Calculator | 1 |
+| `cgpa-to-percentage-calculator` ✅ | CGPA to Percentage Calculator | 1 |
 | `percentage-to-cgpa-calculator` | Percentage to CGPA Calculator | 2 |
 | `aspect-ratio-calculator` ✅ | Aspect Ratio Calculator | 1 |
 | `bmi-calculator` ✅ | BMI Calculator | 1 |
@@ -370,26 +370,26 @@ Format: `slug` — H1 — phase. Statuses: ✅ = already in the registry (check 
 
 | Slug | H1 | P |
 |---|---|---|
-| `emi-calculator` | EMI Calculator | 1 |
-| `loan-calculator` | Loan Calculator | 1 |
-| `sip-calculator` | SIP Calculator | 1 |
-| `lumpsum-calculator` | Lumpsum Calculator | 2 |
-| `fd-calculator` | FD Calculator | 1 |
-| `rd-calculator` | RD Calculator | 2 |
-| `ppf-calculator` | PPF Calculator | 2 |
-| `compound-interest-calculator` | Compound Interest Calculator | 1 |
-| `simple-interest-calculator` | Simple Interest Calculator | 1 |
-| `cagr-calculator` | CAGR Calculator | 1 |
+| `emi-calculator` ✅ | EMI Calculator | 1 |
+| `loan-calculator` ✅ | Loan Calculator | 1 |
+| `sip-calculator` ✅ | SIP Calculator | 1 |
+| `lumpsum-calculator` ✅ | Lumpsum Calculator | 2 |
+| `fd-calculator` ✅ | FD Calculator | 1 |
+| `rd-calculator` ✅ | RD Calculator | 2 |
+| `ppf-calculator` ✅ | PPF Calculator | 2 |
+| `compound-interest-calculator` ✅ | Compound Interest Calculator | 1 |
+| `simple-interest-calculator` ✅ | Simple Interest Calculator | 1 |
+| `cagr-calculator` ✅ | CAGR Calculator | 1 |
 | `mortgage-calculator` | Mortgage Calculator | 2 |
 | `inflation-calculator` | Inflation Calculator | 2 |
-| `income-tax-calculator-india` | Income Tax Calculator (India) | 1 |
+| `income-tax-calculator-india` ✅ | Income Tax Calculator (India) | 1 |
 | `hra-calculator` | HRA Calculator | 2 |
 | `gratuity-calculator` | Gratuity Calculator | 2 |
 | `salary-calculator-india` | In-Hand Salary Calculator (India) | 2 |
 | `tds-calculator` | TDS Calculator | 2 |
 | `break-even-calculator` | Break-Even Calculator | 2 |
-| `profit-margin-calculator` | Profit Margin Calculator | 1 |
-| `markup-calculator` | Markup Calculator | 2 |
+| `profit-margin-calculator` ✅ | Profit Margin Calculator | 1 |
+| `markup-calculator` ✅ | Markup Calculator | 2 |
 
 ### 4.10 India business and GST (`business`)
 
@@ -398,15 +398,15 @@ Format: `slug` — H1 — phase. Statuses: ✅ = already in the registry (check 
 | `gst-calculator` ✅ | GST Calculator | 1 |
 | `reverse-gst-calculator` ✅ | Reverse GST Calculator | 1 |
 | `gst-invoice-generator` ✅ | GST Invoice Generator | 1 |
-| `invoice-generator` | Invoice Generator | 1 |
-| `quotation-generator` | Quotation Generator | 1 |
+| `invoice-generator` ✅ | Invoice Generator | 1 |
+| `quotation-generator` ✅ | Quotation Generator | 1 |
 | `delivery-challan-generator` ✅ | Delivery Challan Generator | 2 |
 | `credit-note-generator` ✅ | Credit Note Generator | 2 |
 | `purchase-order-generator` | Purchase Order Generator | 2 |
-| `receipt-generator` | Receipt Generator | 1 |
-| `rent-receipt-generator` | Rent Receipt Generator | 1 |
+| `receipt-generator` ✅ | Receipt Generator | 1 |
+| `rent-receipt-generator` ✅ | Rent Receipt Generator | 1 |
 | `salary-slip-generator` | Salary Slip Generator | 2 |
-| `amount-in-words-converter` | Amount in Words Converter (INR) | 1 |
+| `amount-in-words-converter` ✅ | Amount in Words Converter (INR) | 1 |
 | `hsn-code-finder` | HSN Code Finder | 2 |
 | `gstin-validator` | GSTIN Validator | 2 |
 | `pan-number-validator` | PAN Number Validator | 2 |
@@ -420,8 +420,8 @@ Notes: HSN data must be bundled as a static JSON file (no API calls). Tax rates 
 |---|---|---|
 | `age-calculator` ✅ | Age Calculator | 1 |
 | `date-difference-calculator` ✅ | Date Difference Calculator | 1 |
-| `days-between-dates-calculator` | Days Between Dates Calculator | 1 |
-| `add-days-to-date-calculator` | Add Days to Date Calculator | 2 |
+| `days-between-dates-calculator` ✅ | Days Between Dates Calculator | 1 |
+| `add-days-to-date-calculator` ✅ | Add Days to Date Calculator | 2 |
 | `business-days-calculator` | Business Days Calculator | 2 |
 | `countdown-timer` ✅ | Countdown Timer | 1 |
 | `stopwatch` ✅ | Online Stopwatch | 1 |
@@ -438,7 +438,7 @@ Notes: HSN data must be bundled as a static JSON file (no API calls). Tax rates 
 | `color-palette-generator` ✅ | Color Palette Generator | 1 |
 | `color-shades-generator` | Color Shades Generator | 2 |
 | `color-contrast-checker` ✅ | Color Contrast Checker | 1 |
-| `gradient-generator` | Gradient Generator | 1 |
+| `gradient-generator` ✅ | Gradient Generator | 1 |
 | `mesh-gradient-generator` | Mesh Gradient Generator | 2 |
 | `placeholder-image-generator` | Placeholder Image Generator | 2 |
 | `app-icon-generator` | App Icon Generator | 3 |

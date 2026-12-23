@@ -5894,6 +5894,1410 @@ export const TOOLS: ToolDefinition[] = [
       },
     ],
   },
+  {
+    slug: "base64-to-image",
+    name: "Base64 to Image",
+    shortDesc: "Decode Base64 strings and data URLs into previewable images you can download.",
+    category: "image",
+    keywords: [
+      "base64 to image",
+      "base64 decode image",
+      "data url to image",
+      "convert base64 to png",
+      "base64 image decoder",
+    ],
+    acceptedExtensions: [".txt"],
+    acceptedMimeTypes: ["text/plain"],
+    span: "md",
+    iconName: "ImageDown",
+    preview: {
+      kind: "before-after",
+      from: "iVBORw0KGgo...",
+      to: "PNG image preview",
+    },
+    seoTitle: "Base64 to Image Converter — Decode Data URLs Free",
+    seoDescription:
+      "Decode Base64 text or data URLs into a previewable image and download the original file. Supports PNG, JPG, WebP, GIF, SVG and more locally.",
+    intro:
+      "Turn raw Base64 strings or data:image URLs back into real image files. Paste the encoded text, check the decoded preview and file details, then download the image in its original format without uploading anything.",
+    howTo: [
+      "Paste a Base64 image string or a full data URL into the input box.",
+      "The browser decodes the payload and detects formats such as PNG, JPG, WebP, GIF or SVG.",
+      "Check the preview, detected MIME type and decoded file size.",
+      "Download the decoded image or copy its data URL for reuse.",
+    ],
+    related: [
+      "image-to-base64",
+      "svg-to-png",
+      "image-converter",
+      "color-picker",
+      "favicon-generator",
+    ],
+    faqs: [
+      {
+        question: "Which image formats can be decoded?",
+        answer:
+          "The decoder recognises PNG, JPG, GIF, WebP, BMP, SVG, AVIF, ICO and TIFF data by checking the bytes and any declared data URL MIME type.",
+      },
+      {
+        question: "Do I need to include the data URL prefix?",
+        answer:
+          "No. You can paste a complete data:image/...;base64 string or just the raw Base64 payload. Whitespace and URL-safe characters are normalised automatically.",
+      },
+      {
+        question: "Is the pasted Base64 image sent to a server?",
+        answer:
+          "Never. Decoding uses the browser's built-in Base64 decoder and the download is created from an in-memory Blob.",
+      },
+    ],
+  },
+  {
+    slug: "scientific-calculator",
+    name: "Scientific Calculator",
+    shortDesc: "Evaluate trigonometry, logs, powers and factorials with a parser that respects precedence.",
+    category: "utilities",
+    keywords: [
+      "scientific calculator",
+      "scientific calculator online",
+      "trigonometry calculator",
+      "expression calculator",
+      "free scientific calculator",
+    ],
+    acceptedExtensions: [],
+    acceptedMimeTypes: [],
+    span: "sm",
+    iconName: "Calculator",
+    preview: {
+      kind: "equation",
+      lines: ["sin(30) + sqrt(16)", "= 4.5"],
+    },
+    seoTitle: "Scientific Calculator Online — Free Expression Solver",
+    seoDescription:
+      "Evaluate scientific expressions with trigonometry, logs, roots, powers, factorials and constants. Switch degree or radian mode and copy the result instantly.",
+    intro:
+      "Solve mathematical expressions without installing an app. Type functions, parentheses and constants directly, choose degree or radian mode for trigonometry, and get a locally calculated result with a copyable report.",
+    howTo: [
+      "Type an expression or tap the quick keys for brackets, powers and functions.",
+      "Switch between degree and radian angle mode for trigonometric functions.",
+      "Check the calculated result and any syntax feedback as you edit.",
+      "Copy the expression report or download it as a text file.",
+    ],
+    related: [
+      "percentage-calculator",
+      "average-calculator",
+      "ratio-calculator",
+      "unit-converter",
+      "number-base-converter",
+    ],
+    faqs: [
+      {
+        question: "Which functions and constants are supported?",
+        answer:
+          "The parser supports sin, cos, tan, asin, acos, atan, sinh, cosh, tanh, log, ln, sqrt, cbrt, abs, exp, round, floor, ceil and the constants pi, e and tau.",
+      },
+      {
+        question: "How are operator precedence and implicit multiplication handled?",
+        answer:
+          "Parentheses, postfix factorial and percent, then exponents, then multiplication and division, then addition and subtraction. Expressions like 2pi and 2(3+4) use implicit multiplication.",
+      },
+      {
+        question: "Why do sin(30) and sin(pi/2) give different results?",
+        answer:
+          "Angle mode matters. In degree mode sin(30) is 0.5, while in radian mode sin(pi/2) is 1. Switch the mode toggle above the input before evaluating.",
+      },
+    ],
+  },
+  {
+    slug: "cgpa-to-percentage-calculator",
+    name: "CGPA to Percentage Calculator",
+    shortDesc: "Convert CGPA on a 10, 5 or 4 point scale into an equivalent percentage.",
+    category: "utilities",
+    keywords: [
+      "cgpa to percentage",
+      "cgpa to percentage calculator",
+      "convert cgpa to percentage",
+      "cgpa converter",
+      "percentage from cgpa",
+    ],
+    acceptedExtensions: [],
+    acceptedMimeTypes: [],
+    span: "sm",
+    iconName: "Calculator",
+    preview: {
+      kind: "equation",
+      lines: ["CGPA 8.2 × multiplier 9.5", "= 77.9%"],
+    },
+    seoTitle: "CGPA to Percentage Calculator — Free Converter",
+    seoDescription:
+      "Convert your CGPA to a percentage using the common 9.5 multiplier or a custom university factor. Supports 10, 5 and 4 point scales with a copyable report.",
+    intro:
+      "Translate a cumulative grade point average into a percentage for applications, resumes and scholarship forms. Enter your CGPA, adjust the multiplier if your university uses a different formula, and see the percentage with a visual scale.",
+    howTo: [
+      "Enter your CGPA and pick the maximum scale used by your institution.",
+      "Leave the multiplier blank to use 9.5, or enter your university's conversion factor.",
+      "Review the calculated percentage, formula and visual progress bar.",
+      "Copy or download the conversion report for your records.",
+    ],
+    related: [
+      "percentage-calculator",
+      "average-calculator",
+      "ratio-calculator",
+      "decimal-to-fraction",
+      "percentage-change-calculator",
+    ],
+    faqs: [
+      {
+        question: "Why is 9.5 used as the default multiplier?",
+        answer:
+          "Many Indian universities use the formula Percentage = CGPA × 9.5. Other boards and universities publish their own multipliers, so the field is editable.",
+      },
+      {
+        question: "Does the calculator support a 4 point CGPA scale?",
+        answer:
+          "Yes. Choose the 4 point, 5 point or 10 point scale. The maximum CGPA is used only for validation, so a value above the selected scale is rejected.",
+      },
+      {
+        question: "Is this an official university conversion?",
+        answer:
+          "No. The tool applies the multiplier you provide and is for quick estimates. Always follow the conversion formula printed on your mark sheet or transcript.",
+      },
+    ],
+  },
+  {
+    slug: "emi-calculator",
+    name: "EMI Calculator",
+    shortDesc: "Work out monthly EMI, total interest and repayment totals for any loan.",
+    category: "utilities",
+    keywords: [
+      "emi calculator",
+      "loan emi calculator",
+      "emi calculator india",
+      "monthly emi calculator",
+      "home loan emi",
+    ],
+    acceptedExtensions: [],
+    acceptedMimeTypes: [],
+    span: "md",
+    iconName: "Calculator",
+    preview: {
+      kind: "equation",
+      lines: ["₹5,00,000 at 9% for 60 mo", "EMI ₹10,379"],
+    },
+    seoTitle: "EMI Calculator — Free Loan EMI & Interest Estimator",
+    seoDescription:
+      "Calculate monthly EMI, total interest and total repayment for home, car or personal loans. Enter principal, annual rate and tenure in months or years.",
+    intro:
+      "Estimate the fixed monthly instalment for a loan before you borrow. Enter the principal, annual interest rate and tenure in months or years to see the EMI alongside total interest, total payment and the interest share of your loan.",
+    howTo: [
+      "Enter the loan amount and annual interest rate.",
+      "Add the repayment tenure and choose months or years as the unit.",
+      "Review the monthly EMI, total interest and total payment.",
+      "Copy or download the EMI report to compare loan offers.",
+    ],
+    related: [
+      "loan-calculator",
+      "sip-calculator",
+      "fd-calculator",
+      "income-tax-calculator-india",
+      "gst-calculator",
+    ],
+    faqs: [
+      {
+        question: "What formula does the EMI calculator use?",
+        answer:
+          "EMI = P × r × (1+r)^n ÷ ((1+r)^n − 1), where P is the principal, r is the monthly interest rate (annual rate ÷ 12 ÷ 100) and n is the number of monthly instalments.",
+      },
+      {
+        question: "What happens when the interest rate is zero?",
+        answer:
+          "With a 0% rate the formula divides the principal evenly across the tenure, so a ₹12,000 loan over 12 months gives an EMI of ₹1,000 per month.",
+      },
+      {
+        question: "Why does the total payment exceed the loan amount?",
+        answer:
+          "The monthly EMI includes interest charged on the outstanding balance. Total interest is total payment minus principal, which is why longer tenures cost more overall.",
+      },
+    ],
+  },
+  {
+    slug: "loan-calculator",
+    name: "Loan Calculator",
+    shortDesc: "Plan loan repayment and see how extra monthly payments cut interest and tenure.",
+    category: "utilities",
+    keywords: [
+      "loan calculator",
+      "loan repayment calculator",
+      "extra payment loan calculator",
+      "loan interest calculator",
+      "prepayment calculator",
+    ],
+    acceptedExtensions: [],
+    acceptedMimeTypes: [],
+    span: "md",
+    iconName: "Calculator",
+    preview: {
+      kind: "equation",
+      lines: ["Loan ₹8L · 8.5% · 20 years", "Extra EMI saves interest"],
+    },
+    seoTitle: "Loan Calculator — EMI, Interest & Prepayment Planner",
+    seoDescription:
+      "Estimate loan EMI, payoff time and interest saved by paying extra each month. Compare your scheduled repayment with an accelerated plan in seconds.",
+    intro:
+      "See how a loan behaves when you pay a little extra every month. Enter the amount, interest rate and tenure, optionally add an extra monthly payment, and compare the actual payoff time and interest saved against the original schedule.",
+    howTo: [
+      "Fill in the loan amount, annual interest rate and tenure.",
+      "Optionally enter an extra monthly payment to model prepayment.",
+      "Compare the monthly EMI, actual payoff time and interest saved.",
+      "Copy or download the repayment plan to review it offline.",
+    ],
+    related: [
+      "emi-calculator",
+      "sip-calculator",
+      "simple-interest-calculator",
+      "compound-interest-calculator",
+      "income-tax-calculator-india",
+    ],
+    faqs: [
+      {
+        question: "How does the extra monthly payment reduce interest?",
+        answer:
+          "Each extra payment lowers the outstanding balance sooner, so less interest accrues in later months. The calculator simulates the loan month by month and compares it with a no-extra-payment baseline.",
+      },
+      {
+        question: "Does it account for prepayment penalties?",
+        answer:
+          "No. It only models the interest saving from extra monthly payments. Check your lender's prepayment charges separately before changing a repayment plan.",
+      },
+      {
+        question: "Why is the payoff time not always a whole number of years?",
+        answer:
+          "The loan is simulated monthly and the last payment may be smaller than the regular EMI. The reported payoff is the number of monthly payments needed to clear the balance.",
+      },
+    ],
+  },
+  {
+    slug: "sip-calculator",
+    name: "SIP Calculator",
+    shortDesc: "Project mutual fund SIP returns from monthly contributions, expected return and duration.",
+    category: "utilities",
+    keywords: [
+      "sip calculator",
+      "sip return calculator",
+      "mutual fund sip calculator",
+      "monthly investment calculator",
+      "sip maturity calculator",
+    ],
+    acceptedExtensions: [],
+    acceptedMimeTypes: [],
+    span: "md",
+    iconName: "Calculator",
+    preview: {
+      kind: "equation",
+      lines: ["₹5,000/mo · 12% · 10 yr", "Future value ₹11.6L"],
+    },
+    seoTitle: "SIP Calculator — Free Mutual Fund SIP Return Tool",
+    seoDescription:
+      "Project SIP maturity value from monthly investments, expected annual return and duration. See total invested, estimated gains and a copyable summary report.",
+    intro:
+      "Estimate how a monthly systematic investment plan could grow over time. Enter the monthly amount, expected annual return and investment period to see the total invested, projected future value and estimated gains in Indian rupees.",
+    howTo: [
+      "Enter the monthly SIP amount you plan to invest.",
+      "Add an expected annual return and the number of years.",
+      "Review the total invested, future value and estimated gains.",
+      "Copy or download the projection as a text report.",
+    ],
+    related: [
+      "lumpsum-calculator",
+      "fd-calculator",
+      "ppf-calculator",
+      "cagr-calculator",
+      "compound-interest-calculator",
+    ],
+    faqs: [
+      {
+        question: "How is the SIP future value calculated?",
+        answer:
+          "The calculator compounds monthly contributions at the expected annual rate and assumes each instalment is invested at the start of the month. The result is an estimate, not a guaranteed return.",
+      },
+      {
+        question: "Are mutual fund returns fixed?",
+        answer:
+          "No. Market-linked returns fluctuate, and the entered rate is an assumption for illustration. Actual gains may be higher or lower than the projection.",
+      },
+      {
+        question: "What if I enter 0% expected return?",
+        answer:
+          "At 0% the future value equals the total monthly contributions. That can be useful as a baseline to compare how much of the projected corpus comes from returns.",
+      },
+    ],
+  },
+  {
+    slug: "fd-calculator",
+    name: "FD Calculator",
+    shortDesc: "Estimate fixed deposit maturity, interest earned and effective annual yield.",
+    category: "utilities",
+    keywords: [
+      "fd calculator",
+      "fixed deposit calculator",
+      "fd maturity calculator",
+      "fd interest calculator",
+      "bank fd calculator",
+    ],
+    acceptedExtensions: [],
+    acceptedMimeTypes: [],
+    span: "sm",
+    iconName: "Calculator",
+    preview: {
+      kind: "equation",
+      lines: ["₹1,00,000 · 7.1% · 5 years", "Maturity ₹1,42,468"],
+    },
+    seoTitle: "FD Calculator — Fixed Deposit Maturity & Interest",
+    seoDescription:
+      "Calculate fixed deposit maturity value and interest earned from principal, annual rate and tenure. Compare monthly, quarterly or yearly compounding options.",
+    intro:
+      "Check what a bank fixed deposit could be worth at maturity. Enter the deposit amount, annual interest rate, tenure and compounding frequency to see the maturity value, interest earned and effective annual yield.",
+    howTo: [
+      "Enter the fixed deposit amount and annual interest rate.",
+      "Provide the tenure in years and choose the compounding frequency.",
+      "Review maturity value, interest earned and effective annual yield.",
+      "Copy or download the FD estimate for comparison.",
+    ],
+    related: [
+      "rd-calculator",
+      "sip-calculator",
+      "compound-interest-calculator",
+      "simple-interest-calculator",
+      "ppf-calculator",
+    ],
+    faqs: [
+      {
+        question: "Which compounding frequency do banks use for FDs?",
+        answer:
+          "Many Indian banks compound fixed deposit interest quarterly by default, though some products use monthly, half-yearly or annual compounding. Pick the option that matches your bank's terms.",
+      },
+      {
+        question: "Why is the effective annual yield higher than the quoted rate?",
+        answer:
+          "Compounding reinvests interest during the year, so the effective annual yield accounts for that extra growth. More frequent compounding produces a slightly higher effective yield.",
+      },
+      {
+        question: "Does the FD calculator deduct TDS?",
+        answer:
+          "No. The maturity shown is before tax deducted at source. Interest is taxable as per your income slab, so consult your bank or tax adviser for post-tax returns.",
+      },
+    ],
+  },
+  {
+    slug: "compound-interest-calculator",
+    name: "Compound Interest Calculator",
+    shortDesc: "Calculate compound growth from principal, rate, time and compounding frequency.",
+    category: "utilities",
+    keywords: [
+      "compound interest calculator",
+      "compound interest formula",
+      "interest compounded monthly",
+      "compound growth calculator",
+      "ci calculator",
+    ],
+    acceptedExtensions: [],
+    acceptedMimeTypes: [],
+    span: "sm",
+    iconName: "Calculator",
+    preview: {
+      kind: "equation",
+      lines: ["₹50,000 at 8% for 3 years", "Quarterly compounding"],
+    },
+    seoTitle: "Compound Interest Calculator — Daily to Yearly",
+    seoDescription:
+      "Find compound interest and maturity value for daily, monthly, quarterly or yearly compounding. See the effective annual rate and copy the calculation.",
+    intro:
+      "See how interest on interest accelerates savings and investments. Enter the principal, annual rate, time period and compounding frequency to calculate the maturity amount and compound interest, with the effective annual rate shown for comparison.",
+    howTo: [
+      "Enter the principal amount, annual interest rate and time in years.",
+      "Select how often interest is compounded, from yearly to daily.",
+      "Review the maturity amount, compound interest and effective annual rate.",
+      "Copy or download the calculation for your notes.",
+    ],
+    related: [
+      "simple-interest-calculator",
+      "fd-calculator",
+      "rd-calculator",
+      "sip-calculator",
+      "cagr-calculator",
+    ],
+    faqs: [
+      {
+        question: "What is the compound interest formula used here?",
+        answer:
+          "A = P × (1 + r ÷ n)^(n × t), where P is principal, r is the annual rate as a decimal, n is the number of compounding periods per year and t is time in years. Compound interest is A − P.",
+      },
+      {
+        question: "What is the difference between nominal and effective rate?",
+        answer:
+          "The nominal rate is the quoted annual rate. The effective annual rate converts the compounding effect into one yearly figure, which is useful when comparing products with different compounding schedules.",
+      },
+      {
+        question: "Can I use fractional years?",
+        answer:
+          "Yes. The time period accepts decimals up to 100 years, and the formula scales the number of compounding periods accordingly.",
+      },
+    ],
+  },
+  {
+    slug: "simple-interest-calculator",
+    name: "Simple Interest Calculator",
+    shortDesc: "Find simple interest and total repayment from principal, rate and time in years.",
+    category: "utilities",
+    keywords: [
+      "simple interest calculator",
+      "simple interest formula",
+      "si calculator",
+      "interest calculator simple",
+      "principal interest calculator",
+    ],
+    acceptedExtensions: [],
+    acceptedMimeTypes: [],
+    span: "sm",
+    iconName: "Calculator",
+    preview: {
+      kind: "equation",
+      lines: ["₹20,000 · 6% · 2 years", "Interest ₹2,400"],
+    },
+    seoTitle: "Simple Interest Calculator — Free SI & Total Amount",
+    seoDescription:
+      "Calculate simple interest and total amount from principal, annual rate and years. Review the formula, interest and repayment total, then copy the result.",
+    intro:
+      "Calculate flat interest without compounding for short-term loans, deposits and school problems. Enter the principal, annual rate and duration in years to see the simple interest and total amount due.",
+    howTo: [
+      "Enter the principal amount and annual interest rate.",
+      "Add the time period in years, including fractions if needed.",
+      "Review the simple interest and total amount.",
+      "Copy or download the calculation for your records.",
+    ],
+    related: [
+      "compound-interest-calculator",
+      "emi-calculator",
+      "loan-calculator",
+      "percentage-calculator",
+      "fd-calculator",
+    ],
+    faqs: [
+      {
+        question: "How is simple interest calculated?",
+        answer:
+          "Interest = Principal × Rate × Time ÷ 100. Unlike compound interest, the principal stays the same in every period and interest is not added back to earn more interest.",
+      },
+      {
+        question: "Can I enter time in months?",
+        answer:
+          "Convert months to years first, for example 6 months is 0.5 years. The calculator accepts decimal years up to 100.",
+      },
+      {
+        question: "When is simple interest used in real life?",
+        answer:
+          "It appears in some short-term deposits, informal loans, interest-only arrangements and school or competitive-exam maths problems.",
+      },
+    ],
+  },
+  {
+    slug: "cagr-calculator",
+    name: "CAGR Calculator",
+    shortDesc: "Measure compounded annual growth between an initial and final value over time.",
+    category: "utilities",
+    keywords: [
+      "cagr calculator",
+      "compound annual growth rate",
+      "cagr formula",
+      "annual growth calculator",
+      "investment cagr",
+    ],
+    acceptedExtensions: [],
+    acceptedMimeTypes: [],
+    span: "sm",
+    iconName: "Calculator",
+    preview: {
+      kind: "equation",
+      lines: ["₹1L → ₹2L over 5 years", "CAGR 14.87%"],
+    },
+    seoTitle: "CAGR Calculator — Compound Annual Growth Rate",
+    seoDescription:
+      "Calculate compound annual growth rate from starting and ending values plus the number of years. See absolute gain, growth multiple and a copyable CAGR report.",
+    intro:
+      "Compare growth across investments, businesses or metrics with different holding periods. Enter the initial value, final value and number of years to find the smooth annual growth rate, absolute gain and overall multiple.",
+    howTo: [
+      "Enter the starting value and ending value.",
+      "Add the number of years between them, including decimals if needed.",
+      "Review the CAGR percentage, absolute gain and growth multiple.",
+      "Copy or download the CAGR report.",
+    ],
+    related: [
+      "compound-interest-calculator",
+      "sip-calculator",
+      "lumpsum-calculator",
+      "percentage-change-calculator",
+      "profit-margin-calculator",
+    ],
+    faqs: [
+      {
+        question: "What does CAGR represent?",
+        answer:
+          "CAGR is the constant yearly growth rate that would take the initial value to the final value over the stated period. It smooths out year-to-year volatility into one comparable number.",
+      },
+      {
+        question: "How is CAGR calculated?",
+        answer:
+          "CAGR = (Final value ÷ Initial value)^(1 ÷ Years) − 1. The calculator multiplies by 100 to show a percentage.",
+      },
+      {
+        question: "Can CAGR be negative?",
+        answer:
+          "The engine expects positive initial and final values, so it reports the rate for positive values only. If the final value is lower than the initial value, use the Percentage Change Calculator for the decline.",
+      },
+    ],
+  },
+  {
+    slug: "income-tax-calculator-india",
+    name: "Income Tax Calculator (India)",
+    shortDesc: "Estimate Indian income tax under the new or old regime with slabs, rebate and cess.",
+    category: "utilities",
+    keywords: [
+      "income tax calculator india",
+      "income tax calculator",
+      "new regime tax calculator",
+      "old regime tax calculator",
+      "tax slab calculator",
+    ],
+    acceptedExtensions: [],
+    acceptedMimeTypes: [],
+    span: "md",
+    iconName: "Calculator",
+    preview: {
+      kind: "equation",
+      lines: ["₹15L salary · New regime", "Tax ₹97,500"],
+    },
+    seoTitle: "Income Tax Calculator India — New & Old Regime",
+    seoDescription:
+      "Estimate Indian income tax for the new and old regimes from gross income. See taxable income, slab-wise tax, rebate, 4% cess, effective rate and take-home.",
+    intro:
+      "Compare estimated tax under India's new and old regimes before filing or planning deductions. Enter gross annual income, choose the regime and salary status, and see slab-wise tax, rebate, cess, effective rate and monthly tax.",
+    howTo: [
+      "Enter your gross annual income and choose the new or old tax regime.",
+      "Mark whether you are salaried to apply the standard deduction.",
+      "In the old regime, add eligible deductions such as 80C or HRA.",
+      "Review the slab table, total tax, effective rate and take-home estimate.",
+    ],
+    related: [
+      "gst-calculator",
+      "emi-calculator",
+      "invoice-generator",
+      "receipt-generator",
+      "percentage-calculator",
+    ],
+    faqs: [
+      {
+        question: "Which income tax slabs does the calculator use?",
+        answer:
+          "The new regime uses the illustrative ₹4L, ₹8L, ₹12L, ₹16L, ₹20L and ₹24L slab structure with a ₹75,000 standard deduction for salaried taxpayers. The old regime uses ₹2.5L, ₹5L and ₹10L slabs with a ₹50,000 standard deduction.",
+      },
+      {
+        question: "Are surcharge and marginal relief included?",
+        answer:
+          "No. The estimate covers slab tax, rebate and 4% health and education cess only. Very high incomes may attract surcharge and marginal relief, which are not modelled here.",
+      },
+      {
+        question: "Is this a substitute for official tax filing?",
+        answer:
+          "No. Rules and slabs can change, and individual situations vary. Use the estimate for planning and confirm the final liability with the Income Tax Department or a qualified adviser.",
+      },
+    ],
+  },
+  {
+    slug: "profit-margin-calculator",
+    name: "Profit Margin Calculator",
+    shortDesc: "Calculate profit or loss, gross margin percentage and markup from cost and selling price.",
+    category: "utilities",
+    keywords: [
+      "profit margin calculator",
+      "margin calculator",
+      "gross margin calculator",
+      "profit percentage calculator",
+      "markup and margin",
+    ],
+    acceptedExtensions: [],
+    acceptedMimeTypes: [],
+    span: "sm",
+    iconName: "Calculator",
+    preview: {
+      kind: "before-after",
+      from: "Cost ₹60, sell ₹100",
+      to: "Margin 40% · Markup 67%",
+    },
+    seoTitle: "Profit Margin Calculator — Margin & Markup Finder",
+    seoDescription:
+      "Find profit or loss, gross profit margin and markup percentage from cost price and selling price. See both percentages side by side and copy the calculation.",
+    intro:
+      "Check the profitability of a product or deal from its cost and selling price. Enter both figures to see whether you are making a profit or loss, plus the margin on selling price and the markup on cost so you can price accurately.",
+    howTo: [
+      "Enter the cost price per unit or for the job.",
+      "Enter the selling price charged to the customer.",
+      "Review profit or loss, profit margin percentage and markup percentage.",
+      "Copy or download the calculation for pricing records.",
+    ],
+    related: [
+      "markup-calculator",
+      "percentage-calculator",
+      "discount-calculator",
+      "invoice-generator",
+      "gst-calculator",
+    ],
+    faqs: [
+      {
+        question: "What is the difference between margin and markup?",
+        answer:
+          "Margin divides profit by the selling price, while markup divides profit by the cost price. A product bought for ₹60 and sold for ₹100 has a 40% margin but a 66.67% markup.",
+      },
+      {
+        question: "Can the calculator show a loss?",
+        answer:
+          "Yes. If the selling price is below the cost price, the profit value is negative, it is labelled as a loss and the margin percentage is also negative.",
+      },
+      {
+        question: "Does margin include taxes and overheads?",
+        answer:
+          "No. It compares the entered selling price with the entered cost price. Add shipping, payment fees, GST or overheads to your cost or use net prices for a more accurate view.",
+      },
+    ],
+  },
+  {
+    slug: "invoice-generator",
+    name: "Invoice Generator",
+    shortDesc: "Create a clean, itemised invoice PDF with tax, discount, notes and amount in words.",
+    category: "business",
+    keywords: [
+      "invoice generator",
+      "free invoice generator",
+      "invoice maker online",
+      "invoice pdf generator",
+      "create invoice pdf",
+    ],
+    acceptedExtensions: [],
+    acceptedMimeTypes: [],
+    span: "md",
+    iconName: "Receipt",
+    preview: {
+      kind: "snippet",
+      lines: ["INVOICE #INV-001", "2 items · total ₹12,500", "Download clean PDF"],
+    },
+    seoTitle: "Invoice Generator — Free PDF Invoice Maker Online",
+    seoDescription:
+      "Create and download a professional invoice PDF with itemised billing, discount, tax, notes and totals in words. No signup and no file uploads.",
+    intro:
+      "Produce a polished invoice for any product or service without accounting software. Add your business details, client details and line items, adjust discount and tax rates, then download a clean PDF with the total written out in words.",
+    howTo: [
+      "Fill in the invoice number, date and payment terms.",
+      "Add your business details and the client's billing details.",
+      "Enter line items with quantity and rate, then set optional discount and tax.",
+      "Download the invoice PDF or copy a text summary for your records.",
+    ],
+    related: [
+      "quotation-generator",
+      "receipt-generator",
+      "gst-invoice-generator",
+      "amount-in-words-converter",
+      "rent-receipt-generator",
+    ],
+    faqs: [
+      {
+        question: "Does this invoice generator create a GST tax invoice?",
+        answer:
+          "No. This is a general purpose invoice without GSTIN, HSN or CGST/SGST/IGST breakup. Use the GST Invoice Generator when you need a tax invoice with GST fields.",
+      },
+      {
+        question: "How is the invoice total calculated?",
+        answer:
+          "Each line amount is quantity × rate, summed into a subtotal. Discount is applied to the subtotal, then tax is applied to the discounted amount, and the total combines both.",
+      },
+      {
+        question: "Where is my invoice data stored?",
+        answer:
+          "Nowhere. The PDF is assembled in your browser with pdf-lib, and nothing you type is sent to a server or saved after you close the page.",
+      },
+    ],
+  },
+  {
+    slug: "quotation-generator",
+    name: "Quotation Generator",
+    shortDesc: "Build a professional quotation PDF with line items, validity, tax and terms.",
+    category: "business",
+    keywords: [
+      "quotation generator",
+      "quote generator",
+      "quotation maker",
+      "estimate generator",
+      "quotation pdf",
+    ],
+    acceptedExtensions: [],
+    acceptedMimeTypes: [],
+    span: "md",
+    iconName: "FileSpreadsheet",
+    preview: {
+      kind: "snippet",
+      lines: ["QUOTATION #QTN-001", "Valid for 30 days", "Subtotal, tax and total"],
+    },
+    seoTitle: "Quotation Generator — Free PDF Quote Maker Online",
+    seoDescription:
+      "Create a professional quotation PDF with itemised pricing, validity, discount, tax and terms. Works completely in your browser with no signup or upload.",
+    intro:
+      "Send clients a clear, itemised quote before work begins. Add your business information, client details, line items and validity terms, review live totals, and download a quotation PDF with the final amount in words.",
+    howTo: [
+      "Enter the quotation number, date and validity or payment terms.",
+      "Add your business details and the client's name and address.",
+      "List products or services with quantity and rate, plus optional discount and tax.",
+      "Check live totals and download the quotation as a PDF.",
+    ],
+    related: [
+      "invoice-generator",
+      "receipt-generator",
+      "quotation-estimate-generator",
+      "amount-in-words-converter",
+      "gst-invoice-generator",
+    ],
+    faqs: [
+      {
+        question: "What is the difference between a quotation and an invoice?",
+        answer:
+          "A quotation is a pre-sale estimate valid for a set period, while an invoice is a request for payment after goods or services are supplied. This tool labels the document as a quotation with validity terms.",
+      },
+      {
+        question: "Can I apply a discount and tax at the same time?",
+        answer:
+          "Yes. Enter the discount percentage and tax percentage, and the PDF shows both adjustments with the discounted taxable base and final total.",
+      },
+      {
+        question: "Can I add my own payment terms?",
+        answer:
+          "Yes. Use the validity or terms field and the notes area to include advance percentages, delivery timelines or bank details before downloading.",
+      },
+    ],
+  },
+  {
+    slug: "receipt-generator",
+    name: "Receipt Generator",
+    shortDesc: "Generate a payment receipt PDF with payer, payee, method, reference and amount in words.",
+    category: "business",
+    keywords: [
+      "receipt generator",
+      "payment receipt generator",
+      "money receipt maker",
+      "receipt pdf generator",
+      "cash receipt generator",
+    ],
+    acceptedExtensions: [],
+    acceptedMimeTypes: [],
+    span: "sm",
+    iconName: "Receipt",
+    preview: {
+      kind: "snippet",
+      lines: ["PAYMENT RECEIPT", "Received ₹5,000 by UPI", "Signature line included"],
+    },
+    seoTitle: "Receipt Generator — Free Payment Receipt PDF Maker",
+    seoDescription:
+      "Generate a payment receipt PDF with amount in words, payer and payee details, payment method, reference and signature line. Free and fully browser based.",
+    intro:
+      "Confirm a payment with a simple, professional receipt. Enter who paid, who received it, the amount, payment method and reference, preview the amount in words, then download a receipt PDF with a signature area.",
+    howTo: [
+      "Enter the receipt number, payment date and amount received.",
+      "Add the payer and payee names and choose the payment method.",
+      "Fill in an optional reference, purpose, place and notes.",
+      "Preview the amount in words and download the receipt PDF.",
+    ],
+    related: [
+      "rent-receipt-generator",
+      "invoice-generator",
+      "amount-in-words-converter",
+      "quotation-generator",
+      "gst-invoice-generator",
+    ],
+    faqs: [
+      {
+        question: "What details should a payment receipt include?",
+        answer:
+          "A useful receipt records the receipt number, date, payer, payee, amount in figures and words, payment method, reference or transaction ID and an authorised signature.",
+      },
+      {
+        question: "Is a receipt valid without a signature?",
+        answer:
+          "The PDF includes a signature line for the receiver, but the legal validity of a receipt depends on your situation and local requirements. Sign or stamp it before issuing if needed.",
+      },
+      {
+        question: "Does this work for cash, UPI, cheque and bank transfers?",
+        answer:
+          "Yes. Choose the payment method from the list and add the UPI reference, UTR, cheque number or other transaction identifier in the reference field.",
+      },
+    ],
+  },
+  {
+    slug: "rent-receipt-generator",
+    name: "Rent Receipt Generator",
+    shortDesc: "Create a rent receipt PDF for any month with landlord, tenant, PAN and property details.",
+    category: "business",
+    keywords: [
+      "rent receipt generator",
+      "rent receipt pdf",
+      "hra rent receipt",
+      "monthly rent receipt",
+      "rent receipt format",
+    ],
+    acceptedExtensions: [],
+    acceptedMimeTypes: [],
+    span: "sm",
+    iconName: "Receipt",
+    preview: {
+      kind: "snippet",
+      lines: ["RENT RECEIPT", "January 2026 · ₹18,000", "Landlord and tenant PAN"],
+    },
+    seoTitle: "Rent Receipt Generator — Free PDF for HRA & Rent",
+    seoDescription:
+      "Create a monthly rent receipt PDF with landlord and tenant names, PAN, property address and rent in words. Useful for HRA claims and rent records, locally.",
+    intro:
+      "Generate a clear monthly rent receipt for tenants and landlords. Enter the rent month, amount, property address, payment details and optional PAN numbers, preview the amount in words, and download a printable PDF.",
+    howTo: [
+      "Enter the receipt number, rent month, payment date and rent amount.",
+      "Add landlord and tenant names, PAN numbers and the rented property address.",
+      "Choose the payment method and add a place or optional note.",
+      "Download the rent receipt PDF with signature line for your records.",
+    ],
+    related: [
+      "receipt-generator",
+      "amount-in-words-converter",
+      "invoice-generator",
+      "quotation-generator",
+      "gst-invoice-generator",
+    ],
+    faqs: [
+      {
+        question: "Can I use this rent receipt for HRA claims?",
+        answer:
+          "The receipt contains the details usually requested for HRA proof, including landlord and tenant names, rent amount in words, property address and PAN fields. Check your employer or tax portal for any additional format requirements.",
+      },
+      {
+        question: "Is the landlord PAN mandatory?",
+        answer:
+          "PAN fields are optional in this generator, but employers or tax rules may require the landlord PAN when annual rent exceeds certain limits. Add it if you have it.",
+      },
+      {
+        question: "Can I generate one receipt for each month?",
+        answer:
+          "Yes. Change the rent month and receipt number for each month and download a separate PDF. Nothing is stored between visits.",
+      },
+    ],
+  },
+  {
+    slug: "amount-in-words-converter",
+    name: "Amount in Words Converter (INR)",
+    shortDesc: "Convert rupees and paise into Indian wording for cheques, invoices and receipts.",
+    category: "business",
+    keywords: [
+      "amount in words converter",
+      "rupees in words",
+      "inr amount in words",
+      "cheque amount in words",
+      "indian currency words",
+    ],
+    acceptedExtensions: [],
+    acceptedMimeTypes: [],
+    span: "sm",
+    iconName: "Languages",
+    preview: {
+      kind: "before-after",
+      from: "₹12,50,250.75",
+      to: "Rupees Twelve Lakh...",
+    },
+    seoTitle: "Amount in Words Converter (INR) — Rupees & Paise",
+    seoDescription:
+      "Convert any rupee amount into Indian numbering words for cheques, invoices and receipts. Add reference and purpose, then copy or download the formatted wording.",
+    intro:
+      "Write Indian rupee amounts in words for cheques, invoices, receipts and vouchers. Enter figures with optional paise, customise the Rupees prefix and Only suffix, and get cheque-ready wording, invoice remarks and an exportable report.",
+    howTo: [
+      "Enter the amount in rupees, including paise as decimals if needed.",
+      "Optionally add an invoice or cheque reference and the payment purpose.",
+      "Choose whether to include the Rupees prefix and Only suffix.",
+      "Copy the words or download the full wording report.",
+    ],
+    related: [
+      "amount-in-words",
+      "number-to-words",
+      "invoice-generator",
+      "receipt-generator",
+      "rent-receipt-generator",
+    ],
+    faqs: [
+      {
+        question: "How are paise written in words?",
+        answer:
+          "Amounts are rounded to two decimal places. The rupee part uses Lakh and Crore groups, and non-zero paise are appended, for example ... and Seventy Five Paise Only.",
+      },
+      {
+        question: "Why are Lakh and Crore used instead of Million?",
+        answer:
+          "Indian cheques, invoices and accounting records follow the Indian numbering system, where 1,00,000 is One Lakh and 1,00,00,000 is One Crore. The wording matches that convention.",
+      },
+      {
+        question: "How does this differ from the Amount in Words tool?",
+        answer:
+          "This converter adds cheque wording, invoice remarks with optional reference and purpose fields, and a downloadable report. The simpler Amount in Words tool focuses on the basic figure-to-words conversion.",
+      },
+    ],
+  },
+  {
+    slug: "days-between-dates-calculator",
+    name: "Days Between Dates Calculator",
+    shortDesc: "Count days between two dates including weeks, weekdays and weekend days.",
+    category: "utilities",
+    keywords: [
+      "days between dates calculator",
+      "days between two dates",
+      "date duration calculator",
+      "weekday counter",
+      "how many days between dates",
+    ],
+    acceptedExtensions: [],
+    acceptedMimeTypes: [],
+    span: "sm",
+    iconName: "CalendarClock",
+    preview: {
+      kind: "equation",
+      lines: ["2026-01-01 → 2026-03-31", "89 days · 63 weekdays"],
+    },
+    seoTitle: "Days Between Dates Calculator — Inclusive or Not",
+    seoDescription:
+      "Count days between two dates, with optional inclusive end date plus weeks, weekdays and weekend totals. Ideal for planning, leave and project schedules.",
+    intro:
+      "Work out how many days separate two calendar dates and see how that time breaks down. Choose whether to count the end date, then review total days, calendar difference, weeks, weekdays and weekend days in one report.",
+    howTo: [
+      "Pick a start date and an end date using the date fields.",
+      "Tick the checkbox if you want the end date included in the count.",
+      "Review total days, calendar difference, weeks, weekdays and weekend days.",
+      "Copy or download the date count report.",
+    ],
+    related: [
+      "date-difference-calculator",
+      "add-days-to-date-calculator",
+      "age-calculator",
+      "timezone-converter",
+      "unix-timestamp-converter",
+    ],
+    faqs: [
+      {
+        question: "What is the difference between calendar difference and total days?",
+        answer:
+          "The calendar difference is the gap between the two dates, while total days adds one when you choose to include the end date in the count.",
+      },
+      {
+        question: "How are weekends counted?",
+        answer:
+          "Saturday and Sunday are treated as weekend days, and Monday to Friday as weekdays. The weekday count respects the inclusive end date setting.",
+      },
+      {
+        question: "Do leap years and daylight saving affect the result?",
+        answer:
+          "Leap years are handled because dates use calendar arithmetic. Day counts are computed in UTC so local daylight saving shifts cannot add or remove a day.",
+      },
+    ],
+  },
+  {
+    slug: "gradient-generator",
+    name: "Gradient Generator",
+    shortDesc: "Design linear, radial and conic CSS gradients with presets, SVG export and live preview.",
+    category: "design",
+    keywords: [
+      "gradient generator",
+      "css gradient generator",
+      "svg gradient generator",
+      "conic gradient maker",
+      "background gradient tool",
+    ],
+    acceptedExtensions: [],
+    acceptedMimeTypes: [],
+    span: "md",
+    iconName: "Palette",
+    preview: {
+      kind: "swatches",
+      colors: ["var(--tone-design)", "var(--tone-image)", "var(--tone-business)"],
+    },
+    seoTitle: "Gradient Generator — Free CSS & SVG Background Maker",
+    seoDescription:
+      "Design linear, radial and conic gradients with editable stops, angles and curated presets. Copy CSS or download an SVG background, all offline in your browser.",
+    intro:
+      "Create smooth gradient backgrounds for websites, slides and mockups. Start from a curated preset or enter your own HEX colours, switch between linear, radial and conic styles, and export ready-to-paste CSS or an SVG file.",
+    howTo: [
+      "Pick a preset or enter HEX colours for at least two gradient stops.",
+      "Choose linear, radial or conic and adjust the angle and stop positions.",
+      "Add up to six stops or reverse the colour order to refine the look.",
+      "Copy the generated CSS or download the gradient as an SVG.",
+    ],
+    related: [
+      "css-gradient-generator",
+      "color-palette-generator",
+      "color-picker",
+      "color-contrast-checker",
+      "box-shadow-generator",
+    ],
+    faqs: [
+      {
+        question: "Which gradient types can I create?",
+        answer:
+          "You can build linear, radial and conic gradients with two to six colour stops. Linear and conic gradients also use the angle setting.",
+      },
+      {
+        question: "Can I export the gradient as an image?",
+        answer:
+          "Yes. Linear and radial gradients can be downloaded as a 1200 × 800 SVG file. Conic gradients can be copied as CSS but are not available in SVG export.",
+      },
+      {
+        question: "How is this different from the CSS Gradient Generator?",
+        answer:
+          "This tool focuses on design presets, conic gradients and SVG download, while the CSS Gradient Generator offers a simpler linear and radial background builder with its own stop editor.",
+      },
+    ],
+  },
+  {
+    slug: "rd-calculator",
+    name: "RD Calculator",
+    shortDesc: "Estimate recurring deposit maturity, interest and total contributions in months.",
+    category: "utilities",
+    keywords: [
+      "rd calculator",
+      "recurring deposit calculator",
+      "rd maturity calculator",
+      "rd interest calculator",
+      "monthly deposit calculator",
+    ],
+    acceptedExtensions: [],
+    acceptedMimeTypes: [],
+    span: "sm",
+    iconName: "Calculator",
+    preview: {
+      kind: "equation",
+      lines: ["₹4,000/mo · 7% · 24 mo", "Estimate RD maturity"],
+    },
+    seoTitle: "RD Calculator — Recurring Deposit Maturity Estimate",
+    seoDescription:
+      "Calculate recurring deposit maturity value and interest from monthly deposits, annual rate and tenure in months. See total invested and copy the RD estimate.",
+    intro:
+      "Find out how much a bank recurring deposit could grow to by maturity. Enter the monthly deposit, annual interest rate and tenure in whole months to see total contributions, estimated interest and maturity value.",
+    howTo: [
+      "Enter the monthly deposit amount and annual interest rate.",
+      "Provide the RD tenure in whole months.",
+      "Review the estimated maturity value, invested amount and interest.",
+      "Copy or download the RD estimate for comparison.",
+    ],
+    related: [
+      "fd-calculator",
+      "sip-calculator",
+      "ppf-calculator",
+      "compound-interest-calculator",
+      "simple-interest-calculator",
+    ],
+    faqs: [
+      {
+        question: "How does the RD maturity calculation work?",
+        answer:
+          "The annual rate is treated as compounded quarterly and converted to an equivalent monthly rate. Each monthly deposit then grows for the remaining months until maturity.",
+      },
+      {
+        question: "Why is the RD maturity lower than an FD with the same total?",
+        answer:
+          "In an RD, each instalment is deposited at a different time and earns interest only for the months it stays invested. An FD invests the full amount from day one.",
+      },
+      {
+        question: "Does the calculator account for TDS?",
+        answer:
+          "No. Maturity and interest are shown before tax. Bank TDS depends on interest thresholds and your tax status, so confirm post-tax returns with your bank.",
+      },
+    ],
+  },
+  {
+    slug: "lumpsum-calculator",
+    name: "Lumpsum Calculator",
+    shortDesc: "Project the future value of a one-time investment at an expected annual return.",
+    category: "utilities",
+    keywords: [
+      "lumpsum calculator",
+      "lumpsum investment calculator",
+      "one time investment calculator",
+      "lumpsum return calculator",
+      "future value calculator",
+    ],
+    acceptedExtensions: [],
+    acceptedMimeTypes: [],
+    span: "sm",
+    iconName: "Calculator",
+    preview: {
+      kind: "equation",
+      lines: ["₹1L at 12% for 10 years", "Maturity ₹3,10,585"],
+    },
+    seoTitle: "Lumpsum Calculator — One-Time Investment Growth",
+    seoDescription:
+      "Estimate the future value and gains of a one-time lumpsum investment from amount, expected annual return and years. Review the projection and copy the report.",
+    intro:
+      "See how a single investment could grow over a chosen period. Enter the invested amount, expected annual return and duration to estimate maturity value and gains under annual compounding, then export the projection.",
+    howTo: [
+      "Enter the one-time investment amount.",
+      "Add the expected annual return percentage and duration in years.",
+      "Review the estimated maturity value, gains and invested amount.",
+      "Copy or download the lumpsum projection.",
+    ],
+    related: [
+      "sip-calculator",
+      "cagr-calculator",
+      "compound-interest-calculator",
+      "ppf-calculator",
+      "fd-calculator",
+    ],
+    faqs: [
+      {
+        question: "How is lumpsum maturity calculated?",
+        answer:
+          "The calculator uses M = P × (1 + r)^t, where P is the invested amount, r is the annual return as a decimal and t is the number of years, assuming annual compounding.",
+      },
+      {
+        question: "What is the difference between lumpsum and SIP?",
+        answer:
+          "A lumpsum invests the entire amount once, while a SIP invests a fixed amount every month. Use the SIP Calculator when contributions are spread over time.",
+      },
+      {
+        question: "Are the projected gains guaranteed?",
+        answer:
+          "No. The expected return is an assumption you enter. Market-linked investments can produce higher or lower returns, and the projection is only an illustration.",
+      },
+    ],
+  },
+  {
+    slug: "ppf-calculator",
+    name: "PPF Calculator",
+    shortDesc: "Project Public Provident Fund maturity from yearly deposits, rate and period.",
+    category: "utilities",
+    keywords: [
+      "ppf calculator",
+      "public provident fund calculator",
+      "ppf maturity calculator",
+      "ppf interest calculator",
+      "ppf return calculator",
+    ],
+    acceptedExtensions: [],
+    acceptedMimeTypes: [],
+    span: "sm",
+    iconName: "Calculator",
+    preview: {
+      kind: "equation",
+      lines: ["₹1.5L/yr · 7.1% · 15 years", "PPF maturity estimate"],
+    },
+    seoTitle: "PPF Calculator — Public Provident Fund Maturity",
+    seoDescription:
+      "Estimate PPF maturity value and interest from yearly deposits up to ₹1,50,000, the interest rate and a whole-year period. Copy or download the PPF projection.",
+    intro:
+      "Plan your Public Provident Fund investments with a yearly contribution schedule. Enter an annual deposit within the ₹1,50,000 cap, the interest rate and the number of whole years to estimate total invested, interest and maturity value.",
+    howTo: [
+      "Enter your yearly PPF deposit, up to ₹1,50,000.",
+      "Add the current PPF interest rate and a whole-year period.",
+      "Review estimated maturity, total invested amount and interest.",
+      "Copy or download the PPF projection for your records.",
+    ],
+    related: [
+      "rd-calculator",
+      "fd-calculator",
+      "sip-calculator",
+      "lumpsum-calculator",
+      "income-tax-calculator-india",
+    ],
+    faqs: [
+      {
+        question: "What is the maximum yearly PPF deposit?",
+        answer:
+          "The calculator accepts up to ₹1,50,000 per year, which is the statutory annual contribution limit for PPF accounts in India.",
+      },
+      {
+        question: "How is PPF interest compounded here?",
+        answer:
+          "Each year's deposit is added at the start of the year and the whole balance is compounded annually at the entered rate. Actual bank calculations may vary slightly with deposit dates.",
+      },
+      {
+        question: "Is PPF interest tax free?",
+        answer:
+          "PPF enjoys EEE status: contributions qualify under Section 80C in the old regime, and interest and maturity proceeds are generally tax free, subject to prevailing rules. This tool does not compute tax.",
+      },
+    ],
+  },
+  {
+    slug: "markup-calculator",
+    name: "Markup Calculator",
+    shortDesc: "Find selling price, profit and margin from cost price and a desired markup percentage.",
+    category: "utilities",
+    keywords: [
+      "markup calculator",
+      "markup percentage calculator",
+      "selling price calculator",
+      "cost markup calculator",
+      "markup to margin",
+    ],
+    acceptedExtensions: [],
+    acceptedMimeTypes: [],
+    span: "sm",
+    iconName: "Calculator",
+    preview: {
+      kind: "before-after",
+      from: "Cost ₹80 + 25% markup",
+      to: "Sell ₹100 · Margin 20%",
+    },
+    seoTitle: "Markup Calculator — Selling Price & Margin Tool",
+    seoDescription:
+      "Calculate selling price and profit from cost price and markup percentage. See the resulting profit margin, compare markup with margin and copy the calculation.",
+    intro:
+      "Set prices from cost plus a target markup. Enter the cost price and the markup percentage you want to apply to see the selling price, profit amount, profit margin and the markup rate used, ready to copy or download.",
+    howTo: [
+      "Enter the cost price of the item or service.",
+      "Enter the markup percentage you want to add over cost.",
+      "Review the selling price, profit, margin and markup applied.",
+      "Copy or download the calculation for pricing sheets.",
+    ],
+    related: [
+      "profit-margin-calculator",
+      "percentage-calculator",
+      "discount-calculator",
+      "invoice-generator",
+      "gst-calculator",
+    ],
+    faqs: [
+      {
+        question: "How is selling price calculated from markup?",
+        answer:
+          "Selling price = cost + (cost × markup ÷ 100). For a ₹80 cost and 25% markup, profit is ₹20 and the selling price is ₹100.",
+      },
+      {
+        question: "Why is the profit margin lower than the markup percentage?",
+        answer:
+          "Markup is calculated on cost, while margin is calculated on selling price. Since selling price is larger than cost, the same profit is a smaller percentage of selling price.",
+      },
+      {
+        question: "Can I convert a target margin into a markup?",
+        answer:
+          "Yes. If you know the desired margin, use the Profit Margin Calculator to see the equivalent markup, then use this calculator to set prices from cost and markup.",
+      },
+    ],
+  },
+  {
+    slug: "ratio-calculator",
+    name: "Ratio Calculator",
+    shortDesc: "Simplify ratios or solve a : b = c : x proportions with whole-number steps.",
+    category: "utilities",
+    keywords: [
+      "ratio calculator",
+      "simplify ratio calculator",
+      "proportion calculator",
+      "ratio simplifier",
+      "equivalent ratio calculator",
+    ],
+    acceptedExtensions: [],
+    acceptedMimeTypes: [],
+    span: "sm",
+    iconName: "Calculator",
+    preview: {
+      kind: "equation",
+      lines: ["1920 : 1080 simplify", "16 : 9"],
+    },
+    seoTitle: "Ratio Calculator — Simplify Ratios & Solve Proportions",
+    seoDescription:
+      "Simplify ratios with two to four parts or solve a : b = c : x proportions. Enter whole numbers or decimals, see the reduced form and copy the worked result.",
+    intro:
+      "Reduce a ratio to its simplest whole-number form or find a missing term in a proportion. Use simplify mode for screen sizes, recipes and mixtures, or proportion mode to solve a : b = c : x with clear working.",
+    howTo: [
+      "Choose simplify ratio or solve a proportion from the mode tabs.",
+      "Enter a ratio with colons or slashes, or enter three known proportion terms.",
+      "Review the simplified ratio or the solved missing term x.",
+      "Copy or download the worked result.",
+    ],
+    related: [
+      "aspect-ratio-calculator",
+      "percentage-calculator",
+      "average-calculator",
+      "unit-converter",
+      "decimal-to-fraction",
+    ],
+    faqs: [
+      {
+        question: "How does the ratio simplifier work?",
+        answer:
+          "Decimal parts are scaled to whole numbers, then every part is divided by the greatest common divisor. For example, 1920:1080 divides by 120 to give 16:9.",
+      },
+      {
+        question: "How many ratio parts are supported?",
+        answer:
+          "Simplify mode accepts between two and four positive parts. Proportional solving uses three known terms to find the fourth.",
+      },
+      {
+        question: "Why was my ratio rejected?",
+        answer:
+          "Ratios need positive numbers, at most six decimal places and parts small enough to stay within safe integer arithmetic. Zero or negative parts are not allowed.",
+      },
+    ],
+  },
+  {
+    slug: "add-days-to-date-calculator",
+    name: "Add Days to Date Calculator",
+    shortDesc: "Add or subtract any number of days from a date to find the resulting calendar date.",
+    category: "utilities",
+    keywords: [
+      "add days to date calculator",
+      "date calculator add days",
+      "subtract days from date",
+      "days from now calculator",
+      "date planner",
+    ],
+    acceptedExtensions: [],
+    acceptedMimeTypes: [],
+    span: "sm",
+    iconName: "CalendarClock",
+    preview: {
+      kind: "equation",
+      lines: ["2026-01-31 + 30 days", "Result 2026-03-02"],
+    },
+    seoTitle: "Add Days to Date Calculator — Free Date Planner",
+    seoDescription:
+      "Add or subtract days from any date to get the exact result date, weekday and weekend status. Handles leap years and long ranges, then copy the report.",
+    intro:
+      "Find the date that falls a set number of days before or after any starting day. Pick a date, enter positive or negative days, and see the resulting ISO date, weekday, long-form date and whether it lands on a weekend.",
+    howTo: [
+      "Choose the starting date using the date picker.",
+      "Enter the number of days to add, or use a negative value to subtract.",
+      "Review the result date, weekday and weekend status.",
+      "Copy or download the date calculation report.",
+    ],
+    related: [
+      "days-between-dates-calculator",
+      "date-difference-calculator",
+      "age-calculator",
+      "timezone-converter",
+      "unix-timestamp-converter",
+    ],
+    faqs: [
+      {
+        question: "Can I subtract days instead of adding them?",
+        answer:
+          "Yes. Enter a negative number such as -30 to move 30 days earlier. The result shows the signed number of days in the report.",
+      },
+      {
+        question: "How are leap years handled?",
+        answer:
+          "The calculator uses UTC date arithmetic on the Gregorian calendar, so adding one day to 28 February in a leap year correctly lands on 29 February.",
+      },
+      {
+        question: "What is the supported range?",
+        answer:
+          "You can add or subtract up to 1,000,000 days, as long as the resulting year stays between 1000 and 9999.",
+      },
+    ],
+  },
 ];
 
 assertValidToolSlugs(TOOLS.map((tool) => tool.slug));

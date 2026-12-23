@@ -349,3 +349,55 @@ test("phase 1 batch 5 image, qr, time, seo and fun tools meet SEO requirements",
     }
   }
 });
+
+test("phase 1 batch 6 plus finance and date tools meet SEO requirements", () => {
+  const batchSlugs = new Set([
+    "base64-to-image",
+    "scientific-calculator",
+    "cgpa-to-percentage-calculator",
+    "emi-calculator",
+    "loan-calculator",
+    "sip-calculator",
+    "fd-calculator",
+    "compound-interest-calculator",
+    "simple-interest-calculator",
+    "cagr-calculator",
+    "income-tax-calculator-india",
+    "profit-margin-calculator",
+    "invoice-generator",
+    "quotation-generator",
+    "receipt-generator",
+    "rent-receipt-generator",
+    "amount-in-words-converter",
+    "days-between-dates-calculator",
+    "gradient-generator",
+    "rd-calculator",
+    "lumpsum-calculator",
+    "ppf-calculator",
+    "markup-calculator",
+    "ratio-calculator",
+    "add-days-to-date-calculator",
+  ]);
+  const tools = TOOLS.filter((tool) => batchSlugs.has(tool.slug));
+  assert.equal(tools.length, 25);
+  for (const tool of tools) {
+    assert.ok(tool.seoTitle.length <= 60, `${tool.slug} seoTitle is too long (${tool.seoTitle.length})`);
+    assert.ok(
+      tool.seoDescription.length >= 140 && tool.seoDescription.length <= 160,
+      `${tool.slug} seoDescription length is ${tool.seoDescription.length}`
+    );
+    assert.ok(tool.intro && tool.intro.length > 80, `${tool.slug} needs an intro`);
+    assert.ok(
+      tool.howTo && tool.howTo.length >= 3 && tool.howTo.length <= 5,
+      `${tool.slug} needs 3-5 how-to steps`
+    );
+    assert.ok(tool.faqs.length >= 3 && tool.faqs.length <= 5, `${tool.slug} needs 3-5 FAQs`);
+    assert.ok(
+      tool.related && tool.related.length >= 4 && tool.related.length <= 6,
+      `${tool.slug} needs 4-6 related links`
+    );
+    for (const related of tool.related ?? []) {
+      assert.ok(TOOLS.some((entry) => entry.slug === related), `${tool.slug} related slug missing: ${related}`);
+    }
+  }
+});

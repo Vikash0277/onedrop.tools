@@ -195,6 +195,39 @@ import {
   CoinFlip,
   DiceRoller,
 } from "@/components/tools/utilities/FunBatchTools";
+import { Base64ToImage } from "@/components/tools/image/Base64ToImage";
+import {
+  CagrCalculator,
+  CgpaToPercentageCalculator,
+  CompoundInterestCalculator,
+  EmiCalculator,
+  FdCalculator,
+  IncomeTaxCalculatorIndia,
+  LoanCalculator,
+  LumpsumCalculator,
+  MarkupCalculator,
+  PpfCalculator,
+  ProfitMarginCalculator,
+  RdCalculator,
+  SimpleInterestCalculator,
+  SipCalculator,
+} from "@/components/tools/utilities/FinanceBatchTools";
+import {
+  RatioCalculator,
+  ScientificCalculator,
+} from "@/components/tools/utilities/MathBatchTools";
+import {
+  AddDaysToDateCalculator,
+  DaysBetweenDatesCalculator,
+} from "@/components/tools/utilities/DateBatchTools";
+import {
+  InvoiceGenerator,
+  QuotationGenerator,
+  ReceiptGenerator,
+  RentReceiptGenerator,
+} from "@/components/tools/business/GenericDocumentTools";
+import { AmountInWordsConverter } from "@/components/tools/business/AmountInWordsConverter";
+import { GradientGenerator } from "@/components/tools/design/GradientGenerator";
 
 const TOOL_COMPONENTS: Record<string, ComponentType> = {
   "json-formatter": JsonFormatter,
@@ -350,6 +383,31 @@ const TOOL_COMPONENTS: Record<string, ComponentType> = {
   "wheel-spinner": WheelSpinner,
   "coin-flip": CoinFlip,
   "dice-roller": DiceRoller,
+  "base64-to-image": Base64ToImage,
+  "scientific-calculator": ScientificCalculator,
+  "cgpa-to-percentage-calculator": CgpaToPercentageCalculator,
+  "emi-calculator": EmiCalculator,
+  "loan-calculator": LoanCalculator,
+  "sip-calculator": SipCalculator,
+  "fd-calculator": FdCalculator,
+  "compound-interest-calculator": CompoundInterestCalculator,
+  "simple-interest-calculator": SimpleInterestCalculator,
+  "cagr-calculator": CagrCalculator,
+  "income-tax-calculator-india": IncomeTaxCalculatorIndia,
+  "profit-margin-calculator": ProfitMarginCalculator,
+  "invoice-generator": InvoiceGenerator,
+  "quotation-generator": QuotationGenerator,
+  "receipt-generator": ReceiptGenerator,
+  "rent-receipt-generator": RentReceiptGenerator,
+  "amount-in-words-converter": AmountInWordsConverter,
+  "days-between-dates-calculator": DaysBetweenDatesCalculator,
+  "gradient-generator": GradientGenerator,
+  "rd-calculator": RdCalculator,
+  "lumpsum-calculator": LumpsumCalculator,
+  "ppf-calculator": PpfCalculator,
+  "markup-calculator": MarkupCalculator,
+  "ratio-calculator": RatioCalculator,
+  "add-days-to-date-calculator": AddDaysToDateCalculator,
 };
 
 export function generateStaticParams() {
