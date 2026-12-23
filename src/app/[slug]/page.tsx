@@ -352,6 +352,37 @@ import {
   SalaryCalculatorIndia,
   TdsCalculator,
 } from "@/components/tools/utilities/FinancePhase2Tools";
+import {
+  GifMaker,
+  IcoConverter,
+  ImageToAsciiArt,
+  SocialMediaImageResizer,
+  SplitGifFrames,
+} from "@/components/tools/image/ImagePhase2Tools";
+import {
+  BarcodeScanner,
+  EmailQrCodeGenerator,
+  SmsQrCodeGenerator,
+  TextToQrCode,
+  VcardQrCodeGenerator,
+} from "@/components/tools/qr/QrPhase2Tools";
+import {
+  PanNumberValidator,
+  PurchaseOrderGenerator,
+  SalarySlipGenerator,
+} from "@/components/tools/business/BusinessPhase2Tools";
+import {
+  BusinessDaysCalculator,
+  CalendarGenerator,
+  FaqSchemaGenerator,
+  RandomTeamGenerator,
+  SchemaMarkupGenerator,
+  SecretSantaGenerator,
+  SitemapXmlGenerator,
+  WeekNumberCalculator,
+  WorldClock,
+  YesOrNoPicker,
+} from "@/components/tools/utilities/MiscPhase2Tools";
 
 const TOOL_COMPONENTS: Record<string, ComponentType> = {
   "json-formatter": JsonFormatter,
@@ -632,6 +663,31 @@ const TOOL_COMPONENTS: Record<string, ComponentType> = {
   "salary-calculator-india": SalaryCalculatorIndia,
   "tds-calculator": TdsCalculator,
   "break-even-calculator": BreakEvenCalculator,
+  "gif-maker": GifMaker,
+  "split-gif-frames": SplitGifFrames,
+  "image-to-ascii-art": ImageToAsciiArt,
+  "social-media-image-resizer": SocialMediaImageResizer,
+  "ico-converter": IcoConverter,
+  "vcard-qr-code-generator": VcardQrCodeGenerator,
+  "email-qr-code-generator": EmailQrCodeGenerator,
+  "sms-qr-code-generator": SmsQrCodeGenerator,
+  "text-to-qr-code": TextToQrCode,
+  "barcode-scanner": BarcodeScanner,
+  "purchase-order-generator": PurchaseOrderGenerator,
+  "salary-slip-generator": SalarySlipGenerator,
+  "hsn-code-finder": HsnSacFinder,
+  "gstin-validator": GstinChecker,
+  "pan-number-validator": PanNumberValidator,
+  "business-days-calculator": BusinessDaysCalculator,
+  "world-clock": WorldClock,
+  "calendar-generator": CalendarGenerator,
+  "week-number-calculator": WeekNumberCalculator,
+  "schema-markup-generator": SchemaMarkupGenerator,
+  "faq-schema-generator": FaqSchemaGenerator,
+  "sitemap-xml-generator": SitemapXmlGenerator,
+  "random-team-generator": RandomTeamGenerator,
+  "secret-santa-generator": SecretSantaGenerator,
+  "yes-or-no-picker": YesOrNoPicker,
 };
 
 export function generateStaticParams() {

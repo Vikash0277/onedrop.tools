@@ -169,12 +169,12 @@ Format: `slug` — H1 — phase. Statuses: ✅ = already in the registry (check 
 | `remove-exif-data` ✅ | Remove EXIF Data | 1 |
 | `photo-collage-maker` ✅ | Photo Collage Maker | 2 |
 | `meme-generator` ✅ | Meme Generator | 2 |
-| `gif-maker` | GIF Maker | 2 |
-| `split-gif-frames` | Split GIF into Frames | 2 |
-| `image-to-ascii-art` | Image to ASCII Art | 2 |
-| `social-media-image-resizer` | Social Media Image Resizer | 2 |
+| `gif-maker` ✅ | GIF Maker | 2 |
+| `split-gif-frames` ✅ | Split GIF into Frames | 2 |
+| `image-to-ascii-art` ✅ | Image to ASCII Art | 2 |
+| `social-media-image-resizer` ✅ | Social Media Image Resizer | 2 |
 | `favicon-generator` ✅ | Favicon Generator | 1 |
-| `ico-converter` | Image to ICO Converter | 2 |
+| `ico-converter` ✅ | Image to ICO Converter | 2 |
 | `remove-background` | Remove Image Background | 3 |
 | `image-upscaler` | Image Upscaler | 3 |
 
@@ -302,13 +302,13 @@ Format: `slug` — H1 — phase. Statuses: ✅ = already in the registry (check 
 | `wifi-qr-code-generator` ✅ | WiFi QR Code Generator | 1 |
 | `upi-qr-code-generator` ✅ | UPI QR Code Generator | 1 |
 | `whatsapp-qr-code-generator` ✅ | WhatsApp QR Code Generator | 1 |
-| `vcard-qr-code-generator` | vCard QR Code Generator | 2 |
-| `email-qr-code-generator` | Email QR Code Generator | 2 |
-| `sms-qr-code-generator` | SMS QR Code Generator | 2 |
-| `text-to-qr-code` | Text to QR Code | 2 |
+| `vcard-qr-code-generator` ✅ | vCard QR Code Generator | 2 |
+| `email-qr-code-generator` ✅ | Email QR Code Generator | 2 |
+| `sms-qr-code-generator` ✅ | SMS QR Code Generator | 2 |
+| `text-to-qr-code` ✅ | Text to QR Code | 2 |
 | `qr-code-scanner` ✅ | QR Code Scanner | 1 |
 | `barcode-generator` ✅ | Barcode Generator | 1 |
-| `barcode-scanner` | Barcode Scanner | 2 |
+| `barcode-scanner` ✅ | Barcode Scanner | 2 |
 | `whatsapp-link-generator` ✅ | WhatsApp Link Generator | 1 |
 
 ### 4.7 Converters and units (`converters`)
@@ -402,14 +402,14 @@ Format: `slug` — H1 — phase. Statuses: ✅ = already in the registry (check 
 | `quotation-generator` ✅ | Quotation Generator | 1 |
 | `delivery-challan-generator` ✅ | Delivery Challan Generator | 2 |
 | `credit-note-generator` ✅ | Credit Note Generator | 2 |
-| `purchase-order-generator` | Purchase Order Generator | 2 |
+| `purchase-order-generator` ✅ | Purchase Order Generator | 2 |
 | `receipt-generator` ✅ | Receipt Generator | 1 |
 | `rent-receipt-generator` ✅ | Rent Receipt Generator | 1 |
-| `salary-slip-generator` | Salary Slip Generator | 2 |
+| `salary-slip-generator` ✅ | Salary Slip Generator | 2 |
 | `amount-in-words-converter` ✅ | Amount in Words Converter (INR) | 1 |
-| `hsn-code-finder` | HSN Code Finder | 2 |
-| `gstin-validator` | GSTIN Validator | 2 |
-| `pan-number-validator` | PAN Number Validator | 2 |
+| `hsn-code-finder` ✅ | HSN Code Finder | 2 |
+| `gstin-validator` ✅ | GSTIN Validator | 2 |
+| `pan-number-validator` ✅ | PAN Number Validator | 2 |
 | `barcode-label-maker` ✅ | Barcode Label Maker | 2 |
 
 Notes: HSN data must be bundled as a static JSON file (no API calls). Tax rates change, so keep them in one data file with a "last updated" date shown on the page.
@@ -422,13 +422,13 @@ Notes: HSN data must be bundled as a static JSON file (no API calls). Tax rates 
 | `date-difference-calculator` ✅ | Date Difference Calculator | 1 |
 | `days-between-dates-calculator` ✅ | Days Between Dates Calculator | 1 |
 | `add-days-to-date-calculator` ✅ | Add Days to Date Calculator | 2 |
-| `business-days-calculator` | Business Days Calculator | 2 |
+| `business-days-calculator` ✅ | Business Days Calculator | 2 |
 | `countdown-timer` ✅ | Countdown Timer | 1 |
 | `stopwatch` ✅ | Online Stopwatch | 1 |
 | `pomodoro-timer` ✅ | Pomodoro Timer | 1 |
-| `world-clock` | World Clock | 2 |
-| `calendar-generator` | Printable Calendar Generator | 2 |
-| `week-number-calculator` | Week Number Calculator | 2 |
+| `world-clock` ✅ | World Clock | 2 |
+| `calendar-generator` ✅ | Printable Calendar Generator | 2 |
+| `week-number-calculator` ✅ | Week Number Calculator | 2 |
 
 ### 4.12 Color and design (`design`)
 
@@ -452,9 +452,9 @@ Notes: HSN data must be bundled as a static JSON file (no API calls). Tax rates 
 | `open-graph-tag-generator` ✅ | Open Graph Tag Generator | 1 |
 | `robots-txt-generator` ✅ | Robots.txt Generator | 1 |
 | `utm-link-builder` ✅ | UTM Link Builder | 1 |
-| `schema-markup-generator` | Schema Markup Generator | 2 |
-| `faq-schema-generator` | FAQ Schema Generator | 2 |
-| `sitemap-xml-generator` | Sitemap XML Generator | 2 |
+| `schema-markup-generator` ✅ | Schema Markup Generator | 2 |
+| `faq-schema-generator` ✅ | FAQ Schema Generator | 2 |
+| `sitemap-xml-generator` ✅ | Sitemap XML Generator | 2 |
 | `social-post-preview` | Social Media Post Preview | 3 |
 
 ### 4.14 Random and fun (`fun`)
@@ -465,9 +465,9 @@ Notes: HSN data must be bundled as a static JSON file (no API calls). Tax rates 
 | `wheel-spinner` ✅ | Spin the Wheel | 1 |
 | `coin-flip` ✅ | Coin Flip | 1 |
 | `dice-roller` ✅ | Dice Roller | 1 |
-| `random-team-generator` | Random Team Generator | 2 |
-| `secret-santa-generator` | Secret Santa Generator | 2 |
-| `yes-or-no-picker` | Yes or No Picker | 2 |
+| `random-team-generator` ✅ | Random Team Generator | 2 |
+| `secret-santa-generator` ✅ | Secret Santa Generator | 2 |
+| `yes-or-no-picker` ✅ | Yes or No Picker | 2 |
 
 ### 4.15 Audio and video (`media`) — phase 3, lazy only
 
