@@ -160,6 +160,41 @@ import { AmountInWords } from "@/components/tools/business/AmountInWords";
 import { HsnSacFinder } from "@/components/tools/business/HsnSacFinder";
 import { GstinChecker } from "@/components/tools/business/GstinChecker";
 import { BarcodeLabelMaker } from "@/components/tools/business/BarcodeLabelMaker";
+import {
+  SvgToPng,
+  PassportPhotoMaker,
+  AddTextToImage,
+  AddWatermarkToImage,
+  ImageColorPicker,
+  RemoveExifData,
+} from "@/components/tools/image/ImageCreativeTools";
+import {
+  QrCodeGenerator,
+  WifiQrCodeGenerator,
+  UpiQrCodeGenerator,
+  WhatsappQrCodeGenerator,
+  QrCodeScanner,
+  BarcodeGenerator,
+  WhatsappLinkGenerator,
+} from "@/components/tools/qr/QrBatchTools";
+import {
+  TimezoneConverter,
+  CountdownTimer,
+  Stopwatch,
+  PomodoroTimer,
+} from "@/components/tools/utilities/TimeBatchTools";
+import {
+  MetaTagGenerator,
+  OpenGraphTagGenerator,
+  RobotsTxtGenerator,
+  UtmLinkBuilder,
+} from "@/components/tools/seo/SeoBatchTools";
+import {
+  RandomNamePicker,
+  WheelSpinner,
+  CoinFlip,
+  DiceRoller,
+} from "@/components/tools/utilities/FunBatchTools";
 
 const TOOL_COMPONENTS: Record<string, ComponentType> = {
   "json-formatter": JsonFormatter,
@@ -290,6 +325,31 @@ const TOOL_COMPONENTS: Record<string, ComponentType> = {
   "jpg-to-webp": JpgToWebpConverter,
   "png-to-webp": PngToWebpConverter,
   "heic-to-jpg": HeicToJpg,
+  "svg-to-png": SvgToPng,
+  "passport-photo-maker": PassportPhotoMaker,
+  "add-text-to-image": AddTextToImage,
+  "add-watermark-to-image": AddWatermarkToImage,
+  "image-color-picker": ImageColorPicker,
+  "remove-exif-data": RemoveExifData,
+  "qr-code-generator": QrCodeGenerator,
+  "wifi-qr-code-generator": WifiQrCodeGenerator,
+  "upi-qr-code-generator": UpiQrCodeGenerator,
+  "whatsapp-qr-code-generator": WhatsappQrCodeGenerator,
+  "qr-code-scanner": QrCodeScanner,
+  "barcode-generator": BarcodeGenerator,
+  "whatsapp-link-generator": WhatsappLinkGenerator,
+  "timezone-converter": TimezoneConverter,
+  "countdown-timer": CountdownTimer,
+  "stopwatch": Stopwatch,
+  "pomodoro-timer": PomodoroTimer,
+  "meta-tag-generator": MetaTagGenerator,
+  "open-graph-tag-generator": OpenGraphTagGenerator,
+  "robots-txt-generator": RobotsTxtGenerator,
+  "utm-link-builder": UtmLinkBuilder,
+  "random-name-picker": RandomNamePicker,
+  "wheel-spinner": WheelSpinner,
+  "coin-flip": CoinFlip,
+  "dice-roller": DiceRoller,
 };
 
 export function generateStaticParams() {

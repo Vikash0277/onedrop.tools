@@ -53,9 +53,17 @@ function readLogoFile(file: File): Promise<string> {
   });
 }
 
-export function QrGenerator() {
+interface QrGeneratorProps {
+  pendingKey?: string;
+  defaultText?: string;
+}
+
+export function QrGenerator({
+  pendingKey = "link-to-qr-generator",
+  defaultText = "https://example.com",
+}: QrGeneratorProps = {}) {
   const router = useRouter();
-  const [text, setText] = useState("https://example.com");
+  const [text, setText] = useState(defaultText);
   const [size, setSize] = useState(256);
   const [ecLevel, setEcLevel] = useState<ErrorCorrection>("M");
   const [fgColor, setFgColor] = useState("#09090b");
@@ -71,7 +79,7 @@ export function QrGenerator() {
 
   useEffect(() => {
     const loadPending = () => {
-      const pendingUrl = consumePendingText("link-to-qr-generator");
+      const pendingUrl = consumePendingText(pendingKey);
       if (pendingUrl !== null) {
         queueMicrotask(() => setText(pendingUrl));
       }
@@ -79,7 +87,7 @@ export function QrGenerator() {
     loadPending();
     window.addEventListener("onedrop:pending-input", loadPending);
     return () => window.removeEventListener("onedrop:pending-input", loadPending);
-  }, []);
+  }, [pendingKey]);
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -254,7 +262,7 @@ export function QrGenerator() {
   };
 
   const reset = () => {
-    setText("https://example.com");
+    setText(defaultText);
     setSize(256);
     setEcLevel("M");
     setFgColor("#09090b");

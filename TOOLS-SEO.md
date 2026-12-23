@@ -151,22 +151,22 @@ Format: `slug` — H1 — phase. Statuses: ✅ = already in the registry (check 
 | `heic-to-png` | HEIC to PNG | 2 |
 | `avif-to-jpg` | AVIF to JPG | 2 |
 | `jpg-to-avif` | JPG to AVIF | 2 |
-| `svg-to-png` | SVG to PNG | 1 |
+| `svg-to-png` ✅ | SVG to PNG | 1 |
 | `image-to-base64` ✅ | Image to Base64 | 1 |
 | `base64-to-image` | Base64 to Image | 1 |
-| `passport-photo-maker` | Passport Photo Maker | 1 |
-| `add-text-to-image` | Add Text to Image | 1 |
-| `add-watermark-to-image` | Add Watermark to Image | 1 |
+| `passport-photo-maker` ✅ | Passport Photo Maker | 1 |
+| `add-text-to-image` ✅ | Add Text to Image | 1 |
+| `add-watermark-to-image` ✅ | Add Watermark to Image | 1 |
 | `blur-image` | Blur Image | 2 |
 | `pixelate-image` | Pixelate Image | 2 |
 | `image-to-grayscale` | Convert Image to Grayscale | 2 |
 | `invert-image-colors` | Invert Image Colors | 2 |
 | `round-image-corners` | Round Image Corners | 2 |
 | `add-border-to-image` | Add Border to Image | 2 |
-| `image-color-picker` | Image Color Picker | 1 |
+| `image-color-picker` ✅ | Image Color Picker | 1 |
 | `extract-colors-from-image` | Extract Colors from Image | 2 |
 | `exif-viewer` | EXIF Data Viewer | 2 |
-| `remove-exif-data` | Remove EXIF Data | 1 |
+| `remove-exif-data` ✅ | Remove EXIF Data | 1 |
 | `photo-collage-maker` | Photo Collage Maker | 2 |
 | `meme-generator` | Meme Generator | 2 |
 | `gif-maker` | GIF Maker | 2 |
@@ -297,19 +297,19 @@ Format: `slug` — H1 — phase. Statuses: ✅ = already in the registry (check 
 
 | Slug | H1 | P |
 |---|---|---|
-| `qr-code-generator` | QR Code Generator | 1 |
+| `qr-code-generator` ✅ | QR Code Generator | 1 |
 | `link-to-qr-generator` ✅ | Link to QR Code Generator | 1 |
-| `wifi-qr-code-generator` | WiFi QR Code Generator | 1 |
-| `upi-qr-code-generator` | UPI QR Code Generator | 1 |
-| `whatsapp-qr-code-generator` | WhatsApp QR Code Generator | 1 |
+| `wifi-qr-code-generator` ✅ | WiFi QR Code Generator | 1 |
+| `upi-qr-code-generator` ✅ | UPI QR Code Generator | 1 |
+| `whatsapp-qr-code-generator` ✅ | WhatsApp QR Code Generator | 1 |
 | `vcard-qr-code-generator` | vCard QR Code Generator | 2 |
 | `email-qr-code-generator` | Email QR Code Generator | 2 |
 | `sms-qr-code-generator` | SMS QR Code Generator | 2 |
 | `text-to-qr-code` | Text to QR Code | 2 |
-| `qr-code-scanner` | QR Code Scanner | 1 |
-| `barcode-generator` | Barcode Generator | 1 |
+| `qr-code-scanner` ✅ | QR Code Scanner | 1 |
+| `barcode-generator` ✅ | Barcode Generator | 1 |
 | `barcode-scanner` | Barcode Scanner | 2 |
-| `whatsapp-link-generator` | WhatsApp Link Generator | 1 |
+| `whatsapp-link-generator` ✅ | WhatsApp Link Generator | 1 |
 
 ### 4.7 Converters and units (`converters`)
 
@@ -331,7 +331,7 @@ Format: `slug` — H1 — phase. Statuses: ✅ = already in the registry (check 
 | `hex-to-rgb` ✅ | HEX to RGB | 1 |
 | `rgb-to-hex` ✅ | RGB to HEX | 1 |
 | `color-converter` ✅ | Color Converter (HEX, RGB, HSL, CMYK) | 1 |
-| `timezone-converter` | Time Zone Converter | 1 |
+| `timezone-converter` ✅ | Time Zone Converter | 1 |
 | `cooking-measurement-converter` | Cooking Measurement Converter | 2 |
 | `cups-to-grams` | Cups to Grams | 2 |
 | `shoe-size-converter` | Shoe Size Converter | 2 |
@@ -423,9 +423,9 @@ Notes: HSN data must be bundled as a static JSON file (no API calls). Tax rates 
 | `days-between-dates-calculator` | Days Between Dates Calculator | 1 |
 | `add-days-to-date-calculator` | Add Days to Date Calculator | 2 |
 | `business-days-calculator` | Business Days Calculator | 2 |
-| `countdown-timer` | Countdown Timer | 1 |
-| `stopwatch` | Online Stopwatch | 1 |
-| `pomodoro-timer` | Pomodoro Timer | 1 |
+| `countdown-timer` ✅ | Countdown Timer | 1 |
+| `stopwatch` ✅ | Online Stopwatch | 1 |
+| `pomodoro-timer` ✅ | Pomodoro Timer | 1 |
 | `world-clock` | World Clock | 2 |
 | `calendar-generator` | Printable Calendar Generator | 2 |
 | `week-number-calculator` | Week Number Calculator | 2 |
@@ -448,10 +448,10 @@ Notes: HSN data must be bundled as a static JSON file (no API calls). Tax rates 
 
 | Slug | H1 | P |
 |---|---|---|
-| `meta-tag-generator` | Meta Tag Generator | 1 |
-| `open-graph-tag-generator` | Open Graph Tag Generator | 1 |
-| `robots-txt-generator` | Robots.txt Generator | 1 |
-| `utm-link-builder` | UTM Link Builder | 1 |
+| `meta-tag-generator` ✅ | Meta Tag Generator | 1 |
+| `open-graph-tag-generator` ✅ | Open Graph Tag Generator | 1 |
+| `robots-txt-generator` ✅ | Robots.txt Generator | 1 |
+| `utm-link-builder` ✅ | UTM Link Builder | 1 |
 | `schema-markup-generator` | Schema Markup Generator | 2 |
 | `faq-schema-generator` | FAQ Schema Generator | 2 |
 | `sitemap-xml-generator` | Sitemap XML Generator | 2 |
@@ -461,10 +461,10 @@ Notes: HSN data must be bundled as a static JSON file (no API calls). Tax rates 
 
 | Slug | H1 | P |
 |---|---|---|
-| `random-name-picker` | Random Name Picker | 1 |
-| `wheel-spinner` | Spin the Wheel | 1 |
-| `coin-flip` | Coin Flip | 1 |
-| `dice-roller` | Dice Roller | 1 |
+| `random-name-picker` ✅ | Random Name Picker | 1 |
+| `wheel-spinner` ✅ | Spin the Wheel | 1 |
+| `coin-flip` ✅ | Coin Flip | 1 |
+| `dice-roller` ✅ | Dice Roller | 1 |
 | `random-team-generator` | Random Team Generator | 2 |
 | `secret-santa-generator` | Secret Santa Generator | 2 |
 | `yes-or-no-picker` | Yes or No Picker | 2 |

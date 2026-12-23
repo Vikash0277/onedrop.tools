@@ -134,7 +134,7 @@ export function ToolLayout({ tool, children }: ToolLayoutProps) {
                   <Link
                     key={slug}
                     href={`/${slug}`}
-                    className="group flex items-center justify-between gap-3 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-3.5 py-2.5 transition-colors hover:border-[var(--accent-primary)] hover:bg-[var(--bg-card-hover)]"
+                    className="group flex min-w-0 items-center justify-between gap-3 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-3.5 py-2.5 transition-colors hover:border-[var(--accent-primary)] hover:bg-[var(--bg-card-hover)]"
                   >
                     <span className="flex min-w-0 items-center gap-2.5">
                       <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[var(--accent-soft)] text-[var(--accent-primary)]">
