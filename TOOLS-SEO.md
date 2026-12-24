@@ -489,6 +489,81 @@ Notes: HSN data must be bundled as a static JSON file (no API calls). Tax rates 
 | `microphone-test` ✅ | Microphone Test | 2 |
 | `webcam-test` ✅ | Webcam Test | 2 |
 
+### 4.16 Health (`health`)
+
+| Slug | H1 | P |
+|---|---|---|
+| `bmi-calculator` ✅ | BMI Calculator | 1 |
+| `bmr-calculator` ✅ | BMR Calculator | 1 |
+| `calorie-calculator` ✅ | Calorie Calculator | 1 |
+| `water-intake-calculator` ✅ | Water Intake Calculator | 1 |
+| `body-fat-percentage-calculator` ✅ | Body Fat Percentage Calculator | 2 |
+| `ideal-weight-calculator` ✅ | Ideal Weight Calculator | 2 |
+| `protein-intake-calculator` ✅ | Protein Intake Calculator | 2 |
+| `pregnancy-due-date-calculator` ✅ | Pregnancy Due Date Calculator | 2 |
+| `ovulation-calculator` ✅ | Ovulation Calculator | 2 |
+| `heart-rate-zones-calculator` ✅ | Heart Rate Zones Calculator | 2 |
+| `sleep-calculator` ✅ | Sleep Calculator | 2 |
+| `macro-calculator` ✅ | Macro Calculator | 2 |
+| `tdee-calculator` ✅ | TDEE Calculator | 2 |
+| `waist-to-hip-ratio-calculator` ✅ | Waist to Hip Ratio Calculator | 2 |
+| `running-pace-calculator` ✅ | Running Pace Calculator | 2 |
+| `one-rep-max-calculator` ✅ | One Rep Max Calculator | 2 |
+
+### 4.17 Students (`students`)
+
+| Slug | H1 | P |
+|---|---|---|
+| `cgpa-to-percentage-calculator` ✅ | CGPA to Percentage Calculator | 1 |
+| `grade-calculator` ✅ | Grade Calculator | 1 |
+| `percentage-to-cgpa-calculator` ✅ | Percentage to CGPA Calculator | 1 |
+| `final-exam-grade-calculator` ✅ | Final Exam Grade Calculator | 2 |
+| `semester-gpa-calculator` ✅ | Semester GPA Calculator | 2 |
+| `attendance-percentage-calculator` ✅ | Attendance Percentage Calculator | 2 |
+| `exam-study-planner` ✅ | Exam Study Planner | 2 |
+| `marks-percentage-calculator` ✅ | Marks Percentage Calculator | 2 |
+| `exam-score-calculator` ✅ | Exam Score Calculator | 2 |
+| `weighted-grade-calculator` ✅ | Weighted Grade Calculator | 2 |
+| `exam-percentile-calculator` ✅ | Exam Percentile Calculator | 2 |
+| `curved-grade-calculator` ✅ | Curved Grade Calculator | 2 |
+| `gpa-goal-calculator` ✅ | GPA Goal Calculator | 2 |
+| `exam-countdown-calculator` ✅ | Exam Countdown Calculator | 2 |
+| `ielts-band-calculator` ✅ | IELTS Band Calculator | 2 |
+
+### 4.18 Real estate (`real-estate`)
+
+| Slug | H1 | P |
+|---|---|---|
+| `rental-yield-calculator` ✅ | Rental Yield Calculator | 2 |
+| `price-per-square-foot-calculator` ✅ | Price per Square Foot Calculator | 2 |
+| `rent-vs-buy-calculator` ✅ | Rent vs Buy Calculator | 2 |
+| `home-affordability-calculator` ✅ | Home Affordability Calculator | 2 |
+| `property-appreciation-calculator` ✅ | Property Appreciation Calculator | 2 |
+| `stamp-duty-calculator` ✅ | Stamp Duty Calculator | 2 |
+| `cap-rate-calculator` ✅ | Cap Rate Calculator | 2 |
+| `cash-on-cash-return-calculator` ✅ | Cash on Cash Return Calculator | 2 |
+| `down-payment-calculator` ✅ | Down Payment Calculator | 2 |
+| `home-equity-calculator` ✅ | Home Equity Calculator | 2 |
+| `real-estate-commission-calculator` ✅ | Real Estate Commission Calculator | 2 |
+| `loan-to-value-calculator` ✅ | Loan to Value Calculator | 2 |
+
+### 4.19 Legal (`legal`)
+
+| Slug | H1 | P |
+|---|---|---|
+| `nda-generator` ✅ | NDA Generator | 2 |
+| `privacy-policy-generator` ✅ | Privacy Policy Generator | 2 |
+| `terms-and-conditions-generator` ✅ | Terms and Conditions Generator | 2 |
+| `rent-agreement-generator` ✅ | Rent Agreement Generator | 2 |
+| `freelance-contract-generator` ✅ | Freelance Contract Generator | 2 |
+| `legal-notice-generator` ✅ | Legal Notice Generator | 2 |
+| `power-of-attorney-generator` ✅ | Power of Attorney Generator | 2 |
+| `last-will-and-testament-generator` ✅ | Last Will and Testament Generator | 2 |
+| `affidavit-generator` ✅ | Affidavit Generator | 2 |
+| `partnership-agreement-generator` ✅ | Partnership Agreement Generator | 2 |
+| `llc-operating-agreement-generator` ✅ | LLC Operating Agreement Generator | 2 |
+| `cease-and-desist-letter-generator` ✅ | Cease and Desist Letter Generator | 2 |
+
 ## 5. Programmatic variants (long-tail pages from one component)
 
 These pages reuse one component with a preset. Each gets its own URL, title, H1, intro and FAQ, so they rank for the exact phrase. Store the presets in the registry, not in separate components. Each variant must have its own original intro text; do not ship identical pages with only the number changed.
@@ -533,4 +608,4 @@ Rule of thumb: add a variant only if people search that exact phrase and the pag
 
 ## 8. Counts
 
-393 tools: 369 earlier tools above plus 24 new tools in four new categories — Health (6), Students (6), Real Estate (6) and Legal (6) — alongside recategorized BMI, BMR, calorie, water intake, CGPA and grade calculators. To go further, deepen these categories in batches of about 25 tools.
+417 tools: 393 tools after phase 4 plus 24 new tools added in phase 5 — Health (6): sleep, macro, TDEE, waist-to-hip ratio, running pace and one-rep max calculators; Students (6): weighted grade, exam percentile, curved grade, GPA goal, exam countdown and IELTS band calculators; Real estate (6): cap rate, cash-on-cash return, down payment, home equity, commission and loan-to-value calculators; Legal (6): power of attorney, last will and testament, affidavit, partnership agreement, LLC operating agreement and cease and desist letter generators. To go further, deepen other categories in batches of about 25 tools.

@@ -897,3 +897,54 @@ test("phase 4 health, students, real estate and legal tools meet SEO requirement
     }
   }
 });
+
+test("phase 5 health, students, real estate and legal tools meet SEO requirements", () => {
+  const batchSlugs = new Set([
+    "sleep-calculator",
+    "macro-calculator",
+    "tdee-calculator",
+    "waist-to-hip-ratio-calculator",
+    "running-pace-calculator",
+    "one-rep-max-calculator",
+    "weighted-grade-calculator",
+    "exam-percentile-calculator",
+    "curved-grade-calculator",
+    "gpa-goal-calculator",
+    "exam-countdown-calculator",
+    "ielts-band-calculator",
+    "cap-rate-calculator",
+    "cash-on-cash-return-calculator",
+    "down-payment-calculator",
+    "home-equity-calculator",
+    "real-estate-commission-calculator",
+    "loan-to-value-calculator",
+    "power-of-attorney-generator",
+    "last-will-and-testament-generator",
+    "affidavit-generator",
+    "partnership-agreement-generator",
+    "llc-operating-agreement-generator",
+    "cease-and-desist-letter-generator",
+  ]);
+  const tools = TOOLS.filter((tool) => batchSlugs.has(tool.slug));
+  assert.equal(tools.length, 24);
+  for (const tool of tools) {
+    assert.ok(tool.seoTitle.length <= 60, `${tool.slug} seoTitle is too long`);
+    assert.ok(
+      tool.seoDescription.length >= 140 && tool.seoDescription.length <= 160,
+      `${tool.slug} seoDescription length is ${tool.seoDescription.length}`
+    );
+    assert.ok(tool.intro && tool.intro.length > 80, `${tool.slug} needs an intro`);
+    assert.ok(
+      tool.howTo && tool.howTo.length >= 3 && tool.howTo.length <= 5,
+      `${tool.slug} needs 3-5 how-to steps`
+    );
+    assert.ok(tool.faqs.length >= 3 && tool.faqs.length <= 5, `${tool.slug} needs 3-5 FAQs`);
+    assert.ok(
+      tool.related && tool.related.length >= 4 && tool.related.length <= 6,
+      `${tool.slug} needs 4-6 related links`
+    );
+    for (const related of tool.related) {
+      assert.ok(TOOLS.some((entry) => entry.slug === related), `${tool.slug} related slug missing: ${related}`);
+    }
+  }
+});
