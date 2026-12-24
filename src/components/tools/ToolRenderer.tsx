@@ -2,8 +2,20 @@
 
 import dynamic from "next/dynamic";
 import type { ComponentType } from "react";
+import type { ToolPreset } from "@/config/tools";
 
-export const TOOL_COMPONENTS: Record<string, ComponentType> = {
+export interface ToolComponentProps {
+  slug: string;
+  preset?: ToolPreset;
+}
+
+function lazyComponent(
+  loader: () => Promise<unknown>
+): ComponentType<ToolComponentProps> {
+  return dynamic(loader as () => Promise<ComponentType<ToolComponentProps>>);
+}
+
+export const TOOL_COMPONENTS: Record<string, ComponentType<ToolComponentProps>> = {
   "json-formatter": dynamic(() => import("@/components/tools/JsonFormatter").then((m) => m.JsonFormatter)),
   "json-validator": dynamic(() => import("@/components/tools/developer/TextTools").then((m) => m.JsonValidator)),
   "json-minifier": dynamic(() => import("@/components/tools/developer/TextTools").then((m) => m.JsonMinifier)),
@@ -51,7 +63,7 @@ export const TOOL_COMPONENTS: Record<string, ComponentType> = {
   "password-strength-checker": dynamic(() => import("@/components/tools/security/SecurityTools").then((m) => m.PasswordStrengthChecker)),
   "random-string-generator": dynamic(() => import("@/components/tools/security/SecurityTools").then((m) => m.RandomStringGenerator)),
   "random-number-generator": dynamic(() => import("@/components/tools/security/SecurityTools").then((m) => m.RandomNumberGenerator)),
-  "hash-generator": dynamic(() => import("@/components/tools/security/SecurityTools").then((m) => m.HashGenerator)),
+  "hash-generator": lazyComponent(() => import("@/components/tools/security/SecurityTools").then((m) => m.HashGenerator)),
   "md5-generator": dynamic(() => import("@/components/tools/security/SecurityTools").then((m) => m.Md5Generator)),
   "sha256-generator": dynamic(() => import("@/components/tools/security/SecurityTools").then((m) => m.Sha256Generator)),
   "file-hash-checker": dynamic(() => import("@/components/tools/security/SecurityTools").then((m) => m.FileHashChecker)),
@@ -80,14 +92,14 @@ export const TOOL_COMPONENTS: Record<string, ComponentType> = {
   "date-difference-calculator": dynamic(() => import("@/components/tools/utilities/CalculatorTools").then((m) => m.DateDifferenceCalculator)),
   "color-palette-generator": dynamic(() => import("@/components/tools/design/ColorTools").then((m) => m.ColorPaletteGenerator)),
   "color-contrast-checker": dynamic(() => import("@/components/tools/design/ColorTools").then((m) => m.ColorContrastChecker)),
-  "link-to-qr-generator": dynamic(() => import("@/components/tools/QrGenerator").then((m) => m.QrGenerator)),
+  "link-to-qr-generator": lazyComponent(() => import("@/components/tools/QrGenerator").then((m) => m.QrGenerator)),
   "image-converter": dynamic(() => import("@/components/tools/ImageConverter").then((m) => m.ImageConverter)),
   "png-to-jpg": dynamic(() => import("@/components/tools/image/FormatConverters").then((m) => m.PngToJpgConverter)),
   "jpg-to-png": dynamic(() => import("@/components/tools/image/FormatConverters").then((m) => m.JpgToPngConverter)),
   "webp-to-png": dynamic(() => import("@/components/tools/image/FormatConverters").then((m) => m.WebpToPngConverter)),
-  "image-compressor": dynamic(() => import("@/components/tools/image/ImageCompressor").then((m) => m.ImageCompressor)),
-  "image-resizer": dynamic(() => import("@/components/tools/image/ImageResizer").then((m) => m.ImageResizer)),
-  "image-cropper": dynamic(() => import("@/components/tools/image/ImageCropper").then((m) => m.ImageCropper)),
+  "image-compressor": lazyComponent(() => import("@/components/tools/image/ImageCompressor").then((m) => m.ImageCompressor)),
+  "image-resizer": lazyComponent(() => import("@/components/tools/image/ImageResizer").then((m) => m.ImageResizer)),
+  "image-cropper": lazyComponent(() => import("@/components/tools/image/ImageCropper").then((m) => m.ImageCropper)),
   "rotate-flip-image": dynamic(() => import("@/components/tools/image/RotateFlipImage").then((m) => m.RotateFlipImage)),
   "favicon-generator": dynamic(() => import("@/components/tools/image/FaviconGenerator").then((m) => m.FaviconGenerator)),
   "image-to-base64": dynamic(() => import("@/components/tools/image/ImageToBase64").then((m) => m.ImageToBase64)),
@@ -336,8 +348,15 @@ export const TOOL_COMPONENTS: Record<string, ComponentType> = {
   "wav-to-mp3": dynamic(() => import("@/components/tools/media/FfmpegMediaTools").then((m) => m.WavToMp3)),
 };
 
-export function ToolRenderer({ slug }: { slug: string }) {
-  const ToolComponent = TOOL_COMPONENTS[slug];
+export function ToolRenderer({
+  slug,
+  preset,
+}: {
+  slug: string;
+  preset?: ToolPreset;
+}) {
+  const componentKey = preset?.template ?? slug;
+  const ToolComponent = TOOL_COMPONENTS[componentKey];
   if (!ToolComponent) return null;
-  return <ToolComponent />;
+  return <ToolComponent key={slug} slug={slug} preset={preset} />;
 }

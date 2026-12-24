@@ -4,6 +4,8 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { PDFDocument } from "@cantoo/pdf-lib";
 import { Upload, Download, FileArchive, Info, RefreshCw } from "lucide-react";
 import { consumePendingFiles } from "@/lib/pendingInputStore";
+import { compressPdfToTarget } from "@/lib/pdfTarget";
+import type { ToolComponentProps } from "@/components/tools/ToolRenderer";
 
 interface PdfQueueItem {
   id: string;
@@ -12,6 +14,7 @@ interface PdfQueueItem {
   bytes?: Uint8Array;
   pageCount?: number;
   outputSize?: number;
+  targetMet?: boolean;
   error?: string;
 }
 
@@ -21,11 +24,24 @@ function formatBytes(bytes: number): string {
   return `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
 }
 
-export function PdfCompressor() {
+export function PdfCompressor({
+  slug = "compress-pdf",
+  preset,
+}: Partial<ToolComponentProps> = {}) {
   const [queue, setQueue] = useState<PdfQueueItem[]>([]);
   const [stripMetadata, setStripMetadata] = useState(true);
   const [useObjectStreams, setUseObjectStreams] = useState(true);
   const fileInputRef = useRef<HTMLInputElement>(null);
+  const targetKb =
+    preset?.kind === "pdf-compress" ? preset.targetKb : undefined;
+  const targetLabel =
+    targetKb && targetKb >= 1024 && targetKb % 1024 === 0
+      ? `${targetKb / 1024} MB`
+      : `${targetKb} KB`;
+  const targetSlug =
+    targetKb && targetKb >= 1024 && targetKb % 1024 === 0
+      ? `${targetKb / 1024}mb`
+      : `${targetKb}kb`;
 
   const enqueuePdfs = useCallback(
     async (files: File[]) => {
@@ -45,6 +61,28 @@ export function PdfCompressor() {
         );
         try {
           const buffer = await item.file.arrayBuffer();
+
+          if (targetKb) {
+            const result = await compressPdfToTarget(new Uint8Array(buffer), {
+              targetKb,
+            });
+            setQueue((prev) =>
+              prev.map((q) =>
+                q.id === item.id
+                  ? {
+                      ...q,
+                      status: "done",
+                      bytes: result.bytes,
+                      pageCount: result.pageCount,
+                      outputSize: result.outputSize,
+                      targetMet: result.targetMet,
+                    }
+                  : q
+              )
+            );
+            continue;
+          }
+
           const pdfDoc = await PDFDocument.load(buffer, {
             ignoreEncryption: false,
           });
@@ -86,12 +124,12 @@ export function PdfCompressor() {
         }
       }
     },
-    [stripMetadata, useObjectStreams]
+    [stripMetadata, useObjectStreams, targetKb]
   );
 
   useEffect(() => {
     const loadPending = () => {
-      const pending = consumePendingFiles("compress-pdf");
+      const pending = consumePendingFiles(slug);
       if (pending.length) {
         queueMicrotask(() => {
           void enqueuePdfs(pending);
@@ -101,7 +139,7 @@ export function PdfCompressor() {
     loadPending();
     window.addEventListener("onedrop:pending-input", loadPending);
     return () => window.removeEventListener("onedrop:pending-input", loadPending);
-  }, [enqueuePdfs]);
+  }, [enqueuePdfs, slug]);
 
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const files = e.target.files ? Array.from(e.target.files) : [];
@@ -119,7 +157,9 @@ export function PdfCompressor() {
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
-    a.download = item.file.name.replace(/\.pdf$/i, "") + "-compressed.pdf";
+    a.download =
+      item.file.name.replace(/\.pdf$/i, "") +
+      (targetKb ? `-under-${targetSlug}.pdf` : "-compressed.pdf");
     a.click();
     URL.revokeObjectURL(url);
   };
@@ -156,26 +196,39 @@ export function PdfCompressor() {
         )}
       </div>
 
-      <div className="flex flex-wrap gap-4">
-        <label className="flex items-center gap-2 text-xs text-[var(--text-secondary)]">
-          <input
-            type="checkbox"
-            checked={useObjectStreams}
-            onChange={(e) => setUseObjectStreams(e.target.checked)}
-            className="accent-[var(--accent-primary)]"
+      {targetKb ? (
+        <div className="flex items-start gap-2 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card)] px-3.5 py-2.5 text-xs text-[var(--text-secondary)]">
+          <Info
+            className="mt-0.5 h-4 w-4 shrink-0 text-[var(--accent-primary)]"
+            aria-hidden="true"
           />
-          <span>Pack object streams</span>
-        </label>
-        <label className="flex items-center gap-2 text-xs text-[var(--text-secondary)]">
-          <input
-            type="checkbox"
-            checked={stripMetadata}
-            onChange={(e) => setStripMetadata(e.target.checked)}
-            className="accent-[var(--accent-primary)]"
-          />
-          <span>Strip document metadata</span>
-        </label>
-      </div>
+          <span>
+            Target size: under {targetLabel}. Pages are rendered and re-encoded
+            locally to reach the cap, so vector text becomes an image.
+          </span>
+        </div>
+      ) : (
+        <div className="flex flex-wrap gap-4">
+          <label className="flex items-center gap-2 text-xs text-[var(--text-secondary)]">
+            <input
+              type="checkbox"
+              checked={useObjectStreams}
+              onChange={(e) => setUseObjectStreams(e.target.checked)}
+              className="accent-[var(--accent-primary)]"
+            />
+            <span>Pack object streams</span>
+          </label>
+          <label className="flex items-center gap-2 text-xs text-[var(--text-secondary)]">
+            <input
+              type="checkbox"
+              checked={stripMetadata}
+              onChange={(e) => setStripMetadata(e.target.checked)}
+              className="accent-[var(--accent-primary)]"
+            />
+            <span>Strip document metadata</span>
+          </label>
+        </div>
+      )}
 
       {queue.length === 0 ? (
         <div className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-[var(--border-strong)] bg-[var(--bg-canvas)] py-12 text-center">
@@ -242,7 +295,11 @@ export function PdfCompressor() {
                       aria-hidden="true"
                     />
                     <span>
-                      {item.outputSize >= item.file.size
+                      {targetKb
+                        ? item.targetMet
+                          ? `Compressed to ${formatBytes(item.outputSize)}, within the ${targetLabel} target.`
+                          : `Smallest result is ${formatBytes(item.outputSize)}; the ${targetLabel} target could not be reached without making pages unreadable.`
+                        : item.outputSize >= item.file.size
                         ? `No size reduction (${formatBytes(item.file.size)} → ${formatBytes(item.outputSize)}). This PDF is already compact or dominated by embedded raster images/fonts.`
                         : `Saved ${formatBytes(item.file.size - item.outputSize)} (${delta}%) locally via object-stream packing${stripMetadata ? " and metadata stripping" : ""}.`}
                     </span>

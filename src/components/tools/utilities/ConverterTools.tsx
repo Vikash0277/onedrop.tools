@@ -16,6 +16,7 @@ import {
 } from "@/lib/engines/converters";
 import { convertColor } from "@/lib/engines/colorTools";
 import { ResultActions } from "@/components/tools/developer/ResultActions";
+import type { ToolComponentProps } from "@/components/tools/ToolRenderer";
 
 const labelClass = "block text-xs font-medium text-[var(--text-secondary)]";
 const inputClass =
@@ -43,11 +44,24 @@ function ErrorAlert({ message }: { message: string }) {
   );
 }
 
-function UnitConverterTool({ defaultCategory }: { defaultCategory?: UnitCategory }) {
-  const [category, setCategory] = useState<UnitCategory>(defaultCategory ?? "length");
+function UnitConverterTool({
+  defaultCategory,
+  defaultFrom,
+  defaultTo,
+}: {
+  defaultCategory?: UnitCategory;
+  defaultFrom?: string;
+  defaultTo?: string;
+}) {
+  const initialCategory = defaultCategory ?? "length";
+  const [category, setCategory] = useState<UnitCategory>(initialCategory);
   const [value, setValue] = useState("");
-  const [fromUnit, setFromUnit] = useState(CATEGORY_DEFAULTS[defaultCategory ?? "length"].from);
-  const [toUnit, setToUnit] = useState(CATEGORY_DEFAULTS[defaultCategory ?? "length"].to);
+  const [fromUnit, setFromUnit] = useState(
+    defaultFrom ?? CATEGORY_DEFAULTS[initialCategory].from
+  );
+  const [toUnit, setToUnit] = useState(
+    defaultTo ?? CATEGORY_DEFAULTS[initialCategory].to
+  );
 
   const categoryMeta = UNIT_CATEGORIES[category];
 
@@ -179,8 +193,17 @@ function UnitConverterTool({ defaultCategory }: { defaultCategory?: UnitCategory
   );
 }
 
-export function UnitConverter() {
-  return <UnitConverterTool />;
+export function UnitConverter({
+  preset,
+}: Partial<ToolComponentProps> = {}) {
+  const unitPreset = preset?.kind === "unit" ? preset : null;
+  return (
+    <UnitConverterTool
+      defaultCategory={unitPreset?.category}
+      defaultFrom={unitPreset?.from}
+      defaultTo={unitPreset?.to}
+    />
+  );
 }
 export function LengthConverter() {
   return <UnitConverterTool defaultCategory="length" />;

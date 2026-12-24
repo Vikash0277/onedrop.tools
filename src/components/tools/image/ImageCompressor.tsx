@@ -11,8 +11,10 @@ import {
 } from "@/lib/image";
 import {
   imageCompressEngine,
+  resolveOutputMime,
   type ImageCompressFormat,
 } from "@/lib/engines/image";
+import { compressImageToTarget } from "@/lib/imageTarget";
 import { EngineError } from "@/lib/engines/runtime";
 import { usePendingInput } from "@/hooks/usePendingInput";
 import { ImageDropzone } from "@/components/tools/image/ImageDropzone";
@@ -39,6 +41,7 @@ interface ImageCompressorProps {
   title?: string;
   hint?: string;
   initialQuality?: number;
+  targetKb?: number;
 }
 
 export function ImageCompressor({
@@ -49,6 +52,7 @@ export function ImageCompressor({
   title = "Drop images to compress",
   hint = "PNG · JPG · WebP · batch supported · nothing uploaded",
   initialQuality = 0.7,
+  targetKb,
 }: ImageCompressorProps = {}) {
   const [queue, setQueue] = useState<QueueItem[]>([]);
   const [quality, setQuality] = useState(initialQuality);
@@ -92,16 +96,43 @@ export function ImageCompressor({
         );
 
         try {
-          const result = await imageCompressEngine.run(
-            { files: [item.file] },
-            options,
-            { signal: new AbortController().signal }
-          );
-          const output = result.outputs[0];
-          const blob = output?.blob;
-          const data = output?.data;
-          if (!blob || !data) {
-            throw new Error("Compression returned no output.");
+          let blob: Blob;
+          let data: {
+            outputMime: ImageMime;
+            width: number;
+            height: number;
+          };
+
+          if (targetKb) {
+            const outputMime = resolveOutputMime(item.file, format);
+            const targetResult = await compressImageToTarget(item.file, {
+              targetKb,
+              mime: outputMime,
+              background,
+              maxWidth: Number.isFinite(maxWidthValue)
+                ? maxWidthValue
+                : undefined,
+            });
+            blob = targetResult.blob;
+            data = {
+              outputMime,
+              width: targetResult.width,
+              height: targetResult.height,
+            };
+          } else {
+            const result = await imageCompressEngine.run(
+              { files: [item.file] },
+              options,
+              { signal: new AbortController().signal }
+            );
+            const output = result.outputs[0];
+            const blobFromEngine = output?.blob;
+            const dataFromEngine = output?.data;
+            if (!blobFromEngine || !dataFromEngine) {
+              throw new Error("Compression returned no output.");
+            }
+            blob = blobFromEngine;
+            data = dataFromEngine;
           }
 
           const outputMime = data.outputMime;
@@ -147,7 +178,7 @@ export function ImageCompressor({
         }
       }
     },
-    [background, format, maxWidth, quality, revokeOutputs]
+    [background, format, maxWidth, quality, revokeOutputs, targetKb]
   );
 
   usePendingInput(pendingKey, (files) => {
@@ -178,6 +209,16 @@ export function ImageCompressor({
         hint={hint}
         compact={queue.length > 0}
       />
+
+      {targetKb && (
+        <div className="flex items-center gap-2 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card)] px-3.5 py-2.5 text-xs text-[var(--text-secondary)]">
+          <Gauge className="h-4 w-4 text-[var(--accent-primary)]" aria-hidden="true" />
+          <span>
+            Target: {targetKb} KB or smaller. Dimensions and quality step down
+            automatically until the file fits.
+          </span>
+        </div>
+      )}
 
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <div>

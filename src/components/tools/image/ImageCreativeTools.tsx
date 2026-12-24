@@ -19,8 +19,10 @@ import {
   processImageFile,
 } from "@/lib/image";
 import { hasExifOrXmpMetadata } from "@/lib/exif";
+import { encodeCanvasUnderKb } from "@/lib/imageTarget";
 import { usePendingInput } from "@/hooks/usePendingInput";
 import { ImageDropzone } from "@/components/tools/image/ImageDropzone";
+import type { ToolComponentProps } from "@/components/tools/ToolRenderer";
 
 const labelClass = "block text-xs font-medium text-[var(--text-secondary)]";
 const inputClass =
@@ -242,27 +244,74 @@ export function SvgToPng() {
 /* Passport Photo Maker                                                */
 /* ------------------------------------------------------------------ */
 
-const PHOTO_PRESETS = [
+interface PhotoPreset {
+  id: "in" | "us" | "uk" | "cn" | "aadhaar" | "pan" | "signature";
+  label: string;
+  widthMm?: number;
+  heightMm?: number;
+  widthPx?: number;
+  heightPx?: number;
+  maxKb?: number;
+  fit?: "cover" | "contain";
+}
+
+const PHOTO_PRESETS: PhotoPreset[] = [
   { id: "in", label: "India / Schengen 35×45 mm", widthMm: 35, heightMm: 45 },
   { id: "us", label: "US / Canada 2×2 in (51×51 mm)", widthMm: 51, heightMm: 51 },
   { id: "uk", label: "UK / Australia 35×45 mm", widthMm: 35, heightMm: 45 },
   { id: "cn", label: "China 33×48 mm", widthMm: 33, heightMm: 48 },
-] as const;
+  {
+    id: "aadhaar",
+    label: "Aadhaar photo 200×230 px (max 50 KB)",
+    widthPx: 200,
+    heightPx: 230,
+    maxKb: 50,
+  },
+  {
+    id: "pan",
+    label: "PAN card photo 213×213 px (max 30 KB)",
+    widthPx: 213,
+    heightPx: 213,
+    maxKb: 30,
+  },
+  {
+    id: "signature",
+    label: "Form signature 140×60 px (max 20 KB)",
+    widthPx: 140,
+    heightPx: 60,
+    maxKb: 20,
+    fit: "contain",
+  },
+];
 
-export function PassportPhotoMaker() {
+export function PassportPhotoMaker({
+  slug = "passport-photo-maker",
+  preset,
+}: Partial<ToolComponentProps> = {}) {
+  const lockedPreset = preset?.kind === "photo-size" ? preset : null;
   const [source, setSource] = useState<LoadedImage | null>(null);
   const [file, setFile] = useState<File | null>(null);
-  const [presetId, setPresetId] = useState<(typeof PHOTO_PRESETS)[number]["id"]>("in");
+  const [presetId, setPresetId] = useState<PhotoPreset["id"]>(
+    lockedPreset?.presetId ?? "in"
+  );
   const [zoom, setZoom] = useState(1);
   const [offsetY, setOffsetY] = useState(0);
   const [format, setFormat] = useState<"png" | "jpg">("jpg");
   const [error, setError] = useState<string | null>(null);
+  const [downloadNote, setDownloadNote] = useState<string | null>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
-  const preset = PHOTO_PRESETS.find((item) => item.id === presetId) ?? PHOTO_PRESETS[0];
+  const photoPreset =
+    PHOTO_PRESETS.find((item) => item.id === presetId) ?? PHOTO_PRESETS[0];
   const dpi = 300;
-  const outWidth = Math.round((preset.widthMm / 25.4) * dpi);
-  const outHeight = Math.round((preset.heightMm / 25.4) * dpi);
+  const hasPixelSize = Boolean(photoPreset.widthPx && photoPreset.heightPx);
+  const outWidth = hasPixelSize
+    ? photoPreset.widthPx ?? 1
+    : Math.round(((photoPreset.widthMm ?? 35) / 25.4) * dpi);
+  const outHeight = hasPixelSize
+    ? photoPreset.heightPx ?? 1
+    : Math.round(((photoPreset.heightMm ?? 45) / 25.4) * dpi);
+  const maxKb = lockedPreset?.maxKb ?? photoPreset.maxKb;
 
   useEffect(
     () => () => {
@@ -291,7 +340,7 @@ export function PassportPhotoMaker() {
     }
   }, []);
 
-  usePendingInput("passport-photo-maker", (files) => {
+  usePendingInput(slug, (files) => {
     void acceptFile(files);
   });
 
@@ -307,8 +356,9 @@ export function PassportPhotoMaker() {
     }
     ctx.fillStyle = "#ffffff";
     ctx.fillRect(0, 0, outWidth, outHeight);
+    const fit = photoPreset.fit === "contain" ? Math.min : Math.max;
     const scale =
-      Math.max(outWidth / source.width, outHeight / source.height) * zoom;
+      fit(outWidth / source.width, outHeight / source.height) * zoom;
     const drawWidth = source.width * scale;
     const drawHeight = source.height * scale;
     const dx = (outWidth - drawWidth) / 2;
@@ -316,24 +366,42 @@ export function PassportPhotoMaker() {
     ctx.imageSmoothingEnabled = true;
     ctx.imageSmoothingQuality = "high";
     ctx.drawImage(source.image, dx, dy, drawWidth, drawHeight);
-  }, [offsetY, outHeight, outWidth, source, zoom]);
+  }, [offsetY, outHeight, outWidth, photoPreset.fit, source, zoom]);
 
-  const download = () => {
+  const download = async () => {
     const canvas = canvasRef.current;
     if (!canvas || !file) return;
-    const mime = format === "png" ? "image/png" : "image/jpeg";
-    canvas.toBlob(
-      (blob) => {
-        if (!blob) {
-          setError("Could not encode the passport photo.");
-          return;
-        }
-        const base = file.name.replace(/\.[^.]+$/, "") || "passport-photo";
-        downloadBlob(blob, `${base}-${preset.widthMm}x${preset.heightMm}mm.${format}`);
-      },
-      mime,
-      format === "jpg" ? 0.95 : undefined
-    );
+    try {
+      setError(null);
+      setDownloadNote(null);
+      const mime = format === "png" ? "image/png" : "image/jpeg";
+      const blob = maxKb
+        ? await encodeCanvasUnderKb(canvas, mime, maxKb)
+        : await new Promise<Blob>((resolve, reject) => {
+            canvas.toBlob(
+              (result) => {
+                if (result) resolve(result);
+                else reject(new Error("Could not encode the photo."));
+              },
+              mime,
+              format === "jpg" ? 0.95 : undefined
+            );
+          });
+      const base = file.name.replace(/\.[^.]+$/, "") || "photo";
+      const suffix = hasPixelSize
+        ? `${outWidth}x${outHeight}px`
+        : `${photoPreset.widthMm}x${photoPreset.heightMm}mm`;
+      downloadBlob(blob, `${base}-${suffix}.${format}`);
+      setDownloadNote(
+        `Downloaded ${outWidth}×${outHeight}px · ${formatBytes(blob.size)}${
+          maxKb ? ` (limit ${maxKb} KB)` : ""
+        }`
+      );
+    } catch (err) {
+      setError(
+        err instanceof Error ? err.message : "Could not encode the photo."
+      );
+    }
   };
 
   const reset = () => {
@@ -342,6 +410,7 @@ export function PassportPhotoMaker() {
     setFile(null);
     setZoom(1);
     setOffsetY(0);
+    setDownloadNote(null);
     setError(null);
   };
 
@@ -361,25 +430,34 @@ export function PassportPhotoMaker() {
           <div className="space-y-4">
             <div className="grid gap-4 sm:grid-cols-2">
               <div>
-                <label htmlFor="passport-preset" className={labelClass}>
-                  Photo size
-                </label>
-                <select
-                  id="passport-preset"
-                  value={presetId}
-                  onChange={(event) =>
-                    setPresetId(
-                      event.target.value as (typeof PHOTO_PRESETS)[number]["id"]
-                    )
-                  }
-                  className={selectClass}
-                >
-                  {PHOTO_PRESETS.map((item) => (
-                    <option key={item.id} value={item.id}>
-                      {item.label}
-                    </option>
-                  ))}
-                </select>
+                {lockedPreset ? (
+                  <>
+                    <span className={labelClass}>Preset size</span>
+                    <p className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-3 py-2 text-sm text-[var(--text-primary)]">
+                      {photoPreset.label}
+                    </p>
+                  </>
+                ) : (
+                  <>
+                    <label htmlFor="passport-preset" className={labelClass}>
+                      Photo size
+                    </label>
+                    <select
+                      id="passport-preset"
+                      value={presetId}
+                      onChange={(event) =>
+                        setPresetId(event.target.value as PhotoPreset["id"])
+                      }
+                      className={selectClass}
+                    >
+                      {PHOTO_PRESETS.map((item) => (
+                        <option key={item.id} value={item.id}>
+                          {item.label}
+                        </option>
+                      ))}
+                    </select>
+                  </>
+                )}
               </div>
               <div>
                 <label htmlFor="passport-format" className={labelClass}>
@@ -430,10 +508,21 @@ export function PassportPhotoMaker() {
               </div>
             </div>
 
+            {downloadNote && (
+              <p className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card)] px-3 py-2 text-xs text-[var(--text-secondary)]">
+                {downloadNote}
+              </p>
+            )}
+
             <div className="flex flex-wrap gap-2">
-              <button type="button" onClick={download} className={primaryButton}>
+              <button type="button" onClick={() => void download()} className={primaryButton}>
                 <Download className="h-3.5 w-3.5" aria-hidden="true" />
-                Download {preset.widthMm}×{preset.heightMm} mm photo
+                Download{" "}
+                {hasPixelSize
+                  ? `${outWidth}×${outHeight} px`
+                  : `${photoPreset.widthMm}×${photoPreset.heightMm} mm`}{" "}
+                photo
+                {maxKb ? ` (≤${maxKb} KB)` : ""}
               </button>
               <button type="button" onClick={reset} className={secondaryButton}>
                 <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
@@ -451,7 +540,8 @@ export function PassportPhotoMaker() {
               />
             </div>
             <p className="text-center font-mono text-[11px] text-[var(--text-muted)]">
-              {outWidth}×{outHeight} px · {dpi} DPI · {formatBytes(file.size)} in
+              {outWidth}×{outHeight} px · {hasPixelSize ? "exact pixels" : `${dpi} DPI`}
+              {maxKb ? ` · target ≤${maxKb} KB` : ""} · {formatBytes(file.size)} in
             </p>
           </div>
         </div>

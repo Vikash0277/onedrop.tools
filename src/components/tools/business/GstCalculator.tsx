@@ -8,10 +8,15 @@ import {
   formatIndianCurrency,
   numberToIndianWords,
 } from "@/lib/indianGst";
+import type { ToolComponentProps } from "@/components/tools/ToolRenderer";
 
-export function GstCalculator() {
+export function GstCalculator({
+  preset,
+}: Partial<ToolComponentProps> = {}) {
   const [amountInput, setAmountInput] = useState("");
-  const [rate, setRate] = useState<number>(18);
+  const [rate, setRate] = useState<number>(
+    preset?.kind === "gst" ? preset.rate : 18
+  );
   const [mode, setMode] = useState<"exclusive" | "inclusive">("exclusive");
   const [supplyType, setSupplyType] = useState<"intra" | "inter">("intra");
   const [copied, setCopied] = useState(false);

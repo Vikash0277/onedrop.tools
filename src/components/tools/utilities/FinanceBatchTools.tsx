@@ -20,6 +20,7 @@ import {
 } from "@/lib/engines/finance";
 import { cgpaToPercentage } from "@/lib/engines/mathTools";
 import { ResultActions } from "@/components/tools/developer/ResultActions";
+import type { ToolComponentProps } from "@/components/tools/ToolRenderer";
 
 const labelClass = "block text-xs font-medium text-[var(--text-secondary)]";
 const inputClass =
@@ -116,11 +117,18 @@ function useOutcome<T>(compute: () => T | null): Outcome<T> {
 /* EMI Calculator                                                      */
 /* ------------------------------------------------------------------ */
 
-export function EmiCalculator() {
-  const [principal, setPrincipal] = useState("");
-  const [rate, setRate] = useState("");
-  const [tenure, setTenure] = useState("");
-  const [unit, setUnit] = useState<"months" | "years">("months");
+export function EmiCalculator({
+  preset,
+}: Partial<ToolComponentProps> = {}) {
+  const emiPreset = preset?.kind === "emi" ? preset : null;
+  const initialPrincipal = emiPreset?.principal ?? "";
+  const initialRate = emiPreset?.rate ?? "";
+  const initialTenure = emiPreset?.tenure ?? "";
+  const initialUnit = emiPreset?.unit ?? "months";
+  const [principal, setPrincipal] = useState(initialPrincipal);
+  const [rate, setRate] = useState(initialRate);
+  const [tenure, setTenure] = useState(initialTenure);
+  const [unit, setUnit] = useState<"months" | "years">(initialUnit);
 
   const outcome = useOutcome(() => {
     if (!principal.trim() || !rate.trim() || !tenure.trim()) return null;
@@ -142,10 +150,10 @@ export function EmiCalculator() {
     : "";
 
   const reset = () => {
-    setPrincipal("");
-    setRate("");
-    setTenure("");
-    setUnit("months");
+    setPrincipal(initialPrincipal);
+    setRate(initialRate);
+    setTenure(initialTenure);
+    setUnit(initialUnit);
   };
 
   return (
@@ -426,10 +434,16 @@ export function LoanCalculator() {
 /* SIP Calculator                                                      */
 /* ------------------------------------------------------------------ */
 
-export function SipCalculator() {
-  const [monthly, setMonthly] = useState("");
-  const [rate, setRate] = useState("");
-  const [years, setYears] = useState("");
+export function SipCalculator({
+  preset,
+}: Partial<ToolComponentProps> = {}) {
+  const sipPreset = preset?.kind === "sip" ? preset : null;
+  const initialMonthly = sipPreset?.monthly ?? "";
+  const initialRate = sipPreset?.rate ?? "";
+  const initialYears = sipPreset?.years ?? "";
+  const [monthly, setMonthly] = useState(initialMonthly);
+  const [rate, setRate] = useState(initialRate);
+  const [years, setYears] = useState(initialYears);
 
   const outcome = useOutcome(() => {
     if (!monthly.trim() || !rate.trim() || !years.trim()) return null;
@@ -450,9 +464,9 @@ export function SipCalculator() {
     : "";
 
   const reset = () => {
-    setMonthly("");
-    setRate("");
-    setYears("");
+    setMonthly(initialMonthly);
+    setRate(initialRate);
+    setYears(initialYears);
   };
 
   return (

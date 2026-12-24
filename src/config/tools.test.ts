@@ -777,3 +777,72 @@ test("phase 3 batch 2 ffmpeg media tools meet SEO requirements", () => {
     }
   }
 });
+
+test("programmatic variant tools meet SEO and preset requirements", () => {
+  const variantSlugs = new Set([
+    "compress-pdf-to-50kb",
+    "compress-pdf-to-100kb",
+    "compress-pdf-to-200kb",
+    "compress-pdf-to-300kb",
+    "compress-pdf-to-500kb",
+    "compress-pdf-to-1mb",
+    "compress-pdf-to-2mb",
+    "resize-image-to-20kb",
+    "resize-image-to-30kb",
+    "resize-image-to-50kb",
+    "resize-image-to-100kb",
+    "resize-image-to-200kb",
+    "resize-image-to-500kb",
+    "compress-jpg-to-100kb",
+    "compress-png-to-100kb",
+    "passport-size-photo-maker",
+    "resize-photo-for-aadhaar",
+    "resize-photo-for-pan-card",
+    "resize-signature-for-form",
+    "kg-to-lbs",
+    "lbs-to-kg",
+    "cm-to-inches",
+    "inches-to-cm",
+    "feet-to-cm",
+    "celsius-to-fahrenheit",
+    "fahrenheit-to-celsius",
+    "km-to-miles",
+    "miles-to-km",
+    "mb-to-gb",
+    "gb-to-mb",
+    "liters-to-gallons",
+    "gst-calculator-5-percent",
+    "gst-calculator-12-percent",
+    "gst-calculator-18-percent",
+    "gst-calculator-28-percent",
+    "home-loan-emi-calculator",
+    "car-loan-emi-calculator",
+    "personal-loan-emi-calculator",
+    "sip-calculator-for-1000-per-month",
+  ]);
+  const tools = TOOLS.filter((tool) => variantSlugs.has(tool.slug));
+  assert.equal(tools.length, variantSlugs.size);
+  for (const tool of tools) {
+    assert.ok(`${tool.seoTitle} | tooldrop`.length <= 60, `${tool.slug} seoTitle is too long`);
+    assert.ok(
+      tool.seoDescription.length >= 140 && tool.seoDescription.length <= 160,
+      `${tool.slug} seoDescription length is ${tool.seoDescription.length}`
+    );
+    assert.ok(tool.intro && tool.intro.length > 80, `${tool.slug} needs an intro`);
+    assert.ok(
+      tool.howTo && tool.howTo.length >= 3 && tool.howTo.length <= 5,
+      `${tool.slug} needs 3-5 how-to steps`
+    );
+    assert.ok(tool.faqs.length >= 3 && tool.faqs.length <= 5, `${tool.slug} needs 3-5 FAQs`);
+    assert.ok(
+      tool.related && tool.related.length >= 4 && tool.related.length <= 6,
+      `${tool.slug} needs 4-6 related links`
+    );
+    assert.ok(tool.preset, `${tool.slug} needs a preset`);
+    const template = tool.preset?.template;
+    assert.ok(
+      template && TOOLS.some((entry) => entry.slug === template),
+      `${tool.slug} preset template missing: ${template}`
+    );
+  }
+});

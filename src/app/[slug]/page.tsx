@@ -118,7 +118,7 @@ export default async function RootToolPage({
         }}
       />
       <ToolLayout tool={tool}>
-        <ToolRenderer slug={tool.slug} />
+        <ToolRenderer slug={tool.slug} preset={tool.preset} />
       </ToolLayout>
     </>
   );

@@ -24,11 +24,14 @@ import { ImageDropzone } from "@/components/tools/image/ImageDropzone";
 import { ImageResizer } from "@/components/tools/image/ImageResizer";
 import { ImageCropper } from "@/components/tools/image/ImageCropper";
 import { ImageCompressor } from "@/components/tools/image/ImageCompressor";
+import type { ToolComponentProps } from "@/components/tools/ToolRenderer";
 
-export function CompressImage() {
+export function CompressImage({
+  slug = "compress-image",
+}: Partial<ToolComponentProps> = {}) {
   return (
     <ImageCompressor
-      pendingKey="compress-image"
+      pendingKey={slug}
       defaultFormat="image/webp"
       formats={["image/webp", "auto", "image/jpeg", "image/png"]}
       title="Drop images to compress"
@@ -37,36 +40,61 @@ export function CompressImage() {
   );
 }
 
-export function CompressJpg() {
+export function CompressJpg({
+  slug = "compress-jpg",
+  preset,
+}: Partial<ToolComponentProps> = {}) {
+  const targetKb =
+    preset?.kind === "image-compress" ? preset.targetKb : undefined;
   return (
     <ImageCompressor
-      pendingKey="compress-jpg"
+      pendingKey={slug}
       defaultFormat="image/jpeg"
       formats={["image/jpeg"]}
       accept="image/jpeg,.jpg,.jpeg"
-      title="Drop JPG photos to compress"
+      title={
+        targetKb
+          ? `Drop JPG photos to compress under ${targetKb} KB`
+          : "Drop JPG photos to compress"
+      }
       hint="JPG / JPEG in · JPG out · quality controlled"
       initialQuality={0.8}
+      targetKb={targetKb}
     />
   );
 }
 
-export function CompressPng() {
+export function CompressPng({
+  slug = "compress-png",
+  preset,
+}: Partial<ToolComponentProps> = {}) {
+  const targetKb =
+    preset?.kind === "image-compress" ? preset.targetKb : undefined;
   return (
     <ImageCompressor
-      pendingKey="compress-png"
+      pendingKey={slug}
       defaultFormat="image/png"
       formats={["image/png"]}
       accept="image/png,.png"
-      title="Drop PNG images to compress"
+      title={
+        targetKb
+          ? `Drop PNG images to compress under ${targetKb} KB`
+          : "Drop PNG images to compress"
+      }
       hint="PNG in · PNG out · transparency preserved"
       initialQuality={0.85}
+      targetKb={targetKb}
     />
   );
 }
 
-export function ResizeImageTool() {
-  return <ImageResizer pendingKey="resize-image" />;
+export function ResizeImageTool({
+  slug = "resize-image",
+  preset,
+}: Partial<ToolComponentProps> = {}) {
+  const targetKb =
+    preset?.kind === "image-resize" ? preset.targetKb : undefined;
+  return <ImageResizer pendingKey={slug} targetKb={targetKb} />;
 }
 
 export function CropImageTool() {

@@ -533,4 +533,4 @@ Rule of thumb: add a variant only if people search that exact phrase and the pag
 
 ## 8. Counts
 
-About 330 base tools above, plus about 60 programmatic variants (section 5), for about 390 pages without 390 components. To go further, add new categories here first (for example health, students, real estate, legal templates), then build.
+369 tools: 330 base tools above plus 39 programmatic variants from section 5 (the remaining listed variant, `sq-ft-to-sq-m`, already exists as a base tool). To go further, add new categories here first (for example health, students, real estate, legal templates), then build.

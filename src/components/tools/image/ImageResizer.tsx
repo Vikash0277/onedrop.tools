@@ -14,17 +14,23 @@ import {
   processImageFile,
 } from "@/lib/image";
 import { usePendingInput } from "@/hooks/usePendingInput";
+import { compressImageToTarget } from "@/lib/imageTarget";
 import { ImageDropzone } from "@/components/tools/image/ImageDropzone";
 
 const PERCENT_PRESETS = [25, 50, 75, 100];
 
-export function ImageResizer({ pendingKey = "image-resizer" }: { pendingKey?: string } = {}) {
+export function ImageResizer({
+  pendingKey = "image-resizer",
+  targetKb,
+}: { pendingKey?: string; targetKb?: number } = {}) {
   const [source, setSource] = useState<LoadedImage | null>(null);
   const [file, setFile] = useState<File | null>(null);
   const [widthInput, setWidthInput] = useState("");
   const [heightInput, setHeightInput] = useState("");
   const [lockAspect, setLockAspect] = useState(true);
-  const [format, setFormat] = useState<ImageMime>("image/png");
+  const [format, setFormat] = useState<ImageMime>(
+    targetKb ? "image/jpeg" : "image/png"
+  );
   const [quality, setQuality] = useState(0.9);
   const [background, setBackground] = useState("#ffffff");
   const [result, setResult] = useState<{
@@ -36,6 +42,7 @@ export function ImageResizer({ pendingKey = "image-resizer" }: { pendingKey?: st
   } | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [resultNote, setResultNote] = useState<string | null>(null);
   const resultUrl = useRef<string | null>(null);
 
   const revokeResult = useCallback(() => {
@@ -64,6 +71,7 @@ export function ImageResizer({ pendingKey = "image-resizer" }: { pendingKey?: st
       const nextFile = files[0];
       if (!nextFile) return;
       setError(null);
+      setResultNote(null);
       revokeResult();
       setResult(null);
 
@@ -76,12 +84,18 @@ export function ImageResizer({ pendingKey = "image-resizer" }: { pendingKey?: st
         setFile(nextFile);
         setWidthInput(String(loaded.width));
         setHeightInput(String(loaded.height));
-        setFormat(isImageMime(nextFile.type) ? nextFile.type : "image/png");
+        setFormat(
+          targetKb
+            ? "image/jpeg"
+            : isImageMime(nextFile.type)
+              ? nextFile.type
+              : "image/png"
+        );
       } catch (err) {
         setError(err instanceof Error ? err.message : "Could not load image.");
       }
     },
-    [revokeResult]
+    [revokeResult, targetKb]
   );
 
   usePendingInput(pendingKey, (files) => {
@@ -134,25 +148,50 @@ export function ImageResizer({ pendingKey = "image-resizer" }: { pendingKey?: st
 
     setBusy(true);
     setError(null);
+    setResultNote(null);
     revokeResult();
 
     try {
-      const processed = await processImageFile(file, {
-        mime: format,
-        quality,
-        width,
-        height,
-        background: format === "image/jpeg" ? background : undefined,
-      });
-      const url = URL.createObjectURL(processed.blob);
-      resultUrl.current = url;
-      setResult({
-        blob: processed.blob,
-        url,
-        width: processed.width,
-        height: processed.height,
-        mime: format,
-      });
+      if (targetKb) {
+        const processed = await compressImageToTarget(file, {
+          targetKb,
+          mime: format,
+          background: format === "image/jpeg" ? background : undefined,
+          maxWidth: source && width < source.width ? width : undefined,
+          maxHeight: source && height < source.height ? height : undefined,
+        });
+        const url = URL.createObjectURL(processed.blob);
+        resultUrl.current = url;
+        setResult({
+          blob: processed.blob,
+          url,
+          width: processed.width,
+          height: processed.height,
+          mime: format,
+        });
+        setResultNote(
+          processed.targetMet
+            ? `Fits under ${targetKb} KB at ${processed.width}×${processed.height}px.`
+            : `The smallest result is ${formatBytes(processed.blob.size)}, above the ${targetKb} KB target.`
+        );
+      } else {
+        const processed = await processImageFile(file, {
+          mime: format,
+          quality,
+          width,
+          height,
+          background: format === "image/jpeg" ? background : undefined,
+        });
+        const url = URL.createObjectURL(processed.blob);
+        resultUrl.current = url;
+        setResult({
+          blob: processed.blob,
+          url,
+          width: processed.width,
+          height: processed.height,
+          mime: format,
+        });
+      }
     } catch (err) {
       setError(err instanceof Error ? err.message : "Could not resize image.");
     } finally {
@@ -166,6 +205,7 @@ export function ImageResizer({ pendingKey = "image-resizer" }: { pendingKey?: st
     setSource(null);
     setFile(null);
     setResult(null);
+    setResultNote(null);
     setError(null);
     setWidthInput("");
     setHeightInput("");
@@ -175,10 +215,26 @@ export function ImageResizer({ pendingKey = "image-resizer" }: { pendingKey?: st
     <div className="space-y-5">
       <ImageDropzone
         onFiles={(files) => void acceptFile(files)}
-        title={source ? "Choose a different image" : "Drop an image to resize"}
+        title={
+          source
+            ? "Choose a different image"
+            : targetKb
+              ? `Drop an image to resize under ${targetKb} KB`
+              : "Drop an image to resize"
+        }
         hint="PNG · JPG · WebP · exact pixels or percentage"
         compact={Boolean(source)}
       />
+
+      {targetKb && (
+        <div className="flex items-center gap-2 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card)] px-3.5 py-2.5 text-xs text-[var(--text-secondary)]">
+          <Scaling className="h-4 w-4 text-[var(--accent-primary)]" aria-hidden="true" />
+          <span>
+            Target: {targetKb} KB or smaller. Width and height act as upper
+            bounds; pixels shrink until the file fits.
+          </span>
+        </div>
+      )}
 
       {error && (
         <p className="rounded-xl border border-[var(--danger)] bg-[var(--danger-soft)] px-3 py-2 text-xs text-[var(--danger)]">
@@ -361,7 +417,13 @@ export function ImageResizer({ pendingKey = "image-resizer" }: { pendingKey?: st
               className="inline-flex items-center gap-1.5 rounded-xl bg-[var(--accent-primary)] px-3.5 py-2 text-xs font-medium text-[var(--accent-contrast)] hover:bg-[var(--accent-primary-hover)] disabled:opacity-60"
             >
               <Scaling className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>{busy ? "Resizing…" : "Resize image"}</span>
+              <span>
+                {busy
+                  ? "Resizing…"
+                  : targetKb
+                    ? `Resize under ${targetKb} KB`
+                    : "Resize image"}
+              </span>
             </button>
 
             {result && file && (
@@ -383,6 +445,12 @@ export function ImageResizer({ pendingKey = "image-resizer" }: { pendingKey?: st
               </button>
             )}
           </div>
+
+          {resultNote && (
+            <p className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-3 py-2 text-xs text-[var(--text-secondary)]">
+              {resultNote}
+            </p>
+          )}
 
           <div className="grid gap-4 lg:grid-cols-2">
             <figure className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-3">
