@@ -42,6 +42,10 @@ import {
   Diff,
   CalendarClock,
   Database,
+  HeartPulse,
+  GraduationCap,
+  Home,
+  Scale,
 } from "lucide-react";
 import type { ToolDefinition } from "@/config/tools";
 
@@ -94,6 +98,10 @@ const ICON_MAP = {
   Diff,
   CalendarClock,
   Database,
+  HeartPulse,
+  GraduationCap,
+  Home,
+  Scale,
 } as const;
 
 export function ToolIcon({ name, className = "h-4 w-4" }: ToolIconProps) {

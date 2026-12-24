@@ -17,6 +17,10 @@ import {
   Table2,
   Palette,
   Wrench,
+  HeartPulse,
+  GraduationCap,
+  Home,
+  Scale,
 } from "lucide-react";
 import {
   TOOLS,
@@ -49,6 +53,10 @@ const CATEGORY_ICONS: Record<ToolCategory, typeof FileText> = {
   security: ShieldCheck,
   design: Palette,
   utilities: Wrench,
+  health: HeartPulse,
+  students: GraduationCap,
+  "real-estate": Home,
+  legal: Scale,
 };
 
 export function IconRail({

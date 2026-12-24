@@ -533,4 +533,4 @@ Rule of thumb: add a variant only if people search that exact phrase and the pag
 
 ## 8. Counts
 
-369 tools: 330 base tools above plus 39 programmatic variants from section 5 (the remaining listed variant, `sq-ft-to-sq-m`, already exists as a base tool). To go further, add new categories here first (for example health, students, real estate, legal templates), then build.
+393 tools: 369 earlier tools above plus 24 new tools in four new categories — Health (6), Students (6), Real Estate (6) and Legal (6) — alongside recategorized BMI, BMR, calorie, water intake, CGPA and grade calculators. To go further, deepen these categories in batches of about 25 tools.

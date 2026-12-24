@@ -21,6 +21,10 @@ import {
   Wrench,
   Briefcase,
   ArrowRight,
+  HeartPulse,
+  GraduationCap,
+  Home,
+  Scale,
 } from "lucide-react";
 import { useLocalStorage } from "@/hooks/useLocalStorage";
 import {
@@ -140,6 +144,10 @@ const CATEGORY_ICONS: Record<ToolCategory, typeof FileText> = {
   security: ShieldCheck,
   design: Palette,
   utilities: Wrench,
+  health: HeartPulse,
+  students: GraduationCap,
+  "real-estate": Home,
+  legal: Scale,
 };
 
 function formatBytes(bytes: number): string {

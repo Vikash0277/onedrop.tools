@@ -846,3 +846,54 @@ test("programmatic variant tools meet SEO and preset requirements", () => {
     );
   }
 });
+
+test("phase 4 health, students, real estate and legal tools meet SEO requirements", () => {
+  const batchSlugs = new Set([
+    "body-fat-percentage-calculator",
+    "ideal-weight-calculator",
+    "protein-intake-calculator",
+    "pregnancy-due-date-calculator",
+    "ovulation-calculator",
+    "heart-rate-zones-calculator",
+    "final-exam-grade-calculator",
+    "semester-gpa-calculator",
+    "attendance-percentage-calculator",
+    "exam-study-planner",
+    "marks-percentage-calculator",
+    "exam-score-calculator",
+    "rental-yield-calculator",
+    "price-per-square-foot-calculator",
+    "rent-vs-buy-calculator",
+    "home-affordability-calculator",
+    "property-appreciation-calculator",
+    "stamp-duty-calculator",
+    "nda-generator",
+    "privacy-policy-generator",
+    "terms-and-conditions-generator",
+    "rent-agreement-generator",
+    "freelance-contract-generator",
+    "legal-notice-generator",
+  ]);
+  const tools = TOOLS.filter((tool) => batchSlugs.has(tool.slug));
+  assert.equal(tools.length, 24);
+  for (const tool of tools) {
+    assert.ok(tool.seoTitle.length <= 60, `${tool.slug} seoTitle is too long`);
+    assert.ok(
+      tool.seoDescription.length >= 140 && tool.seoDescription.length <= 160,
+      `${tool.slug} seoDescription length is ${tool.seoDescription.length}`
+    );
+    assert.ok(tool.intro && tool.intro.length > 80, `${tool.slug} needs an intro`);
+    assert.ok(
+      tool.howTo && tool.howTo.length >= 3 && tool.howTo.length <= 5,
+      `${tool.slug} needs 3-5 how-to steps`
+    );
+    assert.ok(tool.faqs.length >= 3 && tool.faqs.length <= 5, `${tool.slug} needs 3-5 FAQs`);
+    assert.ok(
+      tool.related && tool.related.length >= 4 && tool.related.length <= 6,
+      `${tool.slug} needs 4-6 related links`
+    );
+    for (const related of tool.related) {
+      assert.ok(TOOLS.some((entry) => entry.slug === related), `${tool.slug} related slug missing: ${related}`);
+    }
+  }
+});
