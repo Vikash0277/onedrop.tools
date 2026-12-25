@@ -1,7 +1,7 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { Check, Copy, Download, RefreshCw, Play, Pause } from "lucide-react";
+import { useCallback, useMemo, useState } from "react";
+import { Check, Copy, RefreshCw } from "lucide-react";
 import { ResultActions } from "@/components/tools/developer/ResultActions";
 import {
   generateTypographyScale,
@@ -13,7 +13,6 @@ import {
   getFontCssVariables,
   getIconFontReference,
   searchIconFont,
-  parseAnyColor,
   type TypographyScaleOptions,
   type AnimationPreset,
   type AnimationOptions,
@@ -181,9 +180,8 @@ export function CssAnimationGenerator() {
   const [timing, setTiming] = useState("ease");
   const [fillMode, setFillMode] = useState<AnimationOptions["fillMode"]>("forwards");
   const [selector, setSelector] = useState(".element");
-  const [playing, setPlaying] = useState(false);
+  const [playing, setPlaying] = useState(true);
   const [animKey, setAnimKey] = useState(0);
-  const { copied, copy } = useCopy();
 
   const presets = useMemo(() => getAnimationPresets(), []);
   const groups = useMemo(() => {
@@ -203,8 +201,6 @@ export function CssAnimationGenerator() {
     setTimeout(() => setPlaying(true), 50);
   };
 
-  useEffect(() => { setPlaying(true); }, [preset]);
-
   const TIMING_OPTIONS = ["ease", "ease-in", "ease-out", "ease-in-out", "linear"];
 
   return (
@@ -213,7 +209,7 @@ export function CssAnimationGenerator() {
         <div className="space-y-1.5">
           <label htmlFor="anim-preset" className={labelClass}>Animation preset</label>
           <select id="anim-preset" value={preset}
-            onChange={(e) => { setPreset(e.target.value as AnimationPreset); setAnimKey((k) => k + 1); }}
+            onChange={(e) => { setPreset(e.target.value as AnimationPreset); setPlaying(true); setAnimKey((k) => k + 1); }}
             className={selectClass}>
             {Object.entries(groups).map(([group, items]) => (
               <optgroup key={group} label={group}>
@@ -267,7 +263,7 @@ export function CssAnimationGenerator() {
 
       <div className="grid gap-4 lg:grid-cols-2">
         {/* Live preview */}
-        <div className={`${cardClass} flex flex-col items-center gap-4`}>
+        <div className={`${cardClass} min-w-0 flex flex-col items-center gap-4`}>
           <span className={labelClass}>Live preview</span>
           <div className="flex h-40 w-full items-center justify-center rounded-xl border border-dashed border-[var(--border-subtle)]">
             <div
@@ -292,8 +288,8 @@ export function CssAnimationGenerator() {
         </div>
 
         {/* CSS output */}
-        <div className={cardClass}>
-          <div className="flex items-center justify-between gap-2 mb-2">
+        <div className={`${cardClass} min-w-0`}>
+          <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
             <span className={labelClass}>CSS output</span>
             <ResultActions value={result.full} fileName="animation.css" mimeType="text/css" />
           </div>
@@ -378,7 +374,7 @@ export function TailwindColorPicker() {
           </button>
         </div>
         {lookupResult === null && (
-          <p role="alert" className="mt-2 text-xs text-[var(--danger)]">Color name not found. Try "blue-500" or "emerald-700".</p>
+          <p role="alert" className="mt-2 text-xs text-[var(--danger)]">Color name not found. Try &quot;blue-500&quot; or &quot;emerald-700&quot;.</p>
         )}
         {lookupResult && (
           <div className="mt-3 flex items-center gap-3">
@@ -403,8 +399,6 @@ export function FontPairingTool() {
   const [selectedIdx, setSelectedIdx] = useState(0);
   const [sampleText, setSampleText] = useState("The quick brown fox jumps over the lazy dog.");
   const [headingText, setHeadingText] = useState("Beautiful Typography");
-  const [fontsLoaded, setFontsLoaded] = useState(false);
-  const { copied, copy } = useCopy();
 
   const allPairs = useMemo(() => getFontPairs(), []);
   const filtered = useMemo(
@@ -412,17 +406,6 @@ export function FontPairingTool() {
     [allPairs, styleFilter]
   );
   const pair = filtered[Math.min(selectedIdx, filtered.length - 1)];
-
-  // Load Google Fonts for preview (font CSS only, no data leaves the browser)
-  useEffect(() => {
-    if (!pair) return;
-    const link = document.createElement("link");
-    link.rel = "stylesheet";
-    link.href = pair.googleFontUrl;
-    link.onload = () => setFontsLoaded(true);
-    document.head.appendChild(link);
-    return () => { document.head.removeChild(link); };
-  }, [pair]);
 
   const cssOutput = pair ? getFontCssVariables(pair) : "";
   const STYLES = ["all", "classic", "modern", "editorial", "humanist", "geometric"] as const;
@@ -475,8 +458,7 @@ export function FontPairingTool() {
             className="flex-1 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-3 py-1.5 text-sm text-[var(--text-primary)] focus:border-[var(--accent-primary)] focus:outline-none"
             placeholder="Body text" />
         </div>
-        <div className="rounded-xl border border-[var(--border-subtle)] p-6 space-y-3"
-          style={{ opacity: fontsLoaded ? 1 : 0.6, transition: "opacity 0.3s" }}>
+        <div className="rounded-xl border border-[var(--border-subtle)] p-6 space-y-3">
           <h3 className="text-3xl font-bold text-[var(--text-primary)]"
             style={{ fontFamily: `"${pair.heading.family}", ${pair.heading.category}`, fontWeight: pair.heading.weight }}>
             {headingText}
