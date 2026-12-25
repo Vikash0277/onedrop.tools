@@ -948,3 +948,55 @@ test("phase 5 health, students, real estate and legal tools meet SEO requirement
     }
   }
 });
+
+test("phase 7 data tools meet SEO requirements", () => {
+  const batchSlugs = new Set([
+    "csv-formatter",
+    "csv-to-tsv",
+    "tsv-to-csv",
+    "csv-to-sql",
+    "csv-to-xml",
+    "xml-to-csv",
+    "csv-to-markdown",
+    "markdown-to-csv",
+    "csv-to-html",
+    "html-table-to-csv",
+    "csv-column-extractor",
+    "csv-sorter",
+    "csv-filter",
+    "csv-deduplicator",
+    "csv-transposer",
+    "csv-statistics-calculator",
+    "csv-chart-generator",
+    "csv-validator",
+    "tsv-to-json",
+    "xml-to-yaml",
+    "yaml-to-xml",
+    "xml-validator",
+    "csv-diff-checker",
+    "csv-merge",
+  ]);
+  const tools = TOOLS.filter((tool) => batchSlugs.has(tool.slug));
+  assert.equal(tools.length, 24);
+  for (const tool of tools) {
+    assert.equal(tool.category, "data", `${tool.slug} should be in the data category`);
+    assert.ok(tool.seoTitle.length <= 60, `${tool.slug} seoTitle is too long`);
+    assert.ok(
+      tool.seoDescription.length >= 140 && tool.seoDescription.length <= 160,
+      `${tool.slug} seoDescription length is ${tool.seoDescription.length}`
+    );
+    assert.ok(tool.intro && tool.intro.length > 80, `${tool.slug} needs an intro`);
+    assert.ok(
+      tool.howTo && tool.howTo.length >= 3 && tool.howTo.length <= 5,
+      `${tool.slug} needs 3-5 how-to steps`
+    );
+    assert.ok(tool.faqs.length >= 3 && tool.faqs.length <= 5, `${tool.slug} needs 3-5 FAQs`);
+    assert.ok(
+      tool.related && tool.related.length >= 4 && tool.related.length <= 6,
+      `${tool.slug} needs 4-6 related links`
+    );
+    for (const related of tool.related) {
+      assert.ok(TOOLS.some((entry) => entry.slug === related), `${tool.slug} related slug missing: ${related}`);
+    }
+  }
+});

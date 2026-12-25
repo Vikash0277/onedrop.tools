@@ -564,6 +564,35 @@ Notes: HSN data must be bundled as a static JSON file (no API calls). Tax rates 
 | `llc-operating-agreement-generator` ✅ | LLC Operating Agreement Generator | 2 |
 | `cease-and-desist-letter-generator` ✅ | Cease and Desist Letter Generator | 2 |
 
+### 4.20 Data (`data`)
+
+| Slug | H1 | P |
+|---|---|---|
+| `csv-formatter` ✅ | CSV Formatter | 2 |
+| `csv-to-tsv` ✅ | CSV to TSV | 2 |
+| `tsv-to-csv` ✅ | TSV to CSV | 2 |
+| `csv-to-sql` ✅ | CSV to SQL | 2 |
+| `csv-to-xml` ✅ | CSV to XML | 2 |
+| `xml-to-csv` ✅ | XML to CSV | 2 |
+| `csv-to-markdown` ✅ | CSV to Markdown | 2 |
+| `markdown-to-csv` ✅ | Markdown to CSV | 2 |
+| `csv-to-html` ✅ | CSV to HTML | 2 |
+| `html-table-to-csv` ✅ | HTML Table to CSV | 2 |
+| `csv-column-extractor` ✅ | CSV Column Extractor | 2 |
+| `csv-sorter` ✅ | CSV Sorter | 2 |
+| `csv-filter` ✅ | CSV Filter | 2 |
+| `csv-deduplicator` ✅ | CSV Deduplicator | 2 |
+| `csv-transposer` ✅ | CSV Transposer | 2 |
+| `csv-statistics-calculator` ✅ | CSV Statistics Calculator | 2 |
+| `csv-chart-generator` ✅ | CSV Chart Generator | 2 |
+| `csv-validator` ✅ | CSV Validator | 2 |
+| `tsv-to-json` ✅ | TSV to JSON | 2 |
+| `xml-to-yaml` ✅ | XML to YAML | 2 |
+| `yaml-to-xml` ✅ | YAML to XML | 2 |
+| `xml-validator` ✅ | XML Validator | 2 |
+| `csv-diff-checker` ✅ | CSV Diff Checker | 2 |
+| `csv-merge` ✅ | CSV Merge | 2 |
+
 ## 5. Programmatic variants (long-tail pages from one component)
 
 These pages reuse one component with a preset. Each gets its own URL, title, H1, intro and FAQ, so they rank for the exact phrase. Store the presets in the registry, not in separate components. Each variant must have its own original intro text; do not ship identical pages with only the number changed.
@@ -608,4 +637,4 @@ Rule of thumb: add a variant only if people search that exact phrase and the pag
 
 ## 8. Counts
 
-417 tools: 393 tools after phase 4 plus 24 new tools added in phase 5 — Health (6): sleep, macro, TDEE, waist-to-hip ratio, running pace and one-rep max calculators; Students (6): weighted grade, exam percentile, curved grade, GPA goal, exam countdown and IELTS band calculators; Real estate (6): cap rate, cash-on-cash return, down payment, home equity, commission and loan-to-value calculators; Legal (6): power of attorney, last will and testament, affidavit, partnership agreement, LLC operating agreement and cease and desist letter generators. To go further, deepen other categories in batches of about 25 tools.
+446 tools: 417 tools after phase 5, plus 5 design tools added in phase 6 (typography scale, CSS animation, Tailwind color, font pairing and icon font preview) and 24 data tools added in phase 7 — CSV formatter, CSV/TSV converters, CSV to SQL/XML/Markdown/HTML, XML/Markdown/HTML table converters, column extractor, sorter, filter, deduplicator, transposer, statistics, chart generator, CSV validator, TSV to JSON, XML/YAML converters, XML validator, CSV diff and CSV merge. To go further, deepen categories such as business, security, students or legal in batches of about 25 tools.
