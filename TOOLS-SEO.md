@@ -218,6 +218,31 @@ Format: `slug` — H1 — phase. Statuses: ✅ = already in the registry (check 
 | `text-to-handwriting` ✅ | Text to Handwriting | 2 |
 | `text-to-speech` ✅ | Text to Speech | 2 |
 | `speech-to-text` ✅ | Speech to Text | 3 |
+| `line-counter` ✅ | Line Counter | 1 |
+| `uppercase-converter` ✅ | Uppercase Converter | 1 |
+| `lowercase-converter` ✅ | Lowercase Converter | 1 |
+| `title-case-converter` ✅ | Title Case Converter | 1 |
+| `sentence-case-converter` ✅ | Sentence Case Converter | 1 |
+| `camel-case-converter` ✅ | Camel Case Converter | 1 |
+| `snake-case-converter` ✅ | Snake Case Converter | 1 |
+| `kebab-case-converter` ✅ | Kebab Case Converter | 1 |
+| `add-line-numbers` ✅ | Add Line Numbers | 1 |
+| `bold-text-generator` ✅ | Bold Text Generator | 1 |
+| `italic-text-generator` ✅ | Italic Text Generator | 1 |
+| `cursive-text-generator` ✅ | Cursive Text Generator | 1 |
+| `gothic-text-generator` ✅ | Gothic Text Generator | 1 |
+| `bubble-text-generator` ✅ | Bubble Text Generator | 1 |
+| `strikethrough-text-generator` ✅ | Strikethrough Text Generator | 1 |
+| `underline-text-generator` ✅ | Underline Text Generator | 1 |
+| `small-text-generator` ✅ | Small Text Generator | 1 |
+| `wide-text-generator` ✅ | Wide Text Generator | 1 |
+| `text-to-hex` ✅ | Text to HEX | 1 |
+| `hex-to-text` ✅ | HEX to Text | 1 |
+| `text-to-octal` ✅ | Text to Octal | 1 |
+| `text-to-ascii` ✅ | Text to ASCII | 1 |
+| `ascii-to-text` ✅ | ASCII to Text | 1 |
+| `atbash-cipher` ✅ | Atbash Cipher | 1 |
+| `pig-latin-translator` ✅ | Pig Latin Translator | 1 |
 
 ### 4.4 Developer (`developer`)
 
@@ -684,4 +709,4 @@ Rule of thumb: add a variant only if people search that exact phrase and the pag
 
 ## 8. Counts
 
-493 tools: 446 tools after phase 7, 25 security tools in phase 8, and 22 PDF tools in phase 9 — reverse/interleave pages, WebP/PDF conversion, PDF to BMP and Base64, Base64 to PDF, headers/footers, added text and image overlays, added margins, form filling, redaction, booklet imposition, page counting, in-browser reading, bookmark editing, splitting by size or fixed page count, blank-page removal, mixed PDF/image merging, and file size checking. To go further, continue with the browser-buildable backlog in batches of about 25 tools.
+518 tools: 446 tools after phase 7, 25 security tools in phase 8, 22 PDF tools in phase 9, and 25 text tools in phase 10 — line counting, case converters, styled Unicode text, hex/octal/character-code converters, Atbash cipher and Pig Latin. To go further, continue with the browser-buildable backlog in batches of about 25 tools.

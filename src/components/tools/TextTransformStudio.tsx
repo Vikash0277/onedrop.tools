@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import {
   Check,
   ClipboardCopy,
@@ -10,6 +10,8 @@ import {
   Trash2,
   Upload,
 } from "lucide-react";
+import { usePendingInput } from "@/hooks/usePendingInput";
+import { consumePendingText } from "@/lib/pendingInputStore";
 
 export interface TextStudioAction {
   id: string;
@@ -27,6 +29,7 @@ interface TextTransformStudioProps {
   downloadFileName?: string;
   downloadMime?: string;
   accept?: string;
+  pendingKey?: string;
 }
 
 export function TextTransformStudio({
@@ -38,6 +41,7 @@ export function TextTransformStudio({
   downloadFileName = "result.txt",
   downloadMime = "text/plain",
   accept = ".txt,.json,.csv,.xml,.html,.css,.js,.sql,.md,text/plain",
+  pendingKey,
 }: TextTransformStudioProps) {
   const [input, setInput] = useState("");
   const [output, setOutput] = useState("");
@@ -45,17 +49,43 @@ export function TextTransformStudio({
   const [busyId, setBusyId] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
 
-  const handleFile = (event: React.ChangeEvent<HTMLInputElement>) => {
-    const file = event.target.files?.[0];
-    if (!file) return;
+  const loadFileAsText = useCallback((file: File) => {
     const reader = new FileReader();
     reader.onload = () => {
       if (typeof reader.result === "string") {
         setInput(reader.result);
         setError(null);
+        setOutput("");
       }
     };
     reader.readAsText(file);
+  }, []);
+
+  usePendingInput(pendingKey ?? "", (files) => {
+    if (files[0]) loadFileAsText(files[0]);
+  });
+
+  useEffect(() => {
+    if (!pendingKey) return;
+    const applyPendingText = () => {
+      const pending = consumePendingText(pendingKey);
+      if (pending !== null) {
+        queueMicrotask(() => {
+          setInput(pending);
+          setError(null);
+          setOutput("");
+        });
+      }
+    };
+    applyPendingText();
+    window.addEventListener("onedrop:pending-input", applyPendingText);
+    return () => window.removeEventListener("onedrop:pending-input", applyPendingText);
+  }, [pendingKey]);
+
+  const handleFile = (event: React.ChangeEvent<HTMLInputElement>) => {
+    const file = event.target.files?.[0];
+    if (!file) return;
+    loadFileAsText(file);
     event.target.value = "";
   };
 
