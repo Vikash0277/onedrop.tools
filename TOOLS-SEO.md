@@ -299,6 +299,32 @@ Format: `slug` — H1 — phase. Statuses: ✅ = already in the registry (check 
 | `css-grid-generator` ✅ | CSS Grid Generator | 2 |
 | `glassmorphism-generator` ✅ | Glassmorphism CSS Generator | 2 |
 
+| `json-viewer` ✅ | JSON Viewer | 1 |
+| `json-tree-viewer` ✅ | JSON Tree Viewer | 1 |
+| `json-sort-keys` ✅ | JSON Sort Keys | 1 |
+| `json-flatten` ✅ | JSON Flatten | 1 |
+| `json-unflatten` ✅ | JSON Unflatten | 1 |
+| `json-to-table` ✅ | JSON to Table | 1 |
+| `json-schema-generator` ✅ | JSON Schema Generator | 1 |
+| `json-to-toml` ✅ | JSON to TOML | 1 |
+| `toml-to-json` ✅ | TOML to JSON | 1 |
+| `ini-to-json` ✅ | INI to JSON | 1 |
+| `env-to-json` ✅ | ENV to JSON | 1 |
+| `properties-to-json` ✅ | Properties to JSON | 1 |
+| `yaml-validator` ✅ | YAML Validator | 1 |
+| `yaml-formatter` ✅ | YAML Formatter | 1 |
+| `html-to-text` ✅ | HTML to Text | 1 |
+| `html-to-jsx` ✅ | HTML to JSX | 1 |
+| `html-table-generator` ✅ | HTML Table Generator | 1 |
+| `base64url-encoder-decoder` ✅ | Base64URL Encoder / Decoder | 1 |
+| `base58-encoder-decoder` ✅ | Base58 Encoder / Decoder | 1 |
+| `hex-encoder-decoder` ✅ | Hex Encoder / Decoder | 1 |
+| `utf8-encoder-decoder` ✅ | UTF-8 Encoder / Decoder | 1 |
+| `sql-minifier` ✅ | SQL Minifier | 1 |
+| `graphql-formatter` ✅ | GraphQL Formatter | 1 |
+| `binary-to-decimal` ✅ | Binary to Decimal | 1 |
+| `decimal-to-binary` ✅ | Decimal to Binary | 1 |
+
 ### 4.5 Security and generators (`security`)
 
 | Slug | H1 | P |
@@ -709,4 +735,4 @@ Rule of thumb: add a variant only if people search that exact phrase and the pag
 
 ## 8. Counts
 
-518 tools: 446 tools after phase 7, 25 security tools in phase 8, 22 PDF tools in phase 9, and 25 text tools in phase 10 — line counting, case converters, styled Unicode text, hex/octal/character-code converters, Atbash cipher and Pig Latin. To go further, continue with the browser-buildable backlog in batches of about 25 tools.
+543 tools: 446 tools after phase 7, 25 security tools in phase 8, 22 PDF tools in phase 9, 25 text tools in phase 10, and 25 developer tools in phase 11 — JSON viewers, flattening, schema generation, TOML/INI/ENV/properties and YAML helpers, HTML/JSX/table conversion, Base64URL/Base58/hex/UTF-8 encoders, SQL minification, GraphQL formatting and binary/decimal conversion. To go further, continue with the browser-buildable backlog in batches of about 25 tools.
