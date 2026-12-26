@@ -46,6 +46,19 @@ import {
   GraduationCap,
   Home,
   Scale,
+  Search,
+  Lock,
+  FileKey,
+  KeySquare,
+  FileLock2,
+  Key,
+  Globe,
+  Network,
+  Router,
+  FileBadge,
+  Cable,
+  Shuffle,
+  Replace,
 } from "lucide-react";
 import type { ToolDefinition } from "@/config/tools";
 
@@ -102,6 +115,19 @@ const ICON_MAP = {
   GraduationCap,
   Home,
   Scale,
+  Search,
+  Lock,
+  FileKey,
+  KeySquare,
+  FileLock2,
+  Key,
+  Globe,
+  Network,
+  Router,
+  FileBadge,
+  Cable,
+  Shuffle,
+  Replace,
 } as const;
 
 export function ToolIcon({ name, className = "h-4 w-4" }: ToolIconProps) {

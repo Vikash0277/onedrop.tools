@@ -1000,3 +1000,56 @@ test("phase 7 data tools meet SEO requirements", () => {
     }
   }
 });
+
+test("phase 8 security tools meet SEO requirements", () => {
+  const batchSlugs = new Set([
+    "sha384-generator",
+    "sha512-generator",
+    "hash-identifier",
+    "crc32-calculator",
+    "password-entropy-calculator",
+    "pbkdf2-key-derivation",
+    "jwt-encoder",
+    "jwt-verifier",
+    "jwt-secret-generator",
+    "api-key-generator",
+    "pem-to-der-converter",
+    "der-to-pem-converter",
+    "rsa-key-generator",
+    "rsa-encrypt-decrypt",
+    "ipv4-subnet-calculator",
+    "ipv6-expand-compress",
+    "mac-address-generator",
+    "x509-certificate-decoder",
+    "totp-secret-generator",
+    "totp-qr-generator",
+    "port-lookup",
+    "caesar-cipher",
+    "vigenere-cipher",
+    "base32-encoder-decoder",
+    "hex-base64-converter",
+  ]);
+  const tools = TOOLS.filter((tool) => batchSlugs.has(tool.slug));
+  assert.equal(tools.length, 25);
+  for (const tool of tools) {
+    assert.equal(tool.category, "security", `${tool.slug} should be in the security category`);
+    assert.ok(tool.seoTitle.length <= 60, `${tool.slug} seoTitle is too long`);
+    assert.ok(
+      tool.seoDescription.length >= 140 && tool.seoDescription.length <= 160,
+      `${tool.slug} seoDescription length is ${tool.seoDescription.length}`
+    );
+    assert.ok(tool.intro && tool.intro.length > 80, `${tool.slug} needs an intro`);
+    assert.ok(
+      tool.howTo && tool.howTo.length >= 3 && tool.howTo.length <= 5,
+      `${tool.slug} needs 3-5 how-to steps`
+    );
+    assert.ok(tool.faqs.length >= 3 && tool.faqs.length <= 5, `${tool.slug} needs 3-5 FAQs`);
+    assert.ok(
+      tool.related && tool.related.length >= 4 && tool.related.length <= 6,
+      `${tool.slug} needs 4-6 related links`
+    );
+    for (const related of tool.related) {
+      assert.ok(TOOLS.some((entry) => entry.slug === related), `${tool.slug} related slug missing: ${related}`);
+    }
+  }
+});

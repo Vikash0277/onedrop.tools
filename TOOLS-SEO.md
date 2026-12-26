@@ -292,6 +292,31 @@ Format: `slug` — H1 — phase. Statuses: ✅ = already in the registry (check 
 | `file-hash-checker` ✅ | File Hash Checker | 1 |
 | `aes-encrypt-decrypt-text` ✅ | AES Text Encrypt / Decrypt | 2 |
 | `totp-code-generator` ✅ | TOTP Code Generator | 2 |
+| `sha384-generator` ✅ | SHA-384 Hash Generator | 1 |
+| `sha512-generator` ✅ | SHA-512 Hash Generator | 1 |
+| `hash-identifier` ✅ | Hash Identifier | 1 |
+| `crc32-calculator` ✅ | CRC32 Calculator | 1 |
+| `password-entropy-calculator` ✅ | Password Entropy Calculator | 1 |
+| `pbkdf2-key-derivation` ✅ | PBKDF2 Key Derivation | 1 |
+| `jwt-encoder` ✅ | JWT Encoder | 1 |
+| `jwt-verifier` ✅ | JWT Verifier | 1 |
+| `jwt-secret-generator` ✅ | JWT Secret Generator | 1 |
+| `api-key-generator` ✅ | API Key Generator | 1 |
+| `pem-to-der-converter` ✅ | PEM to DER Converter | 1 |
+| `der-to-pem-converter` ✅ | DER to PEM Converter | 1 |
+| `rsa-key-generator` ✅ | RSA Key Generator | 1 |
+| `rsa-encrypt-decrypt` ✅ | RSA Encrypt and Decrypt | 1 |
+| `ipv4-subnet-calculator` ✅ | IPv4 Subnet Calculator | 1 |
+| `ipv6-expand-compress` ✅ | IPv6 Expand and Compress | 1 |
+| `mac-address-generator` ✅ | MAC Address Generator | 1 |
+| `x509-certificate-decoder` ✅ | X.509 Certificate Decoder | 1 |
+| `totp-secret-generator` ✅ | TOTP Secret Generator | 1 |
+| `totp-qr-generator` ✅ | TOTP QR Code Generator | 1 |
+| `port-lookup` ✅ | Port Lookup | 1 |
+| `caesar-cipher` ✅ | Caesar Cipher | 1 |
+| `vigenere-cipher` ✅ | Vigenere Cipher | 1 |
+| `base32-encoder-decoder` ✅ | Base32 Encoder / Decoder | 1 |
+| `hex-base64-converter` ✅ | Hex to Base64 Converter | 1 |
 
 ### 4.6 QR and barcodes (`qr`)
 
@@ -637,4 +662,4 @@ Rule of thumb: add a variant only if people search that exact phrase and the pag
 
 ## 8. Counts
 
-446 tools: 417 tools after phase 5, plus 5 design tools added in phase 6 (typography scale, CSS animation, Tailwind color, font pairing and icon font preview) and 24 data tools added in phase 7 — CSV formatter, CSV/TSV converters, CSV to SQL/XML/Markdown/HTML, XML/Markdown/HTML table converters, column extractor, sorter, filter, deduplicator, transposer, statistics, chart generator, CSV validator, TSV to JSON, XML/YAML converters, XML validator, CSV diff and CSV merge. To go further, deepen categories such as business, security, students or legal in batches of about 25 tools.
+471 tools: 446 tools after phase 7, plus 25 security tools added in phase 8 — SHA-384/512 hashes, hash identifier, CRC32, password entropy, PBKDF2, JWT encoder/verifier/secret, API key generator, PEM↔DER, RSA key generation and encryption, IPv4 subnet and IPv6 expand/compress, MAC addresses, X.509 decoding, TOTP secret and QR, port lookup, Caesar and Vigenere ciphers, Base32, and hex↔Base64 conversion. To go further, deepen categories such as business, students or legal in batches of about 25 tools.
