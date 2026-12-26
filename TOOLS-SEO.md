@@ -588,6 +588,28 @@ Notes: HSN data must be bundled as a static JSON file (no API calls). Tax rates 
 | `partnership-agreement-generator` ✅ | Partnership Agreement Generator | 2 |
 | `llc-operating-agreement-generator` ✅ | LLC Operating Agreement Generator | 2 |
 | `cease-and-desist-letter-generator` ✅ | Cease and Desist Letter Generator | 2 |
+| `reverse-pdf-pages` ✅ | Reverse PDF Pages | 2 |
+| `interleave-pdf-pages` ✅ | Interleave PDF Pages | 2 |
+| `webp-to-pdf` ✅ | WebP to PDF | 2 |
+| `pdf-to-webp` ✅ | PDF to WebP | 2 |
+| `pdf-to-bmp` ✅ | PDF to BMP | 2 |
+| `pdf-to-base64` ✅ | PDF to Base64 | 2 |
+| `base64-to-pdf` ✅ | Base64 to PDF | 2 |
+| `add-header-footer-to-pdf` ✅ | Add Header Footer to PDF | 2 |
+| `add-text-to-pdf` ✅ | Add Text to PDF | 2 |
+| `add-image-to-pdf` ✅ | Add Image to PDF | 2 |
+| `add-margins-to-pdf` ✅ | Add Margins to PDF | 2 |
+| `fill-pdf-form` ✅ | Fill PDF Form | 2 |
+| `redact-pdf` ✅ | Redact PDF | 2 |
+| `pdf-booklet-maker` ✅ | PDF Booklet Maker | 2 |
+| `pdf-page-counter` ✅ | PDF Page Counter | 2 |
+| `pdf-reader` ✅ | PDF Reader | 2 |
+| `pdf-bookmark-editor` ✅ | PDF Bookmark Editor | 2 |
+| `split-pdf-by-size` ✅ | Split PDF by Size | 2 |
+| `split-pdf-every-n-pages` ✅ | Split PDF Every N Pages | 2 |
+| `remove-blank-pages-from-pdf` ✅ | Remove Blank Pages from PDF | 2 |
+| `merge-pdf-and-images` ✅ | Merge PDF and Images | 2 |
+| `pdf-file-size-checker` ✅ | PDF File Size Checker | 2 |
 
 ### 4.20 Data (`data`)
 
@@ -662,4 +684,4 @@ Rule of thumb: add a variant only if people search that exact phrase and the pag
 
 ## 8. Counts
 
-471 tools: 446 tools after phase 7, plus 25 security tools added in phase 8 — SHA-384/512 hashes, hash identifier, CRC32, password entropy, PBKDF2, JWT encoder/verifier/secret, API key generator, PEM↔DER, RSA key generation and encryption, IPv4 subnet and IPv6 expand/compress, MAC addresses, X.509 decoding, TOTP secret and QR, port lookup, Caesar and Vigenere ciphers, Base32, and hex↔Base64 conversion. To go further, deepen categories such as business, students or legal in batches of about 25 tools.
+493 tools: 446 tools after phase 7, 25 security tools in phase 8, and 22 PDF tools in phase 9 — reverse/interleave pages, WebP/PDF conversion, PDF to BMP and Base64, Base64 to PDF, headers/footers, added text and image overlays, added margins, form filling, redaction, booklet imposition, page counting, in-browser reading, bookmark editing, splitting by size or fixed page count, blank-page removal, mixed PDF/image merging, and file size checking. To go further, continue with the browser-buildable backlog in batches of about 25 tools.

@@ -1053,3 +1053,54 @@ test("phase 8 security tools meet SEO requirements", () => {
     }
   }
 });
+
+test("phase 9 PDF tools meet SEO requirements", () => {
+  const batchSlugs = new Set([
+    "reverse-pdf-pages",
+    "interleave-pdf-pages",
+    "webp-to-pdf",
+    "pdf-to-webp",
+    "pdf-to-bmp",
+    "pdf-to-base64",
+    "base64-to-pdf",
+    "add-header-footer-to-pdf",
+    "add-text-to-pdf",
+    "add-image-to-pdf",
+    "add-margins-to-pdf",
+    "fill-pdf-form",
+    "redact-pdf",
+    "pdf-booklet-maker",
+    "pdf-page-counter",
+    "pdf-reader",
+    "pdf-bookmark-editor",
+    "split-pdf-by-size",
+    "split-pdf-every-n-pages",
+    "remove-blank-pages-from-pdf",
+    "merge-pdf-and-images",
+    "pdf-file-size-checker",
+  ]);
+  const tools = TOOLS.filter((tool) => batchSlugs.has(tool.slug));
+  assert.equal(tools.length, 22);
+  for (const tool of tools) {
+    assert.equal(tool.category, "pdf", `${tool.slug} should be in the pdf category`);
+    assert.ok(tool.seoTitle.length <= 60, `${tool.slug} seoTitle is too long`);
+    assert.ok(
+      tool.seoDescription.length >= 140 && tool.seoDescription.length <= 160,
+      `${tool.slug} seoDescription length is ${tool.seoDescription.length}`
+    );
+    assert.ok(tool.intro && tool.intro.length > 80, `${tool.slug} needs an intro`);
+    assert.ok(
+      tool.howTo && tool.howTo.length >= 3 && tool.howTo.length <= 5,
+      `${tool.slug} needs 3-5 how-to steps`
+    );
+    assert.ok(tool.faqs.length >= 3 && tool.faqs.length <= 5, `${tool.slug} needs 3-5 FAQs`);
+    assert.ok(
+      tool.related && tool.related.length >= 4 && tool.related.length <= 6,
+      `${tool.slug} needs 4-6 related links`
+    );
+    assert.ok(!tool.related?.includes(tool.slug), `${tool.slug} should not relate to itself`);
+    for (const related of tool.related ?? []) {
+      assert.ok(TOOLS.some((entry) => entry.slug === related), `${tool.slug} related slug missing: ${related}`);
+    }
+  }
+});
