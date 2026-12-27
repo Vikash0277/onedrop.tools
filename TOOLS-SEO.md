@@ -438,6 +438,31 @@ Format: `slug` — H1 — phase. Statuses: ✅ = already in the registry (check 
 | `clothing-size-converter` ✅ | Clothing Size Converter | 3 |
 | `acres-to-square-feet` ✅ | Acres to Square Feet | 2 |
 | `sq-ft-to-sq-m` ✅ | Square Feet to Square Meters | 2 |
+| `km-to-m` ✅ | km to M | 1 |
+| `km-to-feet` ✅ | km to Feet | 1 |
+| `km-to-inches` ✅ | km to Inches | 1 |
+| `km-to-cm` ✅ | km to cm | 1 |
+| `miles-to-feet` ✅ | Miles to Feet | 1 |
+| `m-to-feet` ✅ | M to Feet | 1 |
+| `feet-to-inches` ✅ | Feet to Inches | 1 |
+| `cm-to-feet` ✅ | cm to Feet | 1 |
+| `kg-to-g` ✅ | kg to G | 1 |
+| `lbs-to-oz` ✅ | lbs to oz | 1 |
+| `lbs-to-g` ✅ | lbs to G | 1 |
+| `g-to-oz` ✅ | G to oz | 1 |
+| `oz-to-g` ✅ | oz to G | 1 |
+| `liters-to-ml` ✅ | Liters to ml | 1 |
+| `gallons-to-liters` ✅ | Gallons to Liters | 1 |
+| `cups-to-ml` ✅ | Cups to ml | 1 |
+| `sq-ft-to-sq-yards` ✅ | Sq. Ft to Sq. Yards | 1 |
+| `acres-to-sq-ft` ✅ | Acres to Sq. Ft | 1 |
+| `hectares-to-sq-m` ✅ | Hectares to Sq. M | 1 |
+| `hours-to-minutes` ✅ | Hours to Minutes | 1 |
+| `minutes-to-seconds` ✅ | Minutes to Seconds | 1 |
+| `days-to-hours` ✅ | Days to Hours | 1 |
+| `kb-to-mb` ✅ | KB to MB | 1 |
+| `kmh-to-mph` ✅ | km/h to mph | 1 |
+| `celsius-to-kelvin` ✅ | Celsius to Kelvin | 1 |
 
 ### 4.8 Calculators and math (`calculators`)
 
@@ -465,6 +490,47 @@ Format: `slug` — H1 — phase. Statuses: ✅ = already in the registry (check 
 | `standard-deviation-calculator` ✅ | Standard Deviation Calculator | 2 |
 | `permutation-combination-calculator` ✅ | Permutation and Combination Calculator | 2 |
 | `matrix-calculator` ✅ | Matrix Calculator | 3 |
+| `percentage-difference-calculator` ✅ | Percentage Difference Calculator | 1 |
+| `percentage-increase-calculator` ✅ | Percentage Increase Calculator | 1 |
+| `percentage-decrease-calculator` ✅ | Percentage Decrease Calculator | 1 |
+| `mean-median-mode-calculator` ✅ | Mean Median Mode Calculator | 1 |
+| `proportion-calculator` ✅ | Proportion Calculator | 1 |
+| `mixed-number-calculator` ✅ | Mixed Number Calculator | 1 |
+| `exponent-calculator` ✅ | Exponent Calculator | 1 |
+| `square-root-calculator` ✅ | Square Root Calculator | 1 |
+| `cube-root-calculator` ✅ | Cube Root Calculator | 1 |
+| `log-calculator` ✅ | Log Calculator | 1 |
+| `factorial-calculator` ✅ | Factorial Calculator | 1 |
+| `prime-factorization-calculator` ✅ | Prime Factorization Calculator | 1 |
+| `gcd-calculator` ✅ | GCD Calculator | 1 |
+| `lcm-calculator` ✅ | LCM Calculator | 1 |
+| `linear-equation-solver` ✅ | Linear Equation Solver | 1 |
+| `system-of-equations-solver` ✅ | System of Equations Solver | 1 |
+| `variance-calculator` ✅ | Variance Calculator | 1 |
+| `permutation-calculator` ✅ | Permutation Calculator | 1 |
+| `combination-calculator` ✅ | Combination Calculator | 1 |
+| `probability-calculator` ✅ | Probability Calculator | 1 |
+| `determinant-calculator` ✅ | Determinant Calculator | 1 |
+| `vector-calculator` ✅ | Vector Calculator | 1 |
+| `triangle-calculator` ✅ | Triangle Calculator | 1 |
+| `pythagorean-theorem-calculator` ✅ | Pythagorean Theorem Calculator | 1 |
+| `circle-calculator` ✅ | Circle Calculator | 1 |
+| `rectangle-area-calculator` ✅ | Rectangle Area Calculator | 1 |
+| `triangle-area-calculator` ✅ | Triangle Area Calculator | 1 |
+| `sphere-volume-calculator` ✅ | Sphere Volume Calculator | 1 |
+| `cylinder-volume-calculator` ✅ | Cylinder Volume Calculator | 1 |
+| `cone-volume-calculator` ✅ | Cone Volume Calculator | 1 |
+| `slope-calculator` ✅ | Slope Calculator | 1 |
+| `distance-calculator` ✅ | Distance Calculator | 1 |
+| `midpoint-calculator` ✅ | Midpoint Calculator | 1 |
+| `random-number-picker` ✅ | Random Number Picker | 1 |
+| `sig-fig-calculator` ✅ | Sig Fig Calculator | 1 |
+| `scientific-notation-converter` ✅ | Scientific Notation Converter | 1 |
+| `binary-calculator` ✅ | Binary Calculator | 1 |
+| `hex-calculator` ✅ | HEX Calculator | 1 |
+| `ohms-law-calculator` ✅ | Ohms Law Calculator | 1 |
+| `resistor-color-code-calculator` ✅ | Resistor Color Code Calculator | 1 |
+| `voltage-drop-calculator` ✅ | Voltage Drop Calculator | 1 |
 
 ### 4.9 Finance (`finance`)
 
@@ -556,6 +622,15 @@ Notes: HSN data must be bundled as a static JSON file (no API calls). Tax rates 
 | `faq-schema-generator` ✅ | FAQ Schema Generator | 2 |
 | `sitemap-xml-generator` ✅ | Sitemap XML Generator | 2 |
 | `social-post-preview` ✅ | Social Media Post Preview | 3 |
+| `twitter-card-generator` ✅ | Twitter Card Generator | 1 |
+| `article-schema-generator` ✅ | Article Schema Generator | 1 |
+| `local-business-schema-generator` ✅ | Local Business Schema Generator | 1 |
+| `breadcrumb-schema-generator` ✅ | Breadcrumb Schema Generator | 1 |
+| `sitemap-xml-generator-from-list` ✅ | Sitemap XML Generator from List | 1 |
+| `title-tag-length-checker` ✅ | Title Tag Length Checker | 1 |
+| `meta-description-length-checker` ✅ | Meta Description Length Checker | 1 |
+| `serp-snippet-preview` ✅ | SERP Snippet Preview | 1 |
+| `hreflang-tag-generator` ✅ | Hreflang Tag Generator | 1 |
 
 ### 4.14 Random and fun (`fun`)
 
@@ -759,4 +834,4 @@ Rule of thumb: add a variant only if people search that exact phrase and the pag
 
 ## 8. Counts
 
-567 tools: 446 tools after phase 7, 25 security tools in phase 8, 22 PDF tools in phase 9, 25 text tools in phase 10, 25 developer tools in phase 11, and 24 text tools in phase 12 — glitch/zalgo/vaporwave styling, punctuation and number removal, email/URL/number/hashtag extraction, word frequency, list and text formatting, Markdown preview, emoji tools, Unicode lookup and decoding, and tweet/bio/SMS counters. To go further, continue with the browser-buildable backlog in batches of about 25 tools.
+642 tools: 446 tools after phase 7, 25 security tools in phase 8, 22 PDF tools in phase 9, 25 text tools in phase 10, 25 developer tools in phase 11, 24 text tools in phase 12, 25 unit converter tools in phase 13, 25 math calculator tools in phase 14, and 25 geometry, number, SEO and schema tools in phase 15. To go further, continue with the browser-buildable backlog in batches of about 25 tools.
