@@ -177,6 +177,81 @@ Format: `slug` — H1 — phase. Statuses: ✅ = already in the registry (check 
 | `ico-converter` ✅ | Image to ICO Converter | 2 |
 | `remove-background` ✅ | Remove Image Background | 3 |
 | `image-upscaler` ✅ | Image Upscaler | 3 |
+| `avif-to-bmp` ✅ | AVIF to BMP Converter | 2 |
+| `avif-to-gif` ✅ | AVIF to GIF Converter | 2 |
+| `avif-to-ico` ✅ | AVIF to ICO Converter | 2 |
+| `avif-to-png` ✅ | AVIF to PNG Converter | 2 |
+| `avif-to-tiff` ✅ | AVIF to TIFF Converter | 2 |
+| `avif-to-webp` ✅ | AVIF to WebP Converter | 2 |
+| `bmp-to-avif` ✅ | BMP to AVIF Converter | 2 |
+| `bmp-to-gif` ✅ | BMP to GIF Converter | 2 |
+| `bmp-to-ico` ✅ | BMP to ICO Converter | 2 |
+| `bmp-to-jpg` ✅ | BMP to JPG Converter | 2 |
+| `bmp-to-png` ✅ | BMP to PNG Converter | 2 |
+| `bmp-to-tiff` ✅ | BMP to TIFF Converter | 2 |
+| `bmp-to-webp` ✅ | BMP to WebP Converter | 2 |
+| `gif-to-avif` ✅ | GIF to AVIF Converter | 2 |
+| `gif-to-bmp` ✅ | GIF to BMP Converter | 2 |
+| `gif-to-ico` ✅ | GIF to ICO Converter | 2 |
+| `gif-to-jpg` ✅ | GIF to JPG Converter | 2 |
+| `gif-to-png` ✅ | GIF to PNG Converter | 2 |
+| `gif-to-tiff` ✅ | GIF to TIFF Converter | 2 |
+| `gif-to-webp` ✅ | GIF to WebP Converter | 2 |
+| `heic-to-avif` ✅ | HEIC to AVIF Converter | 2 |
+| `heic-to-bmp` ✅ | HEIC to BMP Converter | 2 |
+| `heic-to-gif` ✅ | HEIC to GIF Converter | 2 |
+| `heic-to-ico` ✅ | HEIC to ICO Converter | 2 |
+| `heic-to-tiff` ✅ | HEIC to TIFF Converter | 2 |
+| `heic-to-webp` ✅ | HEIC to WebP Converter | 2 |
+| `jpg-to-bmp` ✅ | JPG to BMP Converter | 2 |
+| `jpg-to-gif` ✅ | JPG to GIF Converter | 2 |
+| `jpg-to-ico` ✅ | JPG to ICO Converter | 2 |
+| `jpg-to-tiff` ✅ | JPG to TIFF Converter | 2 |
+| `png-to-avif` ✅ | PNG to AVIF Converter | 2 |
+| `png-to-bmp` ✅ | PNG to BMP Converter | 2 |
+| `png-to-gif` ✅ | PNG to GIF Converter | 2 |
+| `png-to-ico` ✅ | PNG to ICO Converter | 2 |
+| `amazon-product-image-resizer` ✅ | Amazon Product Image Resizer | 1 |
+| `discord-avatar-resizer` ✅ | Discord Avatar Resizer | 1 |
+| `etsy-listing-image-resizer` ✅ | Etsy Listing Image Resizer | 1 |
+| `facebook-cover-photo-resizer` ✅ | Facebook Cover Photo Resizer | 1 |
+| `facebook-post-size-resizer` ✅ | Facebook Post Size Resizer | 1 |
+| `flipkart-product-image-resizer` ✅ | Flipkart Product Image Resizer | 1 |
+| `google-business-photo-resizer` ✅ | Google Business Photo Resizer | 1 |
+| `instagram-post-size-resizer` ✅ | Instagram Post Size Resizer | 1 |
+| `instagram-reel-cover-resizer` ✅ | Instagram Reel Cover Resizer | 1 |
+| `instagram-story-size-resizer` ✅ | Instagram Story Size Resizer | 1 |
+| `linkedin-banner-resizer` ✅ | Linkedin Banner Resizer | 1 |
+| `linkedin-post-size-resizer` ✅ | Linkedin Post Size Resizer | 1 |
+| `pinterest-pin-size-resizer` ✅ | Pinterest Pin Size Resizer | 1 |
+| `compress-jpg-to-50kb` ✅ | Compress JPG to 50kb | 1 |
+| `compress-jpg-to-200kb` ✅ | Compress JPG to 200kb | 1 |
+| `compress-png-to-200kb` ✅ | Compress PNG to 200kb | 1 |
+| `compress-gif` ✅ | Compress GIF | 1 |
+| `compress-webp` ✅ | Compress WebP | 1 |
+| `add-background-to-image` ✅ | Add Background to Image | 1 |
+| `add-shadow-to-image` ✅ | Add Shadow to Image | 1 |
+| `banner-maker` ✅ | Banner Maker | 2 |
+| `black-and-white-photo` ✅ | Black and White Photo | 1 |
+| `brightness-contrast-editor` ✅ | Brightness Contrast Editor | 1 |
+| `change-image-dpi` ✅ | Change Image DPI | 1 |
+| `circle-image-cropper` ✅ | Circle Image Cropper | 1 |
+| `color-replace-in-image` ✅ | Color Replace in Image | 1 |
+| `duotone-image-maker` ✅ | Duotone Image Maker | 1 |
+| `image-aspect-ratio-changer` ✅ | Image Aspect Ratio Changer | 1 |
+| `image-comparison-slider` ✅ | Image Comparison Slider | 2 |
+| `image-cropper-by-ratio` ✅ | Image Cropper by Ratio | 1 |
+| `image-dpi-checker` ✅ | Image DPI Checker | 1 |
+| `image-flip-horizontal` ✅ | Image Flip Horizontal | 1 |
+| `image-merger` ✅ | Image Merger | 2 |
+| `image-sharpener` ✅ | Image Sharpener | 1 |
+| `image-size-checker` ✅ | Image Size Checker | 1 |
+| `image-splitter` ✅ | Image Splitter | 2 |
+| `image-to-pixel-art` ✅ | Image to Pixel Art | 1 |
+| `image-to-svg-tracer` ✅ | Image to SVG Tracer | 2 |
+| `mirror-image` ✅ | Mirror Image | 1 |
+| `photo-filter-editor` ✅ | Photo Filter Editor | 1 |
+| `favicon-sizes-generator` ✅ | Favicon Sizes Generator | 1 |
 
 ### 4.3 Text (`text`)
 
@@ -834,4 +909,4 @@ Rule of thumb: add a variant only if people search that exact phrase and the pag
 
 ## 8. Counts
 
-642 tools: 446 tools after phase 7, 25 security tools in phase 8, 22 PDF tools in phase 9, 25 text tools in phase 10, 25 developer tools in phase 11, 24 text tools in phase 12, 25 unit converter tools in phase 13, 25 math calculator tools in phase 14, and 25 geometry, number, SEO and schema tools in phase 15. To go further, continue with the browser-buildable backlog in batches of about 25 tools.
+717 tools: 446 tools after phase 7, 25 security tools in phase 8, 22 PDF tools in phase 9, 25 text tools in phase 10, 25 developer tools in phase 11, 24 text tools in phase 12, 25 unit converter tools in phase 13, 25 math calculator tools in phase 14, 25 geometry, number, SEO and schema tools in phase 15, and 75 image tools in phases 16–18. To go further, continue with the browser-buildable backlog in batches of about 25 tools.

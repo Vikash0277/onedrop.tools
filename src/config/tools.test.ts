@@ -1394,3 +1394,136 @@ test("phase 15 math and SEO tools meet SEO requirements", () => {
     }
   }
 });
+
+
+test("phase 16 image tools meet SEO requirements", () => {
+  const batchSlugs = new Set([
+    "add-background-to-image",
+    "add-shadow-to-image",
+    "amazon-product-image-resizer",
+    "avif-to-bmp",
+    "avif-to-gif",
+    "avif-to-ico",
+    "avif-to-png",
+    "avif-to-tiff",
+    "avif-to-webp",
+    "banner-maker",
+    "black-and-white-photo",
+    "bmp-to-avif",
+    "bmp-to-gif",
+    "bmp-to-ico",
+    "bmp-to-jpg",
+    "bmp-to-png",
+    "bmp-to-tiff",
+    "bmp-to-webp",
+    "brightness-contrast-editor",
+    "change-image-dpi",
+    "circle-image-cropper",
+    "color-replace-in-image",
+    "compress-gif",
+    "compress-jpg-to-200kb",
+    "compress-jpg-to-50kb",
+  ]);
+  const tools = TOOLS.filter((tool) => batchSlugs.has(tool.slug));
+  assert.equal(tools.length, 25);
+  for (const tool of tools) {
+    assert.equal(tool.category, "image", `${tool.slug} is in the wrong category`);
+    assert.ok(`${tool.seoTitle} | tooldrop`.length <= 60, `${tool.slug} seoTitle is too long`);
+    assert.ok(tool.seoDescription.length >= 140 && tool.seoDescription.length <= 160, `${tool.slug} seoDescription length is ${tool.seoDescription.length}`);
+    assert.ok(tool.intro && tool.intro.length > 80, `${tool.slug} needs an intro`);
+    assert.ok(tool.howTo && tool.howTo.length >= 3 && tool.howTo.length <= 5, `${tool.slug} needs 3-5 how-to steps`);
+    assert.ok(tool.faqs.length >= 3 && tool.faqs.length <= 5, `${tool.slug} needs 3-5 FAQs`);
+    assert.ok(tool.related && tool.related.length >= 4 && tool.related.length <= 6, `${tool.slug} needs 4-6 related links`);
+    for (const related of tool.related ?? []) {
+      assert.ok(TOOLS.some((entry) => entry.slug === related), `${tool.slug} related slug missing: ${related}`);
+    }
+  }
+});
+
+test("phase 17 image tools meet SEO requirements", () => {
+  const batchSlugs = new Set([
+    "compress-png-to-200kb",
+    "compress-webp",
+    "discord-avatar-resizer",
+    "duotone-image-maker",
+    "etsy-listing-image-resizer",
+    "facebook-cover-photo-resizer",
+    "facebook-post-size-resizer",
+    "favicon-sizes-generator",
+    "flipkart-product-image-resizer",
+    "gif-to-avif",
+    "gif-to-bmp",
+    "gif-to-ico",
+    "gif-to-jpg",
+    "gif-to-png",
+    "gif-to-tiff",
+    "gif-to-webp",
+    "google-business-photo-resizer",
+    "heic-to-avif",
+    "heic-to-bmp",
+    "heic-to-gif",
+    "heic-to-ico",
+    "heic-to-tiff",
+    "heic-to-webp",
+    "image-aspect-ratio-changer",
+    "image-comparison-slider",
+  ]);
+  const tools = TOOLS.filter((tool) => batchSlugs.has(tool.slug));
+  assert.equal(tools.length, 25);
+  for (const tool of tools) {
+    assert.equal(tool.category, "image", `${tool.slug} is in the wrong category`);
+    assert.ok(`${tool.seoTitle} | tooldrop`.length <= 60, `${tool.slug} seoTitle is too long`);
+    assert.ok(tool.seoDescription.length >= 140 && tool.seoDescription.length <= 160, `${tool.slug} seoDescription length is ${tool.seoDescription.length}`);
+    assert.ok(tool.intro && tool.intro.length > 80, `${tool.slug} needs an intro`);
+    assert.ok(tool.howTo && tool.howTo.length >= 3 && tool.howTo.length <= 5, `${tool.slug} needs 3-5 how-to steps`);
+    assert.ok(tool.faqs.length >= 3 && tool.faqs.length <= 5, `${tool.slug} needs 3-5 FAQs`);
+    assert.ok(tool.related && tool.related.length >= 4 && tool.related.length <= 6, `${tool.slug} needs 4-6 related links`);
+    for (const related of tool.related ?? []) {
+      assert.ok(TOOLS.some((entry) => entry.slug === related), `${tool.slug} related slug missing: ${related}`);
+    }
+  }
+});
+
+test("phase 18 image tools meet SEO requirements", () => {
+  const batchSlugs = new Set([
+    "image-cropper-by-ratio",
+    "image-dpi-checker",
+    "image-flip-horizontal",
+    "image-merger",
+    "image-sharpener",
+    "image-size-checker",
+    "image-splitter",
+    "image-to-pixel-art",
+    "image-to-svg-tracer",
+    "instagram-post-size-resizer",
+    "instagram-reel-cover-resizer",
+    "instagram-story-size-resizer",
+    "jpg-to-bmp",
+    "jpg-to-gif",
+    "jpg-to-ico",
+    "jpg-to-tiff",
+    "linkedin-banner-resizer",
+    "linkedin-post-size-resizer",
+    "mirror-image",
+    "photo-filter-editor",
+    "pinterest-pin-size-resizer",
+    "png-to-avif",
+    "png-to-bmp",
+    "png-to-gif",
+    "png-to-ico",
+  ]);
+  const tools = TOOLS.filter((tool) => batchSlugs.has(tool.slug));
+  assert.equal(tools.length, 25);
+  for (const tool of tools) {
+    assert.equal(tool.category, "image", `${tool.slug} is in the wrong category`);
+    assert.ok(`${tool.seoTitle} | tooldrop`.length <= 60, `${tool.slug} seoTitle is too long`);
+    assert.ok(tool.seoDescription.length >= 140 && tool.seoDescription.length <= 160, `${tool.slug} seoDescription length is ${tool.seoDescription.length}`);
+    assert.ok(tool.intro && tool.intro.length > 80, `${tool.slug} needs an intro`);
+    assert.ok(tool.howTo && tool.howTo.length >= 3 && tool.howTo.length <= 5, `${tool.slug} needs 3-5 how-to steps`);
+    assert.ok(tool.faqs.length >= 3 && tool.faqs.length <= 5, `${tool.slug} needs 3-5 FAQs`);
+    assert.ok(tool.related && tool.related.length >= 4 && tool.related.length <= 6, `${tool.slug} needs 4-6 related links`);
+    for (const related of tool.related ?? []) {
+      assert.ok(TOOLS.some((entry) => entry.slug === related), `${tool.slug} related slug missing: ${related}`);
+    }
+  }
+});

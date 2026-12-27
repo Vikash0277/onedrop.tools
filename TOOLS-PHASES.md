@@ -2,16 +2,16 @@
 
 Single source of truth for what is built and what comes next. Use this file with `AGENTS.md`, `TOOLS-SEO.md`, `TOOL-CARDS.md` and `TOOLS-INDIA.md`. Every phase is a small, shippable batch of browser-only tools. Do not rename or delete an existing public slug.
 
-## Status at phase 15
+## Status at phase 18
 
-- **Registry:** 932 slugs — 642 catalog tools built in phases 1–15 plus 290 generated India presets from `indian-tools` (see `TOOLS-INDIA.md`).
-- **Remaining browser-buildable backlog:** 504 tools, planned below as phases 16–35 (25 tools per phase, with the final phase at 29).
+- **Registry:** 1007 slugs — 717 catalog tools built in phases 1–18 plus 290 generated India presets from `indian-tools` (see `TOOLS-INDIA.md`).
+- **Remaining browser-buildable backlog:** 429 tools, planned below as phases 19–35 (25 tools per phase, with the final phase at 29).
 - **Out of scope for these phases:** Backend and Hybrid entries need a server, API or other non-browser capability. Do not add them unless the product scope changes explicitly.
-- **Branch used for phases 12–15:** `indian-tools` (pushed to `origin/indian-tools`). `main` is still at phase 11; merge or branch from the current tip before starting phase 16.
+- **Branch used for phases 12–18:** `main` (phases 12–15 were merged from `indian-tools`, and phases 16–18 were built directly on `main`).
 
 ## How another agent continues
 
-1. Pick the first unfinished phase (currently **phase 16**). Check every slug in `src/config/tools.ts` first; if an entry already exists, skip it and keep the batch near 25.
+1. Pick the first unfinished phase (currently **phase 19**). Check every slug in `src/config/tools.ts` first; if an entry already exists, skip it and keep the batch near 25.
 2. Add pure logic in `src/lib/engines/` with tests (`node:test`) and a small client component in `src/components/tools/`. Reuse shared pieces: `MathCalcTool.tsx` for field-driven calculators, `SeoDefinitionTool.tsx` for field-driven generators, `UnitPairTools.tsx` for one-factor unit pairs, `TextTransformStudio.tsx` for text transforms, and `ResultActions.tsx` for copy/download.
 3. Register each tool in `src/config/tools.ts` (`slug`, `name`, `shortDesc`, `category`, `keywords`, `span`, `iconName`, unique card `preview`, `seoTitle`, `seoDescription`, `intro`, `howTo`, `related`, `faqs`) and wire its component in `src/components/tools/ToolRenderer.tsx`.
 4. Add all its slugs to `src/components/tools/ToolRenderer.tsx`, add a batch test in `src/config/tools.test.ts`, and add rows to `TOOLS-SEO.md`.
@@ -40,139 +40,52 @@ Single source of truth for what is built and what comes next. Use this file with
 | 13 | Unit-pair converters | 25 | ✅ Built |
 | 14 | Math and statistics calculators | 25 | ✅ Built |
 | 15 | Geometry/number/electrical calculators + SEO/schema generators | 25 | ✅ Built |
-
+| 16 | Image tools (formats, compression, transforms, effects) | 25 | ✅ Built |
+| 17 | Image tools (more converters, social sizes, favicon, comparison) | 25 | ✅ Built |
+| 18 | Image tools (platform resizers, effects, composer, tracers) | 25 | ✅ Built |
 
 ### Phase 12 — text tools (24)
 
 `glitch-text-generator`, `vaporwave-text-generator`, `remove-punctuation`, `remove-numbers-from-text`, `extract-emails-from-text`, `extract-urls-from-text`, `extract-numbers-from-text`, `extract-hashtags`, `word-frequency-counter`, `list-to-text`, `random-sentence-generator`, `text-splitter`, `text-joiner`, `text-truncator`, `text-padder`, `markdown-previewer`, `text-to-emoji`, `emoji-picker`, `unicode-character-lookup`, `unicode-to-text`, `zalgo-text-generator`, `tweet-character-counter`, `bio-character-counter`, `sms-character-counter`
 
-
 ### Phase 13 — unit-pair converters (25)
 
 Implemented in `src/lib/engines/unitPairs.ts` + `src/components/tools/utilities/UnitPairTools.tsx`; tests in `unitPairs.test.ts`. Each pair links back to its main converter.
 
-
 `km-to-m`, `km-to-feet`, `km-to-inches`, `km-to-cm`, `miles-to-feet`, `m-to-feet`, `feet-to-inches`, `cm-to-feet`, `kg-to-g`, `lbs-to-oz`, `lbs-to-g`, `g-to-oz`, `oz-to-g`, `liters-to-ml`, `gallons-to-liters`, `cups-to-ml`, `sq-ft-to-sq-yards`, `acres-to-sq-ft`, `hectares-to-sq-m`, `hours-to-minutes`, `minutes-to-seconds`, `days-to-hours`, `kb-to-mb`, `kmh-to-mph`, `celsius-to-kelvin`
-
 
 ### Phase 14 — math and statistics calculators (25)
 
 Implemented in `src/lib/engines/mathPhase1.ts` + `src/components/tools/utilities/MathCalcTool.tsx`; tests in `mathPhase1.test.ts`.
 
-
 `percentage-difference-calculator`, `percentage-increase-calculator`, `percentage-decrease-calculator`, `mean-median-mode-calculator`, `proportion-calculator`, `mixed-number-calculator`, `exponent-calculator`, `square-root-calculator`, `cube-root-calculator`, `log-calculator`, `factorial-calculator`, `prime-factorization-calculator`, `gcd-calculator`, `lcm-calculator`, `linear-equation-solver`, `system-of-equations-solver`, `variance-calculator`, `permutation-calculator`, `combination-calculator`, `probability-calculator`, `determinant-calculator`, `vector-calculator`, `triangle-calculator`, `pythagorean-theorem-calculator`, `circle-calculator`
-
 
 ### Phase 15 — geometry, number, electrical and SEO tools (25)
 
 Math component: `src/lib/engines/mathPhase2.ts` (`MathCalcTool.tsx`); SEO component: `src/lib/engines/seoPhase2.ts` + `src/components/tools/utilities/SeoDefinitionTool.tsx`; tests in `mathPhase2.test.ts` and `seoPhase2.test.ts`.
 
-
 `rectangle-area-calculator`, `triangle-area-calculator`, `sphere-volume-calculator`, `cylinder-volume-calculator`, `cone-volume-calculator`, `slope-calculator`, `distance-calculator`, `midpoint-calculator`, `random-number-picker`, `sig-fig-calculator`, `scientific-notation-converter`, `binary-calculator`, `hex-calculator`, `ohms-law-calculator`, `resistor-color-code-calculator`, `voltage-drop-calculator`, `twitter-card-generator`, `article-schema-generator`, `local-business-schema-generator`, `breadcrumb-schema-generator`, `sitemap-xml-generator-from-list`, `title-tag-length-checker`, `meta-description-length-checker`, `serp-snippet-preview`, `hreflang-tag-generator`
+
+### Phase 16 — image tools, part 1 (25)
+
+Core codec and effect helpers live in `src/lib/engines/imageCodec.ts`, `src/lib/engines/imageStudio.ts`, `src/lib/imageCodecClient.ts` and `src/lib/avifCodec.ts`; tests are in `src/lib/engines/imageCodec.test.ts`. Shared UI components live under `src/components/tools/image/` (`ImageFormatConversionTool`, `ImageCompressionPhaseTools`, `PlatformResizerTool`, `ImageTransformStudio`, `ImageEffectStudio`).
+
+`add-background-to-image`, `add-shadow-to-image`, `amazon-product-image-resizer`, `avif-to-bmp`, `avif-to-gif`, `avif-to-ico`, `avif-to-png`, `avif-to-tiff`, `avif-to-webp`, `banner-maker`, `black-and-white-photo`, `bmp-to-avif`, `bmp-to-gif`, `bmp-to-ico`, `bmp-to-jpg`, `bmp-to-png`, `bmp-to-tiff`, `bmp-to-webp`, `brightness-contrast-editor`, `change-image-dpi`, `circle-image-cropper`, `color-replace-in-image`, `compress-gif`, `compress-jpg-to-200kb`, `compress-jpg-to-50kb`
+
+### Phase 17 — image tools, part 2 (25)
+
+`compress-png-to-200kb`, `compress-webp`, `discord-avatar-resizer`, `duotone-image-maker`, `etsy-listing-image-resizer`, `facebook-cover-photo-resizer`, `facebook-post-size-resizer`, `favicon-sizes-generator`, `flipkart-product-image-resizer`, `gif-to-avif`, `gif-to-bmp`, `gif-to-ico`, `gif-to-jpg`, `gif-to-png`, `gif-to-tiff`, `gif-to-webp`, `google-business-photo-resizer`, `heic-to-avif`, `heic-to-bmp`, `heic-to-gif`, `heic-to-ico`, `heic-to-tiff`, `heic-to-webp`, `image-aspect-ratio-changer`, `image-comparison-slider`
+
+### Phase 18 — image tools, part 3 (25)
+
+`image-cropper-by-ratio`, `image-dpi-checker`, `image-flip-horizontal`, `image-merger`, `image-sharpener`, `image-size-checker`, `image-splitter`, `image-to-pixel-art`, `image-to-svg-tracer`, `instagram-post-size-resizer`, `instagram-reel-cover-resizer`, `instagram-story-size-resizer`, `jpg-to-bmp`, `jpg-to-gif`, `jpg-to-ico`, `jpg-to-tiff`, `linkedin-banner-resizer`, `linkedin-post-size-resizer`, `mirror-image`, `photo-filter-editor`, `pinterest-pin-size-resizer`, `png-to-avif`, `png-to-bmp`, `png-to-gif`, `png-to-ico`
 
 
 ## Remaining browser backlog by phase
 
-Category totals in the remaining backlog: Image 117, Converters 117, Developer 65, Finance 23, Random and Fun 23, Design 20, Date and Time 19, QR and Barcodes 17, Audio and Video 16, Sharing and Storage 14, Construction 13, Security 12, Education 12, Health 8, India Business 8, Network 8, Documents 6, SEO and Web 4, Text 2.
-
+Category totals in the remaining backlog: Image 42, Converters 117, Developer 65, Finance 23, Random and Fun 23, Design 20, Date and Time 19, QR and Barcodes 17, Audio and Video 16, Sharing and Storage 14, Construction 13, Security 12, Education 12, Health 8, India Business 8, Network 8, Documents 6, SEO and Web 4, Text 2.
 
 Each phase below lists `slug` — suggested H1/working title (category, base/variant). Titles not recovered from the old backlog list are derived from the slug; write an original H1 that follows `TOOLS-SEO.md` when building. Always check the live registry before starting because other agents may have completed a phase or added nearby tools.
-
-### Phase 16 — 25 tools
-
-**Image** (25)
-
-- `add-background-to-image` — Add Background to Image (base)
-- `add-shadow-to-image` — Add Shadow to Image (base)
-- `amazon-product-image-resizer` — Amazon Product Image Resizer (variant)
-- `avif-to-bmp` — AVIF to BMP (variant)
-- `avif-to-gif` — AVIF to GIF (variant)
-- `avif-to-ico` — AVIF to ICO (variant)
-- `avif-to-png` — AVIF to PNG (variant)
-- `avif-to-tiff` — AVIF to TIFF (variant)
-- `avif-to-webp` — AVIF to WebP (variant)
-- `banner-maker` — Banner Maker (base)
-- `black-and-white-photo` — Black and White Photo (base)
-- `bmp-to-avif` — BMP to AVIF (variant)
-- `bmp-to-gif` — BMP to GIF (variant)
-- `bmp-to-ico` — BMP to ICO (variant)
-- `bmp-to-jpg` — BMP to JPG (variant)
-- `bmp-to-png` — BMP to PNG (variant)
-- `bmp-to-tiff` — BMP to TIFF (variant)
-- `bmp-to-webp` — BMP to WebP (variant)
-- `brightness-contrast-editor` — Brightness Contrast Editor (base)
-- `change-image-dpi` — Change Image DPI (base)
-- `circle-image-cropper` — Circle Image Cropper (base)
-- `color-replace-in-image` — Color Replace in Image (base)
-- `compress-gif` — Compress GIF (base)
-- `compress-jpg-to-200kb` — Compress JPG to 200kb (variant)
-- `compress-jpg-to-50kb` — Compress JPG to 50kb (variant)
-
-**Done when:** tests, typecheck, lint, slug check and build pass; all three themes and breakpoints verified; `TOOLS-SEO.md` and this phase marked complete.
-
-### Phase 17 — 25 tools
-
-**Image** (25)
-
-- `compress-png-to-200kb` — Compress PNG to 200kb (variant)
-- `compress-webp` — Compress WebP (base)
-- `discord-avatar-resizer` — Discord Avatar Resizer (variant)
-- `duotone-image-maker` — Duotone Image Maker (base)
-- `etsy-listing-image-resizer` — Etsy Listing Image Resizer (variant)
-- `facebook-cover-photo-resizer` — Facebook Cover Photo Resizer (variant)
-- `facebook-post-size-resizer` — Facebook Post Size Resizer (variant)
-- `favicon-sizes-generator` — Favicon Sizes Generator (variant)
-- `flipkart-product-image-resizer` — Flipkart Product Image Resizer (variant)
-- `gif-to-avif` — GIF to AVIF (variant)
-- `gif-to-bmp` — GIF to BMP (variant)
-- `gif-to-ico` — GIF to ICO (variant)
-- `gif-to-jpg` — GIF to JPG (variant)
-- `gif-to-png` — GIF to PNG (variant)
-- `gif-to-tiff` — GIF to TIFF (variant)
-- `gif-to-webp` — GIF to WebP (variant)
-- `google-business-photo-resizer` — Google Business Photo Resizer (variant)
-- `heic-to-avif` — HEIC to AVIF (variant)
-- `heic-to-bmp` — HEIC to BMP (variant)
-- `heic-to-gif` — HEIC to GIF (variant)
-- `heic-to-ico` — HEIC to ICO (variant)
-- `heic-to-tiff` — HEIC to TIFF (variant)
-- `heic-to-webp` — HEIC to WebP (variant)
-- `image-aspect-ratio-changer` — Image Aspect Ratio Changer (base)
-- `image-comparison-slider` — Image Comparison Slider (base)
-
-**Done when:** tests, typecheck, lint, slug check and build pass; all three themes and breakpoints verified; `TOOLS-SEO.md` and this phase marked complete.
-
-### Phase 18 — 25 tools
-
-**Image** (25)
-
-- `image-cropper-by-ratio` — Image Cropper by Ratio (base)
-- `image-dpi-checker` — Image DPI Checker (base)
-- `image-flip-horizontal` — Image Flip Horizontal (base)
-- `image-merger` — Image Merger (base)
-- `image-sharpener` — Image Sharpener (base)
-- `image-size-checker` — Image Size Checker (base)
-- `image-splitter` — Image Splitter (base)
-- `image-to-pixel-art` — Image to Pixel Art (base)
-- `image-to-svg-tracer` — Image to SVG Tracer (base)
-- `instagram-post-size-resizer` — Instagram Post Size Resizer (variant)
-- `instagram-reel-cover-resizer` — Instagram Reel Cover Resizer (variant)
-- `instagram-story-size-resizer` — Instagram Story Size Resizer (variant)
-- `jpg-to-bmp` — JPG to BMP (variant)
-- `jpg-to-gif` — JPG to GIF (variant)
-- `jpg-to-ico` — JPG to ICO (variant)
-- `jpg-to-tiff` — JPG to TIFF (variant)
-- `linkedin-banner-resizer` — Linkedin Banner Resizer (variant)
-- `linkedin-post-size-resizer` — Linkedin Post Size Resizer (variant)
-- `mirror-image` — Mirror Image (base)
-- `photo-filter-editor` — Photo Filter Editor (base)
-- `pinterest-pin-size-resizer` — Pinterest Pin Size Resizer (variant)
-- `png-to-avif` — PNG to AVIF (variant)
-- `png-to-bmp` — PNG to BMP (variant)
-- `png-to-gif` — PNG to GIF (variant)
-- `png-to-ico` — PNG to ICO (variant)
-
-**Done when:** tests, typecheck, lint, slug check and build pass; all three themes and breakpoints verified; `TOOLS-SEO.md` and this phase marked complete.
 
 ### Phase 19 — 25 tools
 
@@ -789,5 +702,5 @@ Each phase below lists `slug` — suggested H1/working title (category, base/var
 - **Audio and video (16 left):** lazy-load WASM/ffmpeg only inside the tool, warn about bundle size, use a Worker with progress/cancel for long files, and never upload media. Browser support varies by codec; show a clear unsupported-codec error.
 - **Sharing and storage (14 left), Network (8 left):** keep strictly browser-local unless a tool is a pure explainer/generator. Do not add URL shorteners, file-sharing uploads, IP lookups or any server-dependent utility; re-scope or skip such slugs and note the decision here. Network calculators like CIDR/subnet math are fine.
 - **Construction (13), Education (12), Health (8), India Business (8), Documents (6), SEO and Web (4), Text (2):** apply the same field-driven and transform patterns. Health tools need a general-information notice; India business/tax tools need dated data files and the not-advice notice; document converters must not invent official certificates. Remaining SEO tools are simple generators/checks using `SeoDefinitionTool.tsx` when field-driven.
-- **Backend/Hybrid backlog:** not listed here and not part of phases 16–35. If the product later allows paid/self-hosted server work, add a separate opt-in roadmap with privacy review first.
+- **Backend/Hybrid backlog:** not listed here and not part of phases 19–35. If the product later allows paid/self-hosted server work, add a separate opt-in roadmap with privacy review first.
 
