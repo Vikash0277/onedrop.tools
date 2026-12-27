@@ -337,6 +337,369 @@ export function isToolCategory(value: string | null): value is ToolCategory {
   return value !== null && value in CATEGORY_META;
 }
 
+const INDIA_LAND_SLUGS = [
+  "land-area-converter-india","bigha-to-sq-ft","bigha-to-acre","bigha-to-sq-m",
+  "bigha-to-hectare","bigha-to-guntha","biswa-to-sq-ft","biswa-to-bigha","gaj-to-sq-ft",
+  "sq-yard-to-gaj","gaj-to-sq-m","guntha-to-sq-ft","guntha-to-acre","acre-to-guntha",
+  "acre-to-bigha","acre-to-hectare","acre-to-sq-ft","hectare-to-acre","hectare-to-bigha",
+  "kanal-to-marla","kanal-to-sq-ft","marla-to-sq-ft","katha-to-sq-ft","cent-to-sq-ft",
+  "cent-to-acre","ground-to-sq-ft","are-to-sq-m","decimal-to-sq-ft","dhur-to-sq-ft",
+  "killa-to-acre","aankadam-to-sq-ft","sq-ft-to-gaj","sq-ft-to-bigha","sq-ft-to-cent",
+  "sq-ft-to-guntha","bigha-to-sq-ft-uttar-pradesh","bigha-to-sq-ft-rajasthan",
+  "bigha-to-sq-ft-punjab","bigha-to-sq-ft-haryana","bigha-to-sq-ft-gujarat",
+  "bigha-to-sq-ft-bihar","bigha-to-sq-ft-west-bengal","bigha-to-sq-ft-assam",
+  "bigha-to-sq-ft-himachal-pradesh","carpet-area-to-super-built-up-calculator",
+  "super-built-up-to-carpet-area-calculator","square-feet-calculator",
+  "property-price-per-sq-ft-calculator","house-construction-cost-calculator",
+  "property-tax-calculator","registration-fee-calculator","capital-gains-on-property-calculator",
+  "plot-area-calculator","home-loan-eligibility-calculator"
+];
+
+const INDIA_TRADITIONAL_SLUGS = [
+  "tola-to-gram","tola-to-kg","gram-to-tola","gold-weight-converter","ratti-to-gram",
+  "masha-to-gram","seer-to-kg","maund-to-kg","quintal-to-kg","kg-to-quintal",
+  "ton-to-quintal","gaj-to-meter","gaj-to-feet","kos-to-km","km-to-kos","hath-to-cm",
+  "indian-cooking-measurement-converter","katori-to-ml","indian-number-format-converter",
+  "lakh-to-crore","crore-to-lakh","lakh-to-thousand","rupees-to-lakh-converter",
+  "amount-in-words-hindi","cheque-amount-in-words-converter"
+];
+
+function titleFromIndiaSlug(slug: string): string {
+  return slug
+    .replace(/-calculator.*$/, " Calculator")
+    .replace(/-converter.*$/, " Converter")
+    .replace(/-resizer.*$/, " Resizer")
+    .split("-")
+    .map((word) => word === "sq" ? "Sq." : word === "ft" ? "Ft" : word === "kg" ? "kg" : word === "gaj" ? "Gaj" : word.charAt(0).toUpperCase() + word.slice(1))
+    .join(" ")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+function indiaSeoTitle(title: string): string {
+  const shortened = title.length > 28 ? `${title.slice(0, 27).trimEnd()}…` : title;
+  return `${shortened} — Free Tool`;
+}
+
+const INDIA_PHASE1_DEFINITIONS: ToolDefinition[] = [
+  ...INDIA_LAND_SLUGS.map((slug, index): ToolDefinition => ({
+    slug,
+    name: titleFromIndiaSlug(slug),
+    shortDesc: "Convert Indian land or property measurements with clear reference factors and a copyable browser-only result.",
+    category: "real-estate",
+    keywords: ["india", "land", "property", "area", "converter", "bigha", "sq ft"],
+    acceptedExtensions: [],
+    acceptedMimeTypes: [],
+    span: "md",
+    iconName: "Ruler",
+    seoTitle: indiaSeoTitle(titleFromIndiaSlug(slug)),
+    seoDescription: `Convert Indian land and property values for ${titleFromIndiaSlug(slug).toLowerCase()} with transparent assumptions and no file upload. Regional units remain estimates.`,
+    intro: `Use this browser-only calculator to work with the Indian land or property measurement named by this page. It shows the reference factor used and lets you override it when local records specify a different value.`,
+    howTo: ["Enter the source amount.", "Choose or confirm the source and result units.", "Use the displayed factor or enter a local factor.", "Copy or download the calculated result."],
+    faqs: [
+      { question: "Why can land unit values differ?", answer: "Units such as bigha and biswa vary by state and sometimes district, so the result is an estimate unless a local verified factor is supplied." },
+      { question: "Can I override the assumed factor?", answer: "Yes. Enter the square-feet value per source unit from a local revenue or survey record to recalculate." },
+      { question: "Does this provide a legal measurement?", answer: "No. Verify property boundaries and official records with the relevant land authority or a licensed surveyor." }
+    ],
+    preview: { kind: "equation", lines: [`India land preset ${index + 1}`, "Bigha to sq ft"] },
+    related: ["area-converter", "acres-to-square-feet", "sq-ft-to-sq-m", "rental-yield-calculator", "rent-vs-buy-calculator"]
+  })),
+  ...INDIA_TRADITIONAL_SLUGS.map((slug, index): ToolDefinition => ({
+    slug,
+    name: titleFromIndiaSlug(slug),
+    shortDesc: "Convert a traditional Indian weight or measurement locally with a clear reference factor and instant browser-only result.",
+    category: "utilities",
+    keywords: ["india", "traditional", "tola", "ratti", "gaj", "converter", "measurement"],
+    acceptedExtensions: [],
+    acceptedMimeTypes: [],
+    span: "md",
+    iconName: "ArrowLeftRight",
+    seoTitle: indiaSeoTitle(titleFromIndiaSlug(slug)),
+    seoDescription: `Convert traditional Indian weight, length or number values for ${titleFromIndiaSlug(slug).toLowerCase()} without uploading data or creating an account.`,
+    intro: `This utility converts the traditional Indian unit or number format named in the page title. Calculations run locally in the browser and use widely used reference factors.`,
+    howTo: ["Enter the value to convert.", "Confirm the conversion direction.", "Review the calculated result.", "Copy or download the result when needed."],
+    faqs: [
+      { question: "Are traditional unit factors standardized?", answer: "Some units have widely used reference factors, while regional usage can vary. Confirm important measurements with a local source." },
+      { question: "Is data sent to a server?", answer: "No. Conversion happens in the browser and is not uploaded or stored." },
+      { question: "Can I copy the result?", answer: "Yes. The result panel provides copy and download actions where supported." }
+    ],
+    preview: { kind: "equation", lines: [`India unit preset ${index + 1}`, "Tola / gaj / lakh"] },
+    related: ["weight-converter", "length-converter", "number-to-words", "area-converter", "unit-converter"]
+  }))
+];
+
+const INDIA_TAX_SAVINGS_SLUGS = [
+  "old-vs-new-tax-regime-calculator","new-tax-regime-calculator","old-tax-regime-calculator",
+  "section-80c-calculator","section-80d-limit-calculator","surcharge-calculator","tax-slab-finder",
+  "hra-exemption-calculator","epf-interest-calculator","vpf-calculator",
+  "nps-tax-benefit-calculator","atal-pension-calculator","kvp-calculator",
+  "senior-citizen-savings-scheme-calculator","post-office-mis-calculator","post-office-td-calculator",
+  "post-office-rd-calculator","tax-saving-fd-calculator","professional-tax-calculator",
+  "tds-on-rent-calculator","tds-section-finder","tds-rate-chart","esop-tax-calculator",
+  "epf-withdrawal-tax-calculator","in-hand-salary-calculator","ctc-calculator",
+  "financial-year-calculator","assessment-year-finder","gold-making-charges-calculator",
+  "gold-purity-karat-calculator","jewellery-price-calculator","education-loan-emi-calculator",
+  "credit-card-emi-calculator","loan-prepayment-calculator"
+];
+
+const INDIA_PHASE2_DEFINITIONS: ToolDefinition[] = INDIA_TAX_SAVINGS_SLUGS.map((slug, index): ToolDefinition => {
+  const title = titleFromIndiaSlug(slug);
+  return {
+    slug,
+    name: title,
+    shortDesc: "Estimate Indian tax, salary, savings or loan values locally with transparent assumptions and a copyable browser-only result.",
+    category: slug.includes("loan") || slug.includes("emi") ? "utilities" : "business",
+    keywords: ["india", "tax", "salary", "savings", "loan", "calculator", "financial year"],
+    acceptedExtensions: [],
+    acceptedMimeTypes: [],
+    span: "md",
+    iconName: "Calculator",
+    seoTitle: indiaSeoTitle(title),
+    seoDescription: `Calculate ${title.toLowerCase()} with transparent Indian financial assumptions. Inputs and results stay in your browser and are not uploaded or saved.`,
+    intro: `This browser-only utility estimates the Indian tax, salary, savings or loan value named on this page. It uses centralized assumptions with the applicable financial-year reference shown in the result.`,
+    howTo: ["Enter the required amount or date.", "Adjust the period or preset if available.", "Review the estimated result and assumptions.", "Copy or download the result for reference."],
+    faqs: [
+      { question: "Are these calculations tax or investment advice?", answer: "No. Results are general estimates only. For tax, legal or investment decisions, verify current rules with an adviser or official source." },
+      { question: "Are my financial inputs uploaded?", answer: "No. Inputs are processed locally in your browser and are not sent to a server." },
+      { question: "Why should rates be reviewed?", answer: "Tax slabs, scheme rates and thresholds can change through budgets or notifications. The page identifies the financial-year or review reference used." }
+    ],
+    preview: { kind: "equation", lines: [`India tax preset ${index + 1}`, "FY 2025-26"] },
+    related: ["income-tax-calculator-india", "salary-calculator-india", "tds-calculator", "ppf-calculator", "fd-calculator"]
+  };
+});
+
+const INDIA_PHASE3_SLUGS = [
+  "tax-invoice-generator","proforma-invoice-generator","bill-of-supply-generator",
+  "freelance-invoice-generator-india","debit-note-generator","packing-list-generator",
+  "gst-rate-finder","gst-state-code-list","gst-late-fee-calculator","gst-interest-calculator",
+  "composition-scheme-gst-calculator","reverse-charge-gst-calculator","invoice-number-generator",
+  "invoice-due-date-calculator","msme-late-payment-interest-calculator","eway-bill-json-generator",
+  "price-tag-generator","pf-calculator","esi-calculator","bonus-calculator","overtime-calculator",
+  "leave-encashment-calculator","notice-period-calculator"
+];
+
+const INDIA_PHASE3_DEFINITIONS: ToolDefinition[] = INDIA_PHASE3_SLUGS.map((slug, index): ToolDefinition => {
+  const title = titleFromIndiaSlug(slug);
+  return {
+    slug,
+    name: title,
+    shortDesc: "Generate or calculate Indian GST and business values locally with centralized reference data and a copyable browser-only result.",
+    category: "business",
+    keywords: ["india", "gst", "business", "invoice", "payroll", "calculator", "MSME"],
+    acceptedExtensions: [],
+    acceptedMimeTypes: [],
+    span: "md",
+    iconName: "Receipt",
+    seoTitle: indiaSeoTitle(title),
+    seoDescription: `Use ${title.toLowerCase()} in your browser for Indian GST and business calculations without uploading data or creating an account.`,
+    intro: `This browser-only Indian business utility calculates or generates the value named on this page from the inputs you provide. It uses centralized GST, state-code and payroll assumptions.`,
+    howTo: ["Enter the amount or document details.", "Choose any GST or payroll preset.", "Review the generated result.", "Copy or download the result when needed."],
+    faqs: [
+      { question: "Is this an official GST or government document?", answer: "No. It provides a browser-side reference estimate or template. Verify official filing values and formats before use." },
+      { question: "Are the entered business values uploaded?", answer: "No. Calculation and generation happen locally in the browser." },
+      { question: "Can GST rates or thresholds change?", answer: "Yes. GST rules and thresholds may change through notifications. Verify current official rates before filing or invoicing." }
+    ],
+    preview: { kind: "equation", lines: [`India business preset ${index + 1}`, "GST / payroll"] },
+    related: ["gst-calculator", "gst-invoice-generator", "gstin-validator", "tds-calculator", "invoice-generator"]
+  };
+});
+
+const INDIA_PHASE4_PHOTO_SLUGS = [
+  "passport-photo-resizer-india","aadhaar-photo-resizer","pan-card-photo-resizer","pan-signature-resizer",
+  "voter-id-photo-resizer","driving-licence-photo-resizer","ration-card-photo-resizer",
+  "ssc-photo-signature-resizer","upsc-photo-resizer","neet-photo-resizer","jee-photo-resizer",
+  "gate-photo-resizer","ibps-photo-resizer","sbi-po-photo-resizer","rrb-photo-resizer",
+  "exam-photo-resizer","signature-resizer-for-forms","thumb-impression-resizer","join-photo-and-signature",
+  "document-scanner","scan-document-to-pdf"
+];
+
+const INDIA_PHASE4_DOCUMENT_SLUGS = [
+  "leave-application-generator","application-letter-generator","school-leave-letter-generator",
+  "noc-letter-generator","bonafide-certificate-generator","cheque-writing-tool"
+];
+
+const INDIA_PHASE4_DEFINITIONS: ToolDefinition[] = [
+  ...INDIA_PHASE4_PHOTO_SLUGS.map((slug, index): ToolDefinition => {
+    const title = titleFromIndiaSlug(slug);
+    return {
+      slug,
+      name: title,
+      shortDesc: "Resize or prepare an Indian ID, exam or form image locally with a preset and browser-only download.",
+      category: "image",
+      keywords: ["india", "photo", "image", "exam", "aadhaar", "pan", "signature", "resize"],
+      acceptedExtensions: [".jpg", ".jpeg", ".png", ".webp"],
+      acceptedMimeTypes: ["image/jpeg", "image/png", "image/webp"],
+      span: "md",
+      iconName: "Image",
+      seoTitle: indiaSeoTitle(title),
+      seoDescription: `Prepare ${title.toLowerCase()} with a browser-only image preset. No upload is required, and generated files stay on your device.`,
+      intro: `This browser-only photo tool provides an Indian form or exam image preset. It processes the image locally and shows the target dimensions or file limit where available.`,
+      howTo: ["Choose the photo or signature image.", "Confirm the preset and output format.", "Review the resized preview.", "Download the result to your device."],
+      faqs: [
+        { question: "Are exam photo specifications guaranteed?", answer: "Specifications can change for each cycle. Verify the latest notice before submitting a resized image." },
+        { question: "Is the image uploaded?", answer: "No. Image processing runs in the browser and the file stays on your device." },
+        { question: "Can I change the output size?", answer: "Where supported, use the preset controls or a matching resize tool to adjust dimensions." }
+      ],
+      preview: { kind: "pages", from: 200, to: 230, label: `India image preset ${index + 1}` },
+      related: ["passport-size-photo-maker", "resize-image", "crop-image", "compress-jpg-to-100kb", "signature-resizer-for-forms"].filter((related) => related !== slug)
+    };
+  }),
+  ...INDIA_PHASE4_DOCUMENT_SLUGS.map((slug, index): ToolDefinition => {
+    const title = titleFromIndiaSlug(slug);
+    return {
+      slug,
+      name: title,
+      shortDesc: "Create a local editable Indian letter or document template with no server upload and clear template-only usage.",
+      category: "business",
+      keywords: ["india", "letter", "application", "template", "document", "noc", "certificate"],
+      acceptedExtensions: [],
+      acceptedMimeTypes: ["text/plain"],
+      span: "md",
+      iconName: "Receipt",
+      seoTitle: indiaSeoTitle(title),
+      seoDescription: `Create ${title.toLowerCase()} as an editable browser-only template. No document content is uploaded or stored.`,
+      intro: `This template utility prepares a plain-text Indian letter or application for editing and copying. It is not an official document or legal notice.`,
+      howTo: ["Enter the recipient and subject.", "Add the relevant details.", "Review the generated template.", "Copy or download it for local editing."],
+      faqs: [
+        { question: "Is this an official document?", answer: "No. It creates a template only and must not be presented as an official or signed document." },
+        { question: "Is entered document text uploaded?", answer: "No. All text processing happens locally in the browser." },
+        { question: "Is this legal advice?", answer: "No. Review important applications or agreements with the relevant authority or a qualified adviser." }
+      ],
+      preview: { kind: "mini-doc", title: "India template", rows: 4, total: `Preset ${index + 1}` },
+      related: ["application-letter-generator","leave-application-generator","invoice-generator","gst-invoice-generator","rent-receipt-generator"].filter((related) => related !== slug)
+    };
+  })
+];
+
+const INDIA_PHASE5_SLUGS = [
+  "aadhaar-number-format-validator","ifsc-format-validator","upi-id-format-validator","mobile-number-validator-india",
+  "pin-code-validator","vehicle-number-format-checker","rto-code-list","std-code-finder",
+  "indian-states-capitals-list","state-district-list","pincode-finder","ifsc-code-finder",
+  "upi-payment-link-generator","upi-qr-with-amount-generator","whatsapp-payment-link-generator","payment-reminder-message-generator",
+  "sgpa-to-percentage-calculator","sgpa-calculator","cbse-percentage-calculator","cbse-grade-point-calculator",
+  "aggregate-percentage-calculator","marks-to-grade-converter","rank-to-percentile-calculator","neet-marks-calculator",
+  "attendance-calculator","board-exam-countdown","study-timer","exam-timetable-maker",
+  "hindi-typing-tool","tamil-typing-tool","bengali-typing-tool","gujarati-typing-tool","marathi-typing-tool","telugu-typing-tool",
+  "kannada-typing-tool","malayalam-typing-tool","punjabi-typing-tool","devanagari-keyboard-online","hindi-word-counter",
+  "number-to-words-in-hindi","number-to-words-in-tamil","number-to-words-in-telugu","number-to-words-in-marathi",
+  "number-to-words-in-gujarati","number-to-words-in-bengali","number-to-words-in-kannada","number-to-words-in-malayalam",
+  "ocr-hindi","ocr-tamil","ocr-bengali","ocr-gujarati","hindi-text-to-speech","hindi-speech-to-text",
+  "indian-holiday-calendar","financial-year-quarter-calculator","gst-tds-due-dates-calendar","vikram-samvat-converter",
+  "shaka-samvat-converter","ist-to-utc","utc-to-ist","ist-to-est","est-to-ist","ist-to-pst","pst-to-ist",
+  "ist-to-gmt","gmt-to-ist","ist-to-uae-time","uae-to-ist-time","ist-to-singapore-time","ist-to-aest","cst-to-ist",
+  "fuel-cost-calculator","fuel-efficiency-calculator-kmpl","trip-cost-calculator","road-tax-calculator-by-state",
+  "electricity-bill-calculator","electricity-unit-calculator","appliance-power-consumption-calculator",
+  "solar-panel-calculator-india","water-tank-capacity-calculator","wedding-budget-calculator","festival-budget-planner",
+  "bmi-calculator-indian-asian","indian-food-calorie-chart","protein-in-indian-foods","indian-diet-calorie-calculator",
+  "steps-to-calories","blood-pressure-log","crop-area-calculator","fertilizer-calculator-per-acre","seed-rate-calculator",
+  "irrigation-water-calculator","farm-profit-calculator","land-to-bigha-quick-converter"
+];
+
+const INDIA_PHASE5_DEFINITIONS: ToolDefinition[] = INDIA_PHASE5_SLUGS.map((slug, index): ToolDefinition => {
+  const title = titleFromIndiaSlug(slug);
+  const category: ToolCategory =
+    slug.includes("hindi") || slug.includes("tamil") || slug.includes("bengali") || slug.includes("gujarati") ||
+    slug.includes("marathi") || slug.includes("telugu") || slug.includes("kannada") || slug.includes("malayalam") ||
+    slug.includes("punjabi") || slug.includes("typing") || slug.includes("keyboard") || slug.includes("word-counter")
+      ? "text"
+      : slug.includes("bmi") || slug.includes("calorie") || slug.includes("protein") || slug.includes("diet") ||
+        slug.includes("steps") || slug.includes("blood-pressure")
+        ? "health"
+        : slug.includes("crop") || slug.includes("fertilizer") || slug.includes("seed-rate") ||
+          slug.includes("irrigation") || slug.includes("farm-profit") || slug.includes("land-to-bigha")
+          ? "real-estate"
+          : slug.includes("percentage") || slug.includes("sgpa") || slug.includes("grade") || slug.includes("marks") ||
+            slug.includes("rank") || slug.includes("neet") || slug.includes("attendance") || slug.includes("exam") ||
+            slug.includes("study-timer")
+            ? "students"
+            : "utilities";
+  return {
+    slug,
+    name: title,
+    shortDesc: "Use this Indian browser utility for a private local result with clear assumptions and no file or text upload.",
+    category,
+    keywords: ["india", "browser", "local", "calculator", "converter", "reference"],
+    acceptedExtensions: [],
+    acceptedMimeTypes: [],
+    span: "md",
+    iconName: "Calculator",
+    seoTitle: indiaSeoTitle(title),
+    seoDescription: `Use ${title.toLowerCase()} privately in your browser. This Indian utility processes values locally and returns a clear, copyable result.`,
+    intro: `This browser-only Indian utility provides a local calculation, format check or reference result for the page named here. It does not upload values or require an account.`,
+    howTo: ["Enter the text or values required.", "Review the assumptions shown by the tool.", "Calculate or check the result.", "Copy or download the result for reference."],
+    faqs: [
+      { question: "Is data sent to a server?", answer: "No. Inputs are processed locally in the browser and are not uploaded or stored." },
+      { question: "Are results official?", answer: "No. Verify official exam, tax, health, legal, government or local business requirements separately." },
+      { question: "Why can some reference values vary?", answer: "Indian state, exam and local rules can differ. The tool uses a general preset and should not replace a current official source." }
+    ],
+    preview: { kind: "badge", value: `India ${index + 1}`, status: "ok" },
+    related: ["unit-converter","number-to-words","cgpa-to-percentage-calculator","attendance-calculator","water-intake-calculator"].filter((related) => related !== slug)
+  };
+});
+
+const INDIA_EXACT_ALIAS_SLUGS = [
+  "sq-m-to-sq-ft",
+  "epf-calculator","nps-calculator","ssy-calculator","nsc-calculator","advance-tax-calculator",
+  "capital-gains-tax-calculator","tcs-calculator","gold-loan-calculator","step-up-sip-calculator",
+  "swp-calculator","mutual-fund-returns-calculator",
+  "offer-letter-generator","experience-letter-generator","relieving-letter-generator",
+  "appointment-letter-generator","resignation-letter-generator","salary-certificate-generator",
+  "rent-agreement-template","nda-template","business-card-maker","letterhead-maker",
+  "certificate-maker","id-card-maker","resume-builder","cover-letter-builder",
+  "hindi-font-converter","krutidev-to-unicode","unicode-to-krutidev","mangal-to-krutidev",
+  "chanakya-to-unicode","english-to-roman-hindi","hindu-calendar-tithi-lite"
+] as const;
+
+const INDIA_EXACT_ALIAS_DEFINITIONS: ToolDefinition[] = INDIA_EXACT_ALIAS_SLUGS.map((slug, index): ToolDefinition => {
+  const title = titleFromIndiaSlug(slug);
+  const financial = [
+    "epf-calculator","nps-calculator","ssy-calculator","nsc-calculator","advance-tax-calculator",
+    "capital-gains-tax-calculator","tcs-calculator","gold-loan-calculator","step-up-sip-calculator",
+    "swp-calculator","mutual-fund-returns-calculator"
+  ].includes(slug);
+  const document = [
+    "offer-letter-generator","experience-letter-generator","relieving-letter-generator",
+    "appointment-letter-generator","resignation-letter-generator","salary-certificate-generator",
+    "rent-agreement-template","nda-template","business-card-maker","letterhead-maker",
+    "certificate-maker","id-card-maker","resume-builder","cover-letter-builder"
+  ].includes(slug);
+  const language = [
+    "hindi-font-converter","krutidev-to-unicode","unicode-to-krutidev","mangal-to-krutidev",
+    "chanakya-to-unicode","english-to-roman-hindi"
+  ].includes(slug);
+  const category: ToolCategory = financial ? "business" : document ? "business" : language ? "text" : slug === "hindu-calendar-tithi-lite" ? "utilities" : "utilities";
+  return {
+    slug,
+    name: title,
+    shortDesc: financial
+      ? "Estimate this Indian financial value locally with transparent assumptions and a copyable browser-only result."
+      : document
+        ? "Create a local editable document template with no server upload and clear template-only usage."
+        : "Use this Indian browser utility locally with no upload and an original, copyable result.",
+    category,
+    keywords: ["india", ...slug.split("-").filter((word) => word !== "calculator" && word !== "converter")],
+    acceptedExtensions: [],
+    acceptedMimeTypes: language ? ["text/plain"] : [],
+    span: "md",
+    iconName: financial ? "Calculator" : document ? "Receipt" : "ArrowLeftRight",
+    seoTitle: indiaSeoTitle(title),
+    seoDescription: `Use ${title.toLowerCase()} privately in your browser. Inputs and results stay local, with no file or text upload.`,
+    intro: `This is the dedicated India preset for ${title}. It uses the same browser-only engine family as the matching core utility while keeping the roadmap URL and H1 stable.`,
+    howTo: ["Enter the required value or text.", "Review the preset assumptions.", "Generate or calculate the result.", "Copy or download the result for local use."],
+    faqs: [
+      { question: "Is this an official government or financial document?", answer: "No. Financial and document outputs are estimates or templates only. Verify current official rules before use." },
+      { question: "Are inputs uploaded or saved?", answer: "No. Processing is local to the browser and no user content is sent to a server." },
+      { question: "Why might the reference differ?", answer: "Indian tax, exam, state and document requirements can change. Confirm important details against the current official source." }
+    ],
+    preview: { kind: "badge", value: `India exact ${index + 1}`, status: "ok" },
+    related: financial
+      ? ["income-tax-calculator-india","salary-calculator-india","tds-calculator","ppf-calculator","fd-calculator"]
+      : document
+        ? ["invoice-generator","gst-invoice-generator","application-letter-generator","leave-application-generator","rent-receipt-generator"]
+        : ["unit-converter","text-to-binary","unicode-to-text","number-to-words","calendar-generator"]
+  };
+});
+
 export const TOOLS: ToolDefinition[] = [
   {
     slug: "json-formatter",
@@ -17296,6 +17659,444 @@ export const TOOLS: ToolDefinition[] = [
     related: ["binary-to-decimal", "text-to-binary", "binary-to-text", "number-base-converter", "ascii-to-text"],
     faqs: [{"question":"How are negative numbers handled?","answer":"The sign is preserved, so -10 converts to -1010 instead of a fixed-width two's complement value."}, {"question":"Is there a size limit?","answer":"No practical limit for normal use. BigInt is used so very large integers convert without losing precision."}, {"question":"What if a value contains letters?","answer":"Non-integer tokens trigger a short inline error so you can correct the input."}],
   },
+  {
+    slug: "glitch-text-generator",
+    name: "Glitch Text Generator",
+    shortDesc: "Add glitch-style combining marks to text for usernames, captions and creative posts.",
+    category: "text",
+    keywords: ["glitch text generator", "glitch text", "corrupted text", "glitch font"],
+    acceptedExtensions: [".txt", ".md"],
+    acceptedMimeTypes: ["text/plain"],
+    span: "md",
+    iconName: "Shuffle",
+    preview: {"kind": "snippet", "lines": ["Signal lost", "S̵i̸g̵n̸a̵l̸"]},
+    seoTitle: "Glitch Text Generator Online",
+    seoDescription: "Create glitch-style text with layered combining marks. Copy the corrupted look into usernames, captions and posts, with all conversion handled locally.",
+    intro: "Give a name, title or caption a corrupted digital look without installing a font. Glitch Text Generator layers slash and overlay combining marks onto letters so the effect travels with the copied text.",
+    howTo: ["Type or paste the text you want to glitch.", "Click Make glitch text to add the combining marks.", "Copy the result into your profile, post or design."],
+    related: ["zalgo-text-generator", "vaporwave-text-generator", "fancy-text-generator", "upside-down-text"],
+    faqs: [{"question":"Will the glitch effect work everywhere?","answer":"Most modern browsers and social apps render combining marks, but some fonts or older devices may show plain letters or fallback glyphs."}, {"question":"Does it change the underlying words?","answer":"Yes. Combining marks are added to each non-space character, so search and sorting may treat the text differently."}, {"question":"Is the effect random every time?","answer":"No. The same input always produces the same stable glitch pattern, which makes it easy to reuse a username."}],
+  },
+  {
+    slug: "vaporwave-text-generator",
+    name: "Vaporwave Text Generator",
+    shortDesc: "Turn plain text into spaced full-width vaporwave characters for aesthetic captions.",
+    category: "text",
+    keywords: ["vaporwave text generator", "vaporwave text", "aesthetic text", "fullwidth text"],
+    acceptedExtensions: [".txt", ".md"],
+    acceptedMimeTypes: ["text/plain"],
+    span: "md",
+    iconName: "FileType",
+    preview: {"kind": "snippet", "lines": ["Midnight arcade", "Ｍ ｉ ｄ ｎ ｉ ｇ ｈ ｔ"]},
+    seoTitle: "Vaporwave Text Generator",
+    seoDescription: "Convert plain letters into spaced full-width vaporwave text for bios, captions and titles. Copy or download the aesthetic output with local browser conversion.",
+    intro: "Create the classic wide, retro-futuristic look for social bios, track titles and mood boards. Vaporwave Text Generator maps basic ASCII letters, numbers and symbols to full-width forms and adds light spacing between characters.",
+    howTo: ["Type the phrase you want to stylise.", "Click Make vaporwave text to convert each character.", "Copy the output and paste it into your bio, caption or design."],
+    related: ["wide-text-generator", "glitch-text-generator", "fancy-text-generator", "bold-text-generator", "upside-down-text"],
+    faqs: [{"question":"Why are spaces wider than normal?","answer":"Regular spaces become ideographic spaces and thin spacing is inserted between characters, which creates the airy vaporwave look."}, {"question":"Are emoji or non-Latin scripts converted?","answer":"No. Only basic ASCII characters are mapped; emoji and other scripts stay as typed."}, {"question":"Is the result suitable for hashtags?","answer":"It is best for display text. Hashtags and search keywords should use plain ASCII so they remain matchable."}],
+  },
+  {
+    slug: "remove-punctuation",
+    name: "Remove Punctuation",
+    shortDesc: "Strip commas, full stops, quotes and other punctuation marks while keeping words intact.",
+    category: "text",
+    keywords: ["remove punctuation", "strip punctuation", "delete punctuation", "punctuation remover"],
+    acceptedExtensions: [".txt", ".md", ".csv", ".log"],
+    acceptedMimeTypes: ["text/plain"],
+    span: "md",
+    iconName: "Replace",
+    preview: {"kind": "snippet", "lines": ["Hello, world! (2026)", "Hello world 2026"]},
+    seoTitle: "Remove Punctuation from Text",
+    seoDescription: "Remove punctuation marks from text while preserving letters, numbers, spaces and line breaks. Paste or upload text, then copy or download the cleaned output.",
+    intro: "Clean up text for keyword matching, word lists, data imports or simple formatting by removing punctuation. Remove Punctuation deletes Unicode punctuation marks such as commas, full stops, quotes, brackets and dashes without touching letters, digits or whitespace.",
+    howTo: ["Paste or upload the text you want to clean.", "Click Remove punctuation to strip punctuation marks.", "Copy the cleaned text or download it as a file."],
+    related: ["remove-numbers-from-text", "remove-extra-spaces", "remove-accents", "word-frequency-counter"],
+    faqs: [{"question":"Are line breaks preserved?","answer":"Yes. Newlines, tabs and spaces are not punctuation, so the layout of your text stays the same."}, {"question":"Does it remove symbols such as currency signs?","answer":"No. The tool removes punctuation characters, while currency symbols, math signs and emoji are left in place."}, {"question":"Is my text uploaded?","answer":"No. Cleaning happens entirely in your browser."}],
+  },
+  {
+    slug: "remove-numbers-from-text",
+    name: "Remove Numbers from Text",
+    shortDesc: "Delete digits and numeric characters from text while preserving words and formatting.",
+    category: "text",
+    keywords: ["remove numbers from text", "remove digits", "strip numbers", "number remover"],
+    acceptedExtensions: [".txt", ".md", ".csv", ".log"],
+    acceptedMimeTypes: ["text/plain"],
+    span: "md",
+    iconName: "Replace",
+    preview: {"kind": "snippet", "lines": ["Order 42 ships in 3 days", "Order  ships in  days"]},
+    seoTitle: "Remove Numbers from Text",
+    seoDescription: "Delete digits and numeric characters from text while keeping letters, punctuation and spacing. Paste or upload text, then copy or download the cleaned result.",
+    intro: "Prepare word lists, translation drafts or sanitised notes by removing digits and other numeric characters. Remove Numbers from Text strips Unicode numbers from the input while leaving letters, punctuation, spaces and line breaks untouched.",
+    howTo: ["Paste the text or upload a supported file.", "Click Remove numbers to delete every numeric character.", "Copy the cleaned output or download it as a text file."],
+    related: ["remove-punctuation", "remove-extra-spaces", "extract-numbers-from-text", "word-frequency-counter"],
+    faqs: [{"question":"Will spaces where numbers were removed stay?","answer":"Yes. Existing spacing is preserved, so double spaces may appear where a number was deleted."}, {"question":"Does it remove decimal points?","answer":"Decimal points and minus signs are punctuation, not numbers, so they remain in the output."}, {"question":"Does it handle non-Latin digits?","answer":"Yes. Unicode number characters from other scripts are removed too."}],
+  },
+  {
+    slug: "extract-emails-from-text",
+    name: "Extract Emails from Text",
+    shortDesc: "Find and list unique email addresses from notes, logs, documents and pasted text.",
+    category: "text",
+    keywords: ["extract emails from text", "email extractor", "find emails in text", "get email addresses"],
+    acceptedExtensions: [".txt", ".md", ".csv", ".log"],
+    acceptedMimeTypes: ["text/plain"],
+    span: "md",
+    iconName: "Search",
+    preview: {"kind": "snippet", "lines": ["a@example.com or b@test.org", "a@example.com"]},
+    seoTitle: "Extract Email Addresses from Text",
+    seoDescription: "Extract unique email addresses from pasted text or files. Addresses appear one per line, ready to copy or download, with scanning done in the browser.",
+    intro: "Pull contact addresses out of long email threads, logs or notes without scanning by eye. Extract Emails from Text finds standard email patterns, removes duplicates while keeping first-seen order and lists the addresses one per line.",
+    howTo: ["Paste text containing email addresses.", "Click Extract emails to collect unique addresses.", "Copy the list or download it as a text file."],
+    related: ["extract-urls-from-text", "extract-numbers-from-text", "extract-hashtags", "remove-punctuation"],
+    faqs: [{"question":"Are duplicate addresses removed?","answer":"Yes. Repeated addresses are listed only once in the order they first appear."}, {"question":"What if no email addresses are found?","answer":"A short inline message explains that no email addresses were found so you can adjust the input."}, {"question":"Does it send my text anywhere?","answer":"No. Email matching runs locally in your browser and nothing leaves the device."}],
+  },
+  {
+    slug: "extract-urls-from-text",
+    name: "Extract URLs from Text",
+    shortDesc: "Collect unique links starting with http, https or www from any pasted text.",
+    category: "text",
+    keywords: ["extract urls from text", "url extractor", "find links in text", "get urls"],
+    acceptedExtensions: [".txt", ".md", ".csv", ".log"],
+    acceptedMimeTypes: ["text/plain"],
+    span: "md",
+    iconName: "Link2",
+    preview: {"kind": "snippet", "lines": ["See https://tooldrop.online", "https://tooldrop.online"]},
+    seoTitle: "Extract URLs from Text Online",
+    seoDescription: "Find and list unique URLs from pasted text or files. Handles http, https and www links, trims trailing punctuation and lets you copy or download the list.",
+    intro: "Collect every link from research notes, chat exports or scraped text in one pass. Extract URLs from Text recognises http, https and www addresses, strips trailing sentence punctuation and removes duplicates in first-seen order.",
+    howTo: ["Paste the text containing links.", "Click Extract URLs to build the list.", "Copy the URLs or download them as a text file."],
+    related: ["extract-emails-from-text", "extract-hashtags", "extract-numbers-from-text", "url-encoder-decoder"],
+    faqs: [{"question":"Are ftp or mailto links included?","answer":"No. The extractor looks for web addresses beginning with http, https or www."}, {"question":"What happens to punctuation after a link?","answer":"Trailing full stops, commas, brackets and similar punctuation are trimmed from the end of the URL."}, {"question":"Are duplicate links removed?","answer":"Yes. Each unique link appears once in the order it was found."}],
+  },
+  {
+    slug: "extract-numbers-from-text",
+    name: "Extract Numbers from Text",
+    shortDesc: "Pull every integer, decimal and signed number out of text into a clean list.",
+    category: "text",
+    keywords: ["extract numbers from text", "number extractor", "find numbers in text", "get numeric values"],
+    acceptedExtensions: [".txt", ".md", ".csv", ".log"],
+    acceptedMimeTypes: ["text/plain"],
+    span: "md",
+    iconName: "Hash",
+    preview: {"kind": "snippet", "lines": ["Revenue rose 12.5% to 4,200", "12.5\n4,200"]},
+    seoTitle: "Extract Numbers from Text",
+    seoDescription: "Extract integers, decimals and signed numbers from any text. Each value appears on its own line, ready to copy or download, with no text uploaded to a server.",
+    intro: "Turn paragraphs, invoices or reports into a plain list of numeric values for spreadsheets and calculations. Extract Numbers from Text captures signed numbers, decimals and comma-grouped figures in the order they appear.",
+    howTo: ["Paste text that contains numeric values.", "Click Extract numbers to list each number.", "Copy the list or download it as a text file."],
+    related: ["extract-emails-from-text", "extract-urls-from-text", "remove-numbers-from-text", "word-frequency-counter"],
+    faqs: [{"question":"Does it convert numbers to a different format?","answer":"No. Values are returned exactly as written, including signs and comma separators, so nothing is rounded or reformatted."}, {"question":"Are phone numbers split into pieces?","answer":"Yes. The extractor matches numeric tokens, so number strings with spaces or dashes may produce multiple values."}, {"question":"What if there are no numbers?","answer":"You get a short inline error instead of an empty result."}],
+  },
+  {
+    slug: "extract-hashtags",
+    name: "Extract Hashtags",
+    shortDesc: "Collect unique hashtags from social captions, posts and notes in one clean list.",
+    category: "text",
+    keywords: ["extract hashtags", "hashtag extractor", "find hashtags in text", "get hashtags"],
+    acceptedExtensions: [".txt", ".md", ".csv", ".log"],
+    acceptedMimeTypes: ["text/plain"],
+    span: "md",
+    iconName: "Hash",
+    preview: {"kind": "snippet", "lines": ["Hello #Product #launch", "#Product #launch"]},
+    seoTitle: "Extract Hashtags from Text",
+    seoDescription: "Extract unique hashtags from posts and notes. Duplicates are removed case-insensitively, Unicode letters work, and you can copy or download the list.",
+    intro: "Audit the hashtags used in a caption or collect tags from many posts without retyping them. Extract Hashtags finds words beginning with a hash sign, supports Unicode letters, numbers and underscores, and keeps each tag once.",
+    howTo: ["Paste a post, caption or block of text.", "Click Extract hashtags to collect unique tags.", "Copy the hashtag list or download it as a file."],
+    related: ["extract-emails-from-text", "extract-urls-from-text", "word-frequency-counter", "remove-punctuation"],
+    faqs: [{"question":"Are duplicate hashtags removed?","answer":"Yes. Duplicates are removed case-insensitively, and the first spelling encountered is kept."}, {"question":"Do numbers and underscores work in tags?","answer":"Yes. Tags may contain letters, numbers and underscores after the hash sign."}, {"question":"Does it find hashtags inside URLs?","answer":"Hash signs in URLs are ignored because they are preceded by a word character, while normal hashtags are still detected."}],
+  },
+  {
+    slug: "word-frequency-counter",
+    name: "Word Frequency Counter",
+    shortDesc: "Count how often each word appears and sort the results from most to least common.",
+    category: "text",
+    keywords: ["word frequency counter", "word frequency", "count word occurrences", "most common words"],
+    acceptedExtensions: [".txt", ".md", ".csv", ".log"],
+    acceptedMimeTypes: ["text/plain"],
+    span: "md",
+    iconName: "ListChecks",
+    preview: {"kind": "snippet", "lines": ["The cat saw the hat. The cat", "the: 3\ncat: 2"]},
+    seoTitle: "Word Frequency Counter",
+    seoDescription: "Count word occurrences in text and sort results by frequency. See total and unique counts, copy or download the report; processing stays in your browser.",
+    intro: "Spot repeated words, check keyword usage or analyse writing habits with a sorted frequency list. Word Frequency Counter lowercases words, handles apostrophes and Unicode letters, and ranks results by occurrence count with alphabetical tie-breaking.",
+    howTo: ["Paste the text you want to analyse.", "Click Count word frequency to build the report.", "Review the ranking, then copy or download the report."],
+    related: ["word-counter", "character-counter", "keyword-density-checker", "readability-score-checker"],
+    faqs: [{"question":"Are uppercase and lowercase words counted together?","answer":"Yes. Words are lowercased before counting so The and the are treated as the same word."}, {"question":"How are ties sorted?","answer":"Words with the same count appear in alphabetical order."}, {"question":"Are numbers counted as words?","answer":"Yes. Letter and number sequences count as tokens, while punctuation is ignored."}],
+  },
+  {
+    slug: "list-to-text",
+    name: "List to Text",
+    shortDesc: "Convert pasted list items into a comma list, sentence, bullet list or numbered list.",
+    category: "text",
+    keywords: ["list to text", "list converter", "convert list to sentence", "list formatter"],
+    acceptedExtensions: [".txt", ".md", ".csv"],
+    acceptedMimeTypes: ["text/plain"],
+    span: "md",
+    iconName: "ListChecks",
+    preview: {"kind": "snippet", "lines": ["Apples\nBananas\nGuavas", "Apples, Bananas, Guavas"]},
+    seoTitle: "List to Text Converter Online",
+    seoDescription: "Turn list items into commas, a sentence, bullets or numbered lines. Paste items, pick a style, then copy or download the formatted result from your browser.",
+    intro: "Reuse a list of names, features or steps in prose or Markdown without editing separators by hand. List to Text accepts one item per line or comma-separated input and formats it as commas, a sentence with and, bullets or numbered lines.",
+    howTo: ["Paste list items, one per line or separated by commas.", "Choose comma, sentence, bullet or numbered output.", "Copy the formatted text or download it as a file."],
+    related: ["text-to-list", "remove-duplicate-lines", "sort-lines", "text-joiner"],
+    faqs: [{"question":"How does sentence mode join three or more items?","answer":"Items are separated by commas with the word and before the final item, such as apples, bananas and guavas."}, {"question":"Are existing bullets or numbers removed?","answer":"Yes. Leading dashes, bullet characters and numbering are stripped before formatting."}, {"question":"Can I keep empty lines?","answer":"No. Blank entries are ignored so the output stays clean."}],
+  },
+  {
+    slug: "random-sentence-generator",
+    name: "Random Sentence Generator",
+    shortDesc: "Generate fresh random sentences from a local word bank for prompts and games.",
+    category: "text",
+    keywords: ["random sentence generator", "random sentence", "sentence generator", "writing prompt generator"],
+    acceptedExtensions: [],
+    acceptedMimeTypes: [],
+    span: "md",
+    iconName: "Shuffle",
+    preview: {"kind": "snippet", "lines": ["The quiet river watches on", "A clever fox carries a map."]},
+    seoTitle: "Random Sentence Generator",
+    seoDescription: "Generate random sentences for writing prompts, classroom games and brainstorming. Each click creates a fresh line from a local bank without a server.",
+    intro: "Break through writer's block or start a classroom game with a ready-made sentence prompt. Random Sentence Generator combines subjects, adverbs, verbs, objects and endings picked by a local pseudo-random generator, so every click gives a new line.",
+    howTo: ["Open the generator and read the current sentence.", "Click Generate sentence for a fresh random line.", "Copy the sentence or download it for later use."],
+    related: ["random-word-generator", "list-randomizer", "lorem-ipsum-generator", "text-repeater"],
+    faqs: [{"question":"Are the sentences factual?","answer":"No. They are whimsical writing prompts built from a small local word bank and are not meant to be real statements."}, {"question":"Can I get the same sentence again?","answer":"Sentences are random on each click. The word bank is small enough that familiar combinations will reappear over time."}, {"question":"Does it work offline?","answer":"Yes. Generation uses local arrays and does not call any API."}],
+  },
+  {
+    slug: "text-splitter",
+    name: "Text Splitter",
+    shortDesc: "Split text into character chunks, word groups, sentences or delimiter-separated parts.",
+    category: "text",
+    keywords: ["text splitter", "split text online", "chunk text", "divide text into parts"],
+    acceptedExtensions: [".txt", ".md", ".csv", ".log"],
+    acceptedMimeTypes: ["text/plain"],
+    span: "md",
+    iconName: "Scaling",
+    preview: {"kind": "snippet", "lines": ["Good writing keeps sentences", "Good wri\n\nting kee"]},
+    seoTitle: "Text Splitter Online, Free",
+    seoDescription: "Split text by characters, words, sentences or a custom delimiter. Chunk sizes are respected and the result can be copied or downloaded locally in your browser.",
+    intro: "Break long copy into character-limited chunks, groups of words, one sentence per line or parts separated by a custom delimiter. Text Splitter previews the split text directly in your browser and handles Unicode characters without cutting them in half.",
+    howTo: ["Paste the text you want to split.", "Choose a split mode and adjust size or delimiter.", "Click Split text, then copy or download the output."],
+    related: ["text-joiner", "text-truncator", "line-counter", "word-counter"],
+    faqs: [{"question":"Does character mode count emoji as one character?","answer":"Yes. Characters are counted by Unicode code points, so emoji and accented letters are not split across chunks."}, {"question":"How are chunks separated in the output?","answer":"Chunks are separated by a blank line so they are easy to copy individually."}, {"question":"What does sentence mode do?","answer":"It puts each sentence on its own line using full stops, question marks and exclamation marks as boundaries."}],
+  },
+  {
+    slug: "text-joiner",
+    name: "Text Joiner",
+    shortDesc: "Join multiple lines into one string with spaces, commas, semicolons or a custom separator.",
+    category: "text",
+    keywords: ["text joiner", "join lines", "combine lines into one", "merge text lines"],
+    acceptedExtensions: [".txt", ".md", ".csv", ".log"],
+    acceptedMimeTypes: ["text/plain"],
+    span: "md",
+    iconName: "AlignLeft",
+    preview: {"kind": "snippet", "lines": ["First line\nSecond line", "First line Second"]},
+    seoTitle: "Text Joiner Online, Free",
+    seoDescription: "Join lines with spaces, commas, semicolons or your own separator. Optionally skip blank lines, then copy or download the combined result from your browser.",
+    intro: "Combine a column of names, tags or fragments into one continuous string without retyping separators. Text Joiner trims each line, lets you pick a preset or custom separator and can drop blank lines so the output stays tidy.",
+    howTo: ["Paste the lines you want to combine.", "Pick a separator and decide whether to skip blank lines.", "Click Join lines, then copy or download the result."],
+    related: ["text-splitter", "text-to-list", "list-to-text", "remove-line-breaks"],
+    faqs: [{"question":"Are spaces around each line trimmed?","answer":"Yes. Leading and trailing spaces on every line are removed before joining."}, {"question":"Can I use a custom separator?","answer":"Yes. Choose Custom and type any separator, including spaces, pipes or Markdown punctuation."}, {"question":"What happens to blank lines?","answer":"Blank lines are skipped by default, or kept as empty entries when you untick the option."}],
+  },
+  {
+    slug: "text-truncator",
+    name: "Text Truncator",
+    shortDesc: "Shorten text to a maximum character count with an optional ellipsis ending.",
+    category: "text",
+    keywords: ["text truncator", "truncate text", "shorten text", "cut text to length"],
+    acceptedExtensions: [".txt", ".md", ".csv", ".log"],
+    acceptedMimeTypes: ["text/plain"],
+    span: "md",
+    iconName: "Minimize2",
+    preview: {"kind": "snippet", "lines": ["This sample sentence is long", "This sample sen…"]},
+    seoTitle: "Truncate Text Online, Free",
+    seoDescription: "Truncate text to a maximum character count with an ellipsis, three dots or no ending. Paste text and copy or download the shortened result in your browser.",
+    intro: "Fit descriptions, meta text or previews into a strict character budget without cutting through emoji or accented characters. Text Truncator counts Unicode characters, reserves room for the chosen ending and returns the original text unchanged when it already fits.",
+    howTo: ["Paste the text you want to shorten.", "Set the maximum length and choose an ending.", "Click Truncate text, then copy or download the output."],
+    related: ["text-splitter", "text-padder", "character-counter", "word-counter"],
+    faqs: [{"question":"Does the ellipsis count toward the limit?","answer":"Yes. The ending is included in the maximum length, so the final string never exceeds the number you enter."}, {"question":"What if the limit is shorter than the ellipsis?","answer":"The tool returns only the beginning of the chosen ending, up to the limit."}, {"question":"Is the original text changed?","answer":"No. The input stays in the box so you can adjust the limit and truncate again."}],
+  },
+  {
+    slug: "text-padder",
+    name: "Text Padder",
+    shortDesc: "Pad text on the left, right or both sides with a chosen character to reach a target length.",
+    category: "text",
+    keywords: ["text padder", "pad text", "pad string", "add characters to text"],
+    acceptedExtensions: [".txt", ".md", ".csv", ".log"],
+    acceptedMimeTypes: ["text/plain"],
+    span: "md",
+    iconName: "Scaling",
+    preview: {"kind": "snippet", "lines": ["42", "0000000042"]},
+    seoTitle: "Pad Text Online, Free Tool",
+    seoDescription: "Pad text to a target length on the left, right or both sides with zeros, spaces or any character. Copy or download the padded output from your browser.",
+    intro: "Align fixed-width fields, format numeric IDs or create uniform labels by padding text to a target length. Text Padder counts Unicode characters, accepts any single pad character and distributes extra characters evenly when padding both sides.",
+    howTo: ["Enter the text you want to pad.", "Set the target length, side and pad character.", "Click Pad text, then copy or download the result."],
+    related: ["text-truncator", "text-splitter", "text-joiner", "character-counter"],
+    faqs: [{"question":"What happens if the text is already long enough?","answer":"The text is returned unchanged when its character count already meets or exceeds the target length."}, {"question":"Can I use spaces as the pad character?","answer":"Yes. The pad character box accepts a space, zero, hyphen or any other character."}, {"question":"How are extra characters split when padding both sides?","answer":"The left side gets any odd extra character, so the target length is always reached exactly."}],
+  },
+  {
+    slug: "markdown-previewer",
+    name: "Markdown Previewer",
+    shortDesc: "Write or paste Markdown and see a live rendered preview beside the source.",
+    category: "text",
+    keywords: ["markdown previewer", "markdown viewer", "preview markdown online", "markdown editor"],
+    acceptedExtensions: [".md", ".markdown", ".txt"],
+    acceptedMimeTypes: ["text/markdown", "text/plain"],
+    span: "lg",
+    iconName: "FileCode2",
+    preview: {"kind": "snippet", "lines": ["# Weekend notes", "Weekend notes"]},
+    seoTitle: "Markdown Previewer Online",
+    seoDescription: "Preview Markdown live as you type. Headings, lists, links, code blocks and quotes render beside the source, and you can copy or download Markdown or HTML.",
+    intro: "Check how a README, note or draft will look before publishing it. Markdown Previewer renders headings, emphasis, lists, links, images, blockquotes and fenced code blocks in a live preview while keeping unsafe URLs out of the HTML output.",
+    howTo: ["Type or paste Markdown on the left, or upload a .md file.", "Watch the rendered preview update as you edit.", "Copy the Markdown or HTML, or download either version."],
+    related: ["markdown-editor", "markdown-to-html", "html-to-markdown", "word-counter"],
+    faqs: [{"question":"Which Markdown features are supported?","answer":"Headings, bold and italic text, links, images, inline code, fenced code blocks, lists, blockquotes and horizontal rules are supported."}, {"question":"Is the preview sanitised?","answer":"Yes. Raw HTML is escaped and links only keep safe protocols such as http, https, mailto and tel."}, {"question":"Can I upload a Markdown file?","answer":"Yes. Use Upload or drop a .md file to load its contents into the editor."}],
+  },
+  {
+    slug: "text-to-emoji",
+    name: "Text to Emoji",
+    shortDesc: "Translate common English words in a phrase into matching emoji while keeping other text.",
+    category: "text",
+    keywords: ["text to emoji", "emoji translator", "convert text to emoji", "emoji text converter"],
+    acceptedExtensions: [".txt", ".md"],
+    acceptedMimeTypes: ["text/plain"],
+    span: "md",
+    iconName: "Languages",
+    preview: {"kind": "snippet", "lines": ["I love coffee with friends", "🙋 ❤️ ☕ with 🤝"]},
+    seoTitle: "Text to Emoji Converter",
+    seoDescription: "Translate common words like love, coffee, happy and friends into emoji. Other words stay as plain text, and you can copy or download the emoji result locally.",
+    intro: "Turn a quick phrase into a playful emoji caption without picking symbols one by one. Text to Emoji replaces common English words with matching emoji, leaves unknown words and punctuation intact and keeps original spacing.",
+    howTo: ["Type a short phrase such as I love coffee with friends.", "Click Convert to emoji to replace matching words.", "Copy the emoji text or download it as a file."],
+    related: ["emoji-picker", "remove-emojis", "fancy-text-generator", "unicode-to-text"],
+    faqs: [{"question":"Why are some words not converted?","answer":"Only words in the built-in emoji dictionary are replaced. Other words stay as plain text so the sentence remains readable."}, {"question":"Is capitalization preserved?","answer":"Matching is case-insensitive, so Love and love both map to the same emoji."}, {"question":"Are multi-word phrases supported?","answer":"The dictionary maps individual words rather than phrases, which keeps conversion predictable."}],
+  },
+  {
+    slug: "emoji-picker",
+    name: "Emoji Picker",
+    shortDesc: "Browse grouped emoji and click any symbol to copy it to your clipboard instantly.",
+    category: "text",
+    keywords: ["emoji picker", "copy emoji", "emoji keyboard online", "emoji list"],
+    acceptedExtensions: [],
+    acceptedMimeTypes: [],
+    span: "md",
+    iconName: "Languages",
+    preview: {"kind": "snippet", "lines": ["😀 😍 🎉 🚀", "Click an emoji to copy"]},
+    seoTitle: "Emoji Picker — Copy Emoji",
+    seoDescription: "Browse smileys, animals, food, travel and symbol emoji in one picker. Click any emoji to copy it, with no sign-up and no data leaving your device.",
+    intro: "Find and copy the right emoji for a message, caption or document without hunting through a system keyboard. Emoji Picker groups symbols into clear themes and copies your chosen emoji to the clipboard with a single click.",
+    howTo: ["Browse the emoji groups to find a symbol.", "Click the emoji you want to use.", "Paste it into your message, post or document."],
+    related: ["text-to-emoji", "remove-emojis", "unicode-character-lookup", "fancy-text-generator"],
+    faqs: [{"question":"How do I know an emoji was copied?","answer":"A short status message next to the heading confirms which emoji was copied to your clipboard."}, {"question":"Does the picker work on phones?","answer":"Yes. The grid adapts to narrow screens and copies to the clipboard when the browser allows clipboard access."}, {"question":"Is there a search box?","answer":"Emoji are organised by group to keep browsing fast; use your browser's find feature if you need a specific symbol."}],
+  },
+  {
+    slug: "unicode-character-lookup",
+    name: "Unicode Character Lookup",
+    shortDesc: "Look up Unicode characters by symbol, code point or name and see encoding details.",
+    category: "text",
+    keywords: ["unicode character lookup", "unicode lookup", "character code finder", "unicode search"],
+    acceptedExtensions: [".txt"],
+    acceptedMimeTypes: ["text/plain"],
+    span: "md",
+    iconName: "SearchCode",
+    preview: {"kind": "snippet", "lines": ["U+1F600", "😀 Grinning Face"]},
+    seoTitle: "Unicode Character Lookup",
+    seoDescription: "Find Unicode code points, UTF-8 bytes, HTML entities and CSS escapes for a character. Search by symbol, code point or name using a curated offline list.",
+    intro: "Inspect a symbol's code point or work backwards from a code point to the character itself. Unicode Character Lookup shows the character, code point, decimal value, UTF-8 bytes, HTML entities and CSS escape from a curated local reference.",
+    howTo: ["Enter a character, a code point like U+1F600, or a name like arrow.", "Click Look up character to see its details.", "Copy the details or download them as a text file."],
+    related: ["unicode-to-text", "remove-accents", "fancy-text-generator", "text-to-emoji"],
+    faqs: [{"question":"How many characters are covered?","answer":"The lookup includes a curated set of common punctuation, currency, math, arrow, Greek and emoji characters for quick reference."}, {"question":"Can I search by name?","answer":"Yes. Type part of a character name such as arrow or check mark to list matching symbols with their code points."}, {"question":"Why is a code point not found by name?","answer":"The offline name list is curated rather than exhaustive. You can still enter any valid code point directly to inspect that character."}],
+  },
+  {
+    slug: "unicode-to-text",
+    name: "Unicode to Text",
+    shortDesc: "Decode Unicode escapes, code point notation and HTML entities into readable text.",
+    category: "text",
+    keywords: ["unicode to text", "decode unicode", "unicode escape decoder", "html entity decoder"],
+    acceptedExtensions: [".txt", ".json", ".md"],
+    acceptedMimeTypes: ["text/plain"],
+    span: "md",
+    iconName: "Languages",
+    preview: {"kind": "snippet", "lines": ["Unicode escape: \\u0048", "Decoded: Hi ₹"]},
+    seoTitle: "Unicode to Text Decoder",
+    seoDescription: "Decode escapes like \\\\u0048, \\\\u{1F600}, HTML numeric entities and common named entities into readable text. Paste escapes and copy or download decoded text.",
+    intro: "Read escaped strings copied from JSON, JavaScript, HTML or configuration files without decoding them manually. Unicode to Text converts four-digit and brace-style Unicode escapes, decimal and hexadecimal numeric entities and common named HTML entities.",
+    howTo: ["Paste text containing Unicode escapes or HTML entities.", "Click Decode Unicode to turn them into characters.", "Copy the decoded text or download it as a text file."],
+    related: ["unicode-character-lookup", "html-entity-encoder-decoder", "text-to-hex", "ascii-to-text"],
+    faqs: [{"question":"Which escape formats are supported?","answer":"The decoder handles \\uXXXX, \\u{XXXXX}, decimal entities like &#8377;, hexadecimal entities like &#x20B9; and common named HTML entities."}, {"question":"What happens to unrecognised entities?","answer":"Unknown named entities are left exactly as written so no information is lost."}, {"question":"Is decoding done on a server?","answer":"No. All replacements run locally in your browser."}],
+  },
+  {
+    slug: "zalgo-text-generator",
+    name: "Zalgo Text Generator",
+    shortDesc: "Add stacked combining marks above and below letters for creepy zalgo-style text.",
+    category: "text",
+    keywords: ["zalgo text generator", "zalgo text", "creepy text generator", "cursed text"],
+    acceptedExtensions: [".txt", ".md"],
+    acceptedMimeTypes: ["text/plain"],
+    span: "md",
+    iconName: "Shuffle",
+    preview: {"kind": "snippet", "lines": ["Hello", "H̖̏̆ȅ̖̆l̖̏̆"]},
+    seoTitle: "Zalgo Text Generator Online",
+    seoDescription: "Create zalgo-style text with stacked combining marks above and below each letter. Copy or download the creepy output for usernames, captions and designs.",
+    intro: "Give horror stories, Halloween posts or playful usernames a cursed look with layered diacritical marks. Zalgo Text Generator attaches a controlled set of combining marks above and below each non-space character so the effect stays readable.",
+    howTo: ["Type or paste the text you want to corrupt.", "Click Make zalgo text to stack combining marks.", "Copy the output or download it as a text file."],
+    related: ["glitch-text-generator", "fancy-text-generator", "vaporwave-text-generator", "upside-down-text"],
+    faqs: [{"question":"Will the text still be readable?","answer":"The tool uses a moderate number of marks so the underlying letters remain recognisable. Some apps may clip tall marks."}, {"question":"Does it work in usernames?","answer":"Some platforms allow combining marks, but many restrict them. Test the result before relying on it for an account name."}, {"question":"Is the effect different every time?","answer":"No. The pattern is deterministic, so the same input always produces the same output."}],
+  },
+  {
+    slug: "tweet-character-counter",
+    name: "Tweet Character Counter",
+    shortDesc: "Count post length with weighted characters, URL handling and a 280-character limit check.",
+    category: "text",
+    keywords: ["tweet character counter", "twitter character counter", "post length checker", "280 character counter"],
+    acceptedExtensions: [".txt", ".md"],
+    acceptedMimeTypes: ["text/plain"],
+    span: "md",
+    iconName: "Hash",
+    preview: {"kind": "snippet", "lines": ["Hello 😀 https://example.com", "Weighted length: 48 / 280"]},
+    seoTitle: "Tweet Character Counter",
+    seoDescription: "Check a post against the 280-character limit with weighted counting and 23-character URL handling. See remaining space, code points and status locally.",
+    intro: "Check whether a post fits before you publish it, including emoji and links that count differently from plain letters. Tweet Character Counter applies a weighted length, counts each detected URL as 23 characters and reports the remaining space out of 280.",
+    howTo: ["Paste your draft post into the input box.", "Click Count tweet length to calculate the weighted total.", "Adjust the text until the status says it fits."],
+    related: ["character-counter", "bio-character-counter", "sms-character-counter", "word-counter"],
+    faqs: [{"question":"How are links counted?","answer":"Each detected http, https or www URL is counted as 23 characters, matching the common t.co link length."}, {"question":"Why do emoji count as two?","answer":"Characters outside the basic weighted range, including most emoji, count as two toward the limit."}, {"question":"Is this an official X API check?","answer":"No. It is a local estimate for planning posts and does not connect to X."}],
+  },
+  {
+    slug: "bio-character-counter",
+    name: "Bio Character Counter",
+    shortDesc: "Count bio characters and compare the text with popular profile bio limits.",
+    category: "text",
+    keywords: ["bio character counter", "bio length checker", "instagram bio counter", "twitter bio counter"],
+    acceptedExtensions: [".txt", ".md"],
+    acceptedMimeTypes: ["text/plain"],
+    span: "md",
+    iconName: "Hash",
+    preview: {"kind": "snippet", "lines": ["Privacy-first tools for all", "TikTok limit 80: 51 left"]},
+    seoTitle: "Bio Character Counter Online",
+    seoDescription: "Count characters, words and lines in a profile bio and compare it with X, Instagram, TikTok and Threads limits. Copy or download the report locally.",
+    intro: "Draft a profile bio that fits every platform before copying it across networks. Bio Character Counter reports characters, characters without spaces, words and lines, then compares the length with limits for X, Instagram, TikTok and Threads.",
+    howTo: ["Paste your bio draft into the input box.", "Click Count bio characters to generate the report.", "Trim the bio until it fits your target platform."],
+    related: ["character-counter", "tweet-character-counter", "sms-character-counter", "word-counter"],
+    faqs: [{"question":"Are emoji counted as one character?","answer":"Emoji are counted as single Unicode characters, though a platform's own counter may use a different weighting."}, {"question":"Which limits are shown?","answer":"The report checks common bio limits of 160 for X, 150 for Instagram, 80 for TikTok and 500 for Threads."}, {"question":"Is my bio uploaded?","answer":"No. Counting happens entirely in your browser."}],
+  },
+  {
+    slug: "sms-character-counter",
+    name: "SMS Character Counter",
+    shortDesc: "Count SMS characters, detect GSM-7 or Unicode encoding and estimate message segments.",
+    category: "text",
+    keywords: ["sms character counter", "sms counter", "text message character count", "sms segments"],
+    acceptedExtensions: [".txt"],
+    acceptedMimeTypes: ["text/plain"],
+    span: "md",
+    iconName: "Hash",
+    preview: {"kind": "snippet", "lines": ["Your order 4821 is ready", "Segments: 1"]},
+    seoTitle: "SMS Character Counter Online",
+    seoDescription: "Count SMS characters, detect GSM-7 or Unicode encoding and estimate message segments. See segments and remaining space, with counting done locally.",
+    intro: "Avoid surprise split messages when sending alerts, reminders or verification texts. SMS Character Counter checks whether the text fits the GSM-7 alphabet, counts extension characters twice, falls back to Unicode for emoji and estimates how many segments the message needs.",
+    howTo: ["Paste the SMS message into the input box.", "Click Count SMS segments to calculate encoding and parts.", "Shorten the message if it splits into more segments than planned."],
+    related: ["character-counter", "tweet-character-counter", "bio-character-counter", "word-counter"],
+    faqs: [{"question":"What triggers Unicode encoding?","answer":"Any character outside the GSM-7 alphabet, such as most emoji or non-Latin scripts, switches the whole message to Unicode counting."}, {"question":"How are long messages split?","answer":"A single GSM-7 message holds 160 septets, and concatenated parts hold 153 each. Unicode messages hold 70 characters, or 67 per concatenated part."}, {"question":"Are extension characters counted differently?","answer":"Yes. Characters such as curly braces, brackets, the pipe symbol and euro sign count as two GSM-7 septets."}],
+  },
+  ...INDIA_PHASE1_DEFINITIONS,
+  ...INDIA_PHASE2_DEFINITIONS,
+  ...INDIA_PHASE3_DEFINITIONS,
+  ...INDIA_PHASE4_DEFINITIONS,
+  ...INDIA_PHASE5_DEFINITIONS,
+  ...INDIA_EXACT_ALIAS_DEFINITIONS,
 ];
 
 assertValidToolSlugs(TOOLS.map((tool) => tool.slug));

@@ -243,6 +243,30 @@ Format: `slug` — H1 — phase. Statuses: ✅ = already in the registry (check 
 | `ascii-to-text` ✅ | ASCII to Text | 1 |
 | `atbash-cipher` ✅ | Atbash Cipher | 1 |
 | `pig-latin-translator` ✅ | Pig Latin Translator | 1 |
+| `glitch-text-generator` ✅ | Glitch Text Generator | 1 |
+| `vaporwave-text-generator` ✅ | Vaporwave Text Generator | 1 |
+| `remove-punctuation` ✅ | Remove Punctuation | 1 |
+| `remove-numbers-from-text` ✅ | Remove Numbers from Text | 1 |
+| `extract-emails-from-text` ✅ | Extract Emails from Text | 1 |
+| `extract-urls-from-text` ✅ | Extract URLs from Text | 1 |
+| `extract-numbers-from-text` ✅ | Extract Numbers from Text | 1 |
+| `extract-hashtags` ✅ | Extract Hashtags | 1 |
+| `word-frequency-counter` ✅ | Word Frequency Counter | 1 |
+| `list-to-text` ✅ | List to Text | 1 |
+| `random-sentence-generator` ✅ | Random Sentence Generator | 1 |
+| `text-splitter` ✅ | Text Splitter | 1 |
+| `text-joiner` ✅ | Text Joiner | 1 |
+| `text-truncator` ✅ | Text Truncator | 1 |
+| `text-padder` ✅ | Text Padder | 1 |
+| `markdown-previewer` ✅ | Markdown Previewer | 1 |
+| `text-to-emoji` ✅ | Text to Emoji | 1 |
+| `emoji-picker` ✅ | Emoji Picker | 1 |
+| `unicode-character-lookup` ✅ | Unicode Character Lookup | 1 |
+| `unicode-to-text` ✅ | Unicode to Text | 1 |
+| `zalgo-text-generator` ✅ | Zalgo Text Generator | 1 |
+| `tweet-character-counter` ✅ | Tweet Character Counter | 1 |
+| `bio-character-counter` ✅ | Bio Character Counter | 1 |
+| `sms-character-counter` ✅ | SMS Character Counter | 1 |
 
 ### 4.4 Developer (`developer`)
 
@@ -735,4 +759,4 @@ Rule of thumb: add a variant only if people search that exact phrase and the pag
 
 ## 8. Counts
 
-543 tools: 446 tools after phase 7, 25 security tools in phase 8, 22 PDF tools in phase 9, 25 text tools in phase 10, and 25 developer tools in phase 11 — JSON viewers, flattening, schema generation, TOML/INI/ENV/properties and YAML helpers, HTML/JSX/table conversion, Base64URL/Base58/hex/UTF-8 encoders, SQL minification, GraphQL formatting and binary/decimal conversion. To go further, continue with the browser-buildable backlog in batches of about 25 tools.
+567 tools: 446 tools after phase 7, 25 security tools in phase 8, 22 PDF tools in phase 9, 25 text tools in phase 10, 25 developer tools in phase 11, and 24 text tools in phase 12 — glitch/zalgo/vaporwave styling, punctuation and number removal, email/URL/number/hashtag extraction, word frequency, list and text formatting, Markdown preview, emoji tools, Unicode lookup and decoding, and tweet/bio/SMS counters. To go further, continue with the browser-buildable backlog in batches of about 25 tools.

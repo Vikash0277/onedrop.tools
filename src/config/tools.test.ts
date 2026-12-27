@@ -1192,3 +1192,46 @@ test("phase 11 developer tools meet SEO requirements", () => {
     }
   }
 });
+
+test("phase 12 text tools meet SEO requirements", () => {
+  const batchSlugs = new Set([
+    "glitch-text-generator",
+    "vaporwave-text-generator",
+    "remove-punctuation",
+    "remove-numbers-from-text",
+    "extract-emails-from-text",
+    "extract-urls-from-text",
+    "extract-numbers-from-text",
+    "extract-hashtags",
+    "word-frequency-counter",
+    "list-to-text",
+    "random-sentence-generator",
+    "text-splitter",
+    "text-joiner",
+    "text-truncator",
+    "text-padder",
+    "markdown-previewer",
+    "text-to-emoji",
+    "emoji-picker",
+    "unicode-character-lookup",
+    "unicode-to-text",
+    "zalgo-text-generator",
+    "tweet-character-counter",
+    "bio-character-counter",
+    "sms-character-counter",
+  ]);
+  const tools = TOOLS.filter((tool) => batchSlugs.has(tool.slug));
+  assert.equal(tools.length, 24);
+  for (const tool of tools) {
+    assert.equal(tool.category, "text", `${tool.slug} should be in the text category`);
+    assert.ok(`${tool.seoTitle} | tooldrop`.length <= 60, `${tool.slug} seoTitle is too long`);
+    assert.ok(tool.seoDescription.length >= 140 && tool.seoDescription.length <= 160, `${tool.slug} seoDescription length is ${tool.seoDescription.length}`);
+    assert.ok(tool.intro && tool.intro.length > 80, `${tool.slug} needs an intro`);
+    assert.ok(tool.howTo && tool.howTo.length >= 3 && tool.howTo.length <= 5, `${tool.slug} needs 3-5 how-to steps`);
+    assert.ok(tool.faqs.length >= 3 && tool.faqs.length <= 5, `${tool.slug} needs 3-5 FAQs`);
+    assert.ok(tool.related && tool.related.length >= 4 && tool.related.length <= 6, `${tool.slug} needs 4-6 related links`);
+    for (const related of tool.related ?? []) {
+      assert.ok(TOOLS.some((entry) => entry.slug === related), `${tool.slug} related slug missing: ${related}`);
+    }
+  }
+});
