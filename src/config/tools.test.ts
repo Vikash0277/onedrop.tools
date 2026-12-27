@@ -1,6 +1,8 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { TOOLS, type ToolPreview } from "./tools";
+import { TOOLS, type ToolDefinition, type ToolPreview } from "./tools";
+import { PHASE_23_SLUGS, PHASE_24_SLUGS, PHASE_25_SLUGS } from "./phase23Tools";
+import { TOOL_REDIRECTS } from "./toolRedirects";
 
 const PREVIEW_KINDS: ToolPreview["kind"][] = [
   "equation",
@@ -42,6 +44,32 @@ function previewStrings(preview: ToolPreview): string[] {
       return preview.colors;
     case "grid":
       return preview.cells;
+  }
+}
+
+function assertToolBatch(
+  slugs: string[],
+  registeredCount: number,
+  categoryFor: ToolDefinition["category"] | ((slug: string) => ToolDefinition["category"])
+) {
+  const batchSlugs = new Set(slugs);
+  const tools = TOOLS.filter((tool) => batchSlugs.has(tool.slug));
+  assert.equal(tools.length, registeredCount);
+  for (const tool of tools) {
+    const expectedCategory = typeof categoryFor === "function" ? categoryFor(tool.slug) : categoryFor;
+    assert.equal(tool.category, expectedCategory, `${tool.slug} is in the wrong category`);
+    assert.ok(`${tool.seoTitle} | tooldrop`.length <= 60, `${tool.slug} seoTitle is too long`);
+    assert.ok(!tool.seoTitle.endsWith("| tooldrop"), `${tool.slug} title duplicates the site name`);
+    assert.ok(
+      tool.seoDescription.length >= 140 && tool.seoDescription.length <= 160,
+      `${tool.slug} seoDescription length is ${tool.seoDescription.length}`
+    );
+    assert.ok((tool.intro?.length ?? 0) > 80, `${tool.slug} needs an intro`);
+    assert.ok((tool.howTo?.length ?? 0) >= 3 && (tool.howTo?.length ?? 0) <= 5, `${tool.slug} needs 3-5 how-to steps`);
+    assert.ok(tool.faqs.length >= 3 && tool.faqs.length <= 5, `${tool.slug} needs 3-5 FAQs`);
+    const related = tool.related ?? [];
+    assert.ok(related.length >= 4 && related.length <= 6, `${tool.slug} needs 4-6 related links`);
+    assert.equal(new Set(related).size, related.length, `${tool.slug} has duplicate related links`);
   }
 }
 
@@ -1526,4 +1554,226 @@ test("phase 18 image tools meet SEO requirements", () => {
       assert.ok(TOOLS.some((entry) => entry.slug === related), `${tool.slug} related slug missing: ${related}`);
     }
   }
+});
+
+test("phase 19 image tools meet SEO requirements", () => {
+  const batchSlugs = new Set([
+    "png-to-tiff",
+    "profile-picture-maker",
+    "resume-photo-resizer",
+    "reverse-gif",
+    "screenshot-beautifier",
+    "sepia-filter",
+    "shopify-product-image-resizer",
+    "snapchat-geofilter-resizer",
+    "speed-up-gif",
+    "svg-to-avif",
+    "svg-to-bmp",
+    "svg-to-gif",
+    "svg-to-ico",
+    "svg-to-jpg",
+    "svg-to-tiff",
+    "svg-to-webp",
+    "telegram-sticker-resizer",
+    "thumbnail-maker",
+    "tiff-to-avif",
+    "tiff-to-bmp",
+    "tiff-to-gif",
+    "tiff-to-ico",
+    "tiff-to-jpg",
+    "tiff-to-png",
+    "tiff-to-webp",
+  ]);
+  const tools = TOOLS.filter((tool) => batchSlugs.has(tool.slug));
+  assert.equal(tools.length, 25);
+  for (const tool of tools) {
+    assert.equal(tool.category, "image", `${tool.slug} is in the wrong category`);
+    assert.ok(`${tool.seoTitle} | tooldrop`.length <= 60, `${tool.slug} seoTitle is too long`);
+    assert.ok(tool.seoDescription.length >= 140 && tool.seoDescription.length <= 160, `${tool.slug} seoDescription length is ${tool.seoDescription.length}`);
+    assert.ok(tool.intro && tool.intro.length > 80, `${tool.slug} needs an intro`);
+    assert.ok(tool.howTo && tool.howTo.length >= 3 && tool.howTo.length <= 5, `${tool.slug} needs 3-5 how-to steps`);
+    assert.ok(tool.faqs.length >= 3 && tool.faqs.length <= 5, `${tool.slug} needs 3-5 FAQs`);
+    assert.ok(tool.related && tool.related.length >= 4 && tool.related.length <= 6, `${tool.slug} needs 4-6 related links`);
+    for (const related of tool.related ?? []) {
+      assert.ok(TOOLS.some((entry) => entry.slug === related), `${tool.slug} related slug missing: ${related}`);
+    }
+  }
+});
+
+test("phase 20 image and converter tools meet SEO requirements", () => {
+  const batchSlugs = new Set([
+    "tiktok-cover-resizer",
+    "transparent-background-maker",
+    "twitch-banner-resizer",
+    "twitter-header-resizer",
+    "twitter-post-size-resizer",
+    "vignette-effect-editor",
+    "visa-photo-resizer",
+    "wallpaper-resizer",
+    "webp-to-avif",
+    "webp-to-bmp",
+    "webp-to-gif",
+    "webp-to-ico",
+    "webp-to-tiff",
+    "whatsapp-dp-resizer",
+    "whatsapp-status-resizer",
+    "youtube-banner-resizer",
+    "youtube-thumbnail-resizer",
+    "acres-to-hectares",
+    "acres-to-sq-m",
+    "acres-to-sq-yards",
+    "angle-converter",
+    "bandwidth-calculator",
+    "bra-size-converter",
+    "cm-to-km",
+    "cm-to-m",
+  ]);
+  const tools = TOOLS.filter((tool) => batchSlugs.has(tool.slug));
+  assert.equal(tools.length, 25);
+  const imageSlugs = new Set([
+    "tiktok-cover-resizer",
+    "transparent-background-maker",
+    "twitch-banner-resizer",
+    "twitter-header-resizer",
+    "twitter-post-size-resizer",
+    "vignette-effect-editor",
+    "visa-photo-resizer",
+    "wallpaper-resizer",
+    "webp-to-avif",
+    "webp-to-bmp",
+    "webp-to-gif",
+    "webp-to-ico",
+    "webp-to-tiff",
+    "whatsapp-dp-resizer",
+    "whatsapp-status-resizer",
+    "youtube-banner-resizer",
+    "youtube-thumbnail-resizer",
+  ]);
+  for (const tool of tools) {
+    const expected = imageSlugs.has(tool.slug) ? "image" : "utilities";
+    assert.equal(tool.category, expected, `${tool.slug} is in the wrong category`);
+    assert.ok(`${tool.seoTitle} | tooldrop`.length <= 60, `${tool.slug} seoTitle is too long`);
+    assert.ok(tool.seoDescription.length >= 140 && tool.seoDescription.length <= 160, `${tool.slug} seoDescription length is ${tool.seoDescription.length}`);
+    assert.ok(tool.intro && tool.intro.length > 80, `${tool.slug} needs an intro`);
+    assert.ok(tool.howTo && tool.howTo.length >= 3 && tool.howTo.length <= 5, `${tool.slug} needs 3-5 how-to steps`);
+    assert.ok(tool.faqs.length >= 3 && tool.faqs.length <= 5, `${tool.slug} needs 3-5 FAQs`);
+    assert.ok(tool.related && tool.related.length >= 4 && tool.related.length <= 6, `${tool.slug} needs 4-6 related links`);
+    for (const related of tool.related ?? []) {
+      assert.ok(TOOLS.some((entry) => entry.slug === related), `${tool.slug} related slug missing: ${related}`);
+    }
+  }
+});
+
+test("phase 21 converter tools meet SEO requirements", () => {
+  const batchSlugs = new Set([
+    "cm-to-miles",
+    "cmyk-to-rgb",
+    "crore-to-billion",
+    "cups-to-gallons",
+    "cups-to-liters",
+    "cups-to-pints",
+    "days-to-minutes",
+    "days-to-seconds",
+    "days-to-weeks",
+    "energy-converter",
+    "fahrenheit-to-kelvin",
+    "feet-to-km",
+    "feet-to-m",
+    "feet-to-miles",
+    "file-download-time-calculator",
+    "frequency-converter",
+    "fuel-consumption-converter",
+    "g-to-kg",
+    "g-to-lbs",
+    "g-to-tonnes",
+    "gallons-to-cups",
+    "gallons-to-ml",
+    "gallons-to-pints",
+    "gb-to-kb",
+    "gb-to-tb",
+  ]);
+  const tools = TOOLS.filter((tool) => batchSlugs.has(tool.slug));
+  assert.equal(tools.length, 25);
+  for (const tool of tools) {
+    assert.equal(tool.category, "utilities", `${tool.slug} is in the wrong category`);
+    assert.ok(`${tool.seoTitle} | tooldrop`.length <= 60, `${tool.slug} seoTitle is too long`);
+    assert.ok(tool.seoDescription.length >= 140 && tool.seoDescription.length <= 160, `${tool.slug} seoDescription length is ${tool.seoDescription.length}`);
+    assert.ok(tool.intro && tool.intro.length > 80, `${tool.slug} needs an intro`);
+    assert.ok(tool.howTo && tool.howTo.length >= 3 && tool.howTo.length <= 5, `${tool.slug} needs 3-5 how-to steps`);
+    assert.ok(tool.faqs.length >= 3 && tool.faqs.length <= 5, `${tool.slug} needs 3-5 FAQs`);
+    assert.ok(tool.related && tool.related.length >= 4 && tool.related.length <= 6, `${tool.slug} needs 4-6 related links`);
+    for (const related of tool.related ?? []) {
+      assert.ok(TOOLS.some((entry) => entry.slug === related), `${tool.slug} related slug missing: ${related}`);
+    }
+  }
+});
+
+test("phase 22 converters meet SEO requirements", () => {
+  const batchSlugs = new Set([
+    "grams-to-cups",
+    "hectares-to-acres",
+    "hectares-to-sq-ft",
+    "hectares-to-sq-yards",
+    "hours-to-days",
+    "hours-to-seconds",
+    "hours-to-weeks",
+    "hsl-to-rgb",
+    "inches-to-feet",
+    "inches-to-km",
+    "inches-to-m",
+    "inches-to-miles",
+    "kb-to-gb",
+    "kb-to-tb",
+    "kelvin-to-celsius",
+    "kelvin-to-fahrenheit",
+    "kg-to-oz",
+    "kg-to-tonnes",
+    "kmh-to-knots",
+    "knots-to-kmh",
+    "knots-to-mph",
+    "lakh-to-million",
+    "lbs-to-tonnes",
+    "liters-to-cups",
+    "liters-to-pints",
+  ]);
+  const tools = TOOLS.filter((tool) => batchSlugs.has(tool.slug));
+  assert.equal(tools.length, 25);
+  for (const tool of tools) {
+    assert.equal(tool.category, "utilities", `${tool.slug} is in the wrong category`);
+    assert.ok(`${tool.seoTitle} | tooldrop`.length <= 60, `${tool.slug} seoTitle is too long`);
+    assert.ok(
+      tool.seoDescription.length >= 140 && tool.seoDescription.length <= 160,
+      `${tool.slug} seoDescription length is ${tool.seoDescription.length}`
+    );
+    assert.ok(tool.intro && tool.intro.length > 80, `${tool.slug} needs an intro`);
+    assert.ok(tool.howTo && tool.howTo.length >= 3 && tool.howTo.length <= 5, `${tool.slug} needs 3-5 how-to steps`);
+    assert.ok(tool.faqs.length >= 3 && tool.faqs.length <= 5, `${tool.slug} needs 3-5 FAQs`);
+    assert.ok(tool.related && tool.related.length >= 4 && tool.related.length <= 6, `${tool.slug} needs 4-6 related links`);
+    for (const related of tool.related ?? []) {
+      assert.ok(TOOLS.some((entry) => entry.slug === related), `${tool.slug} related slug missing: ${related}`);
+    }
+  }
+});
+
+test("phase 23 converters meet SEO requirements", () => {
+  assert.equal(PHASE_23_SLUGS.length, 25);
+  assertToolBatch(PHASE_23_SLUGS, 25, "utilities");
+});
+
+test("phase 24 converters meet SEO requirements", () => {
+  assert.equal(PHASE_24_SLUGS.length, 25);
+  assertToolBatch(PHASE_24_SLUGS, 25, "utilities");
+});
+
+test("phase 25 tools meet SEO requirements and duplicate CSV slug redirects canonically", () => {
+  assert.equal(PHASE_25_SLUGS.length, 25);
+  assertToolBatch(PHASE_25_SLUGS, 24, (slug) =>
+    slug === "csv-cleaner" ? "data" : slug.includes("-to-") ? "utilities" : "developer"
+  );
+  assert.equal(TOOLS.some((tool) => tool.slug === "csv-deduplicate"), false);
+  assert.ok(TOOLS.some((tool) => tool.slug === "csv-deduplicator" && tool.keywords.includes("csv deduplicate")));
+  assert.deepEqual(
+    TOOL_REDIRECTS.find((redirect) => redirect.source === "/csv-deduplicate"),
+    { source: "/csv-deduplicate", destination: "/csv-deduplicator", permanent: true }
+  );
 });

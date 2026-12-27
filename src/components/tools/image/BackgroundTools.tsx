@@ -13,3 +13,11 @@ export function BackgroundColorChanger() {
 export function PngBackgroundRemover() {
   return <BackgroundRemovalStudio variant="png" />;
 }
+
+export function TransparentBackgroundMaker({
+  slug,
+}: {
+  slug: string;
+}) {
+  return <BackgroundRemovalStudio variant="remover" slug={slug} />;
+}

@@ -253,6 +253,49 @@ Format: `slug` — H1 — phase. Statuses: ✅ = already in the registry (check 
 | `photo-filter-editor` ✅ | Photo Filter Editor | 1 |
 | `favicon-sizes-generator` ✅ | Favicon Sizes Generator | 1 |
 
+| `png-to-tiff` ✅ | PNG to TIFF Converter | 2 |
+| `profile-picture-maker` ✅ | Profile Picture Maker | 2 |
+| `resume-photo-resizer` ✅ | Resume Photo Resizer | 2 |
+| `reverse-gif` ✅ | Reverse GIF | 2 |
+| `screenshot-beautifier` ✅ | Screenshot Beautifier | 2 |
+| `sepia-filter` ✅ | Sepia Filter | 2 |
+| `shopify-product-image-resizer` ✅ | Shopify Product Image Resizer | 2 |
+| `snapchat-geofilter-resizer` ✅ | Snapchat Geofilter Resizer | 2 |
+| `speed-up-gif` ✅ | Speed Up GIF | 2 |
+| `svg-to-avif` ✅ | SVG to AVIF Converter | 2 |
+| `svg-to-bmp` ✅ | SVG to BMP Converter | 2 |
+| `svg-to-gif` ✅ | SVG to GIF Converter | 2 |
+| `svg-to-ico` ✅ | SVG to ICO Converter | 2 |
+| `svg-to-jpg` ✅ | SVG to JPG Converter | 2 |
+| `svg-to-tiff` ✅ | SVG to TIFF Converter | 2 |
+| `svg-to-webp` ✅ | SVG to WebP Converter | 2 |
+| `telegram-sticker-resizer` ✅ | Telegram Sticker Resizer | 2 |
+| `thumbnail-maker` ✅ | Thumbnail Maker | 2 |
+| `tiff-to-avif` ✅ | TIFF to AVIF Converter | 2 |
+| `tiff-to-bmp` ✅ | TIFF to BMP Converter | 2 |
+| `tiff-to-gif` ✅ | TIFF to GIF Converter | 2 |
+| `tiff-to-ico` ✅ | TIFF to ICO Converter | 2 |
+| `tiff-to-jpg` ✅ | TIFF to JPG Converter | 2 |
+| `tiff-to-png` ✅ | TIFF to PNG Converter | 2 |
+| `tiff-to-webp` ✅ | TIFF to WebP Converter | 2 |
+| `tiktok-cover-resizer` ✅ | TikTok Cover Resizer | 2 |
+| `transparent-background-maker` ✅ | Transparent Background Maker | 2 |
+| `twitch-banner-resizer` ✅ | Twitch Banner Resizer | 2 |
+| `twitter-header-resizer` ✅ | Twitter Header Resizer | 2 |
+| `twitter-post-size-resizer` ✅ | Twitter Post Size Resizer | 2 |
+| `vignette-effect-editor` ✅ | Vignette Effect Editor | 2 |
+| `visa-photo-resizer` ✅ | Visa Photo Resizer | 2 |
+| `wallpaper-resizer` ✅ | Wallpaper Resizer | 2 |
+| `webp-to-avif` ✅ | WebP to AVIF Converter | 2 |
+| `webp-to-bmp` ✅ | WebP to BMP Converter | 2 |
+| `webp-to-gif` ✅ | WebP to GIF Converter | 2 |
+| `webp-to-ico` ✅ | WebP to ICO Converter | 2 |
+| `webp-to-tiff` ✅ | WebP to TIFF Converter | 2 |
+| `whatsapp-dp-resizer` ✅ | WhatsApp DP Resizer | 2 |
+| `whatsapp-status-resizer` ✅ | WhatsApp Status Resizer | 2 |
+| `youtube-banner-resizer` ✅ | YouTube Banner Resizer | 2 |
+| `youtube-thumbnail-resizer` ✅ | YouTube Thumbnail Resizer | 2 |
+
 ### 4.3 Text (`text`)
 
 | Slug | H1 | P |
@@ -397,6 +440,20 @@ Format: `slug` — H1 — phase. Statuses: ✅ = already in the registry (check 
 | `flexbox-generator` ✅ | CSS Flexbox Generator | 2 |
 | `css-grid-generator` ✅ | CSS Grid Generator | 2 |
 | `glassmorphism-generator` ✅ | Glassmorphism CSS Generator | 2 |
+| `ascii-table-reference` ✅ | ASCII Table Reference | 3 |
+| `basic-auth-generator` ✅ | Basic Auth Generator | 3 |
+| `bitwise-calculator` ✅ | Bitwise Calculator | 3 |
+| `color-blindness-simulator` ✅ | Color Blindness Simulator | 3 |
+| `css-button-generator` ✅ | CSS Button Generator | 3 |
+| `css-clamp-generator` ✅ | CSS Clamp Generator | 3 |
+| `css-clip-path-generator` ✅ | CSS Clip Path Generator | 3 |
+| `css-filter-generator` ✅ | CSS Filter Generator | 3 |
+| `css-keyframes-generator` ✅ | CSS Keyframes Generator | 3 |
+| `css-selector-tester` ✅ | CSS Selector Tester | 3 |
+| `css-text-shadow-generator` ✅ | CSS Text Shadow Generator | 3 |
+| `css-transform-generator` ✅ | CSS Transform Generator | 3 |
+| `css-triangle-generator` ✅ | CSS Triangle Generator | 3 |
+| `css-unit-converter` ✅ | CSS Unit Converter | 3 |
 
 | `json-viewer` ✅ | JSON Viewer | 1 |
 | `json-tree-viewer` ✅ | JSON Tree Viewer | 1 |
@@ -538,6 +595,124 @@ Format: `slug` — H1 — phase. Statuses: ✅ = already in the registry (check 
 | `kb-to-mb` ✅ | KB to MB | 1 |
 | `kmh-to-mph` ✅ | km/h to mph | 1 |
 | `celsius-to-kelvin` ✅ | Celsius to Kelvin | 1 |
+
+| `acres-to-hectares` ✅ | Acres to Hectares | 2 |
+| `acres-to-sq-m` ✅ | Acres to Sq. M | 2 |
+| `acres-to-sq-yards` ✅ | Acres to Sq. Yards | 2 |
+| `angle-converter` ✅ | Angle Converter | 2 |
+| `bandwidth-calculator` ✅ | Bandwidth Calculator | 2 |
+| `bra-size-converter` ✅ | Bra Size Converter | 2 |
+| `cm-to-km` ✅ | cm to km | 2 |
+| `cm-to-m` ✅ | cm to M | 2 |
+| `cm-to-miles` ✅ | cm to Miles | 2 |
+| `cmyk-to-rgb` ✅ | CMYK to RGB Converter | 2 |
+| `crore-to-billion` ✅ | Crore to Billion Converter | 2 |
+| `cups-to-gallons` ✅ | Cups to Gallons | 2 |
+| `cups-to-liters` ✅ | Cups to Liters | 2 |
+| `cups-to-pints` ✅ | Cups to Pints | 2 |
+| `days-to-minutes` ✅ | Days to Minutes | 2 |
+| `days-to-seconds` ✅ | Days to Seconds | 2 |
+| `days-to-weeks` ✅ | Days to Weeks | 2 |
+| `energy-converter` ✅ | Energy Converter | 2 |
+| `fahrenheit-to-kelvin` ✅ | Fahrenheit to Kelvin | 2 |
+| `feet-to-km` ✅ | Feet to km | 2 |
+| `feet-to-m` ✅ | Feet to M | 2 |
+| `feet-to-miles` ✅ | Feet to Miles | 2 |
+| `file-download-time-calculator` ✅ | File Download Time Calculator | 2 |
+| `frequency-converter` ✅ | Frequency Converter | 2 |
+| `fuel-consumption-converter` ✅ | Fuel Consumption Converter | 2 |
+| `g-to-kg` ✅ | g to kg | 2 |
+| `g-to-lbs` ✅ | g to lbs | 2 |
+| `g-to-tonnes` ✅ | g to Tonnes | 2 |
+| `gallons-to-cups` ✅ | Gallons to Cups | 2 |
+| `gallons-to-ml` ✅ | Gallons to ml | 2 |
+| `gallons-to-pints` ✅ | Gallons to Pints | 2 |
+| `gb-to-kb` ✅ | GB to KB | 2 |
+| `gb-to-tb` ✅ | GB to TB | 2 |
+| `grams-to-cups` ✅ | Grams to Cups | 2 |
+| `hectares-to-acres` ✅ | Hectares to Acres | 2 |
+| `hectares-to-sq-ft` ✅ | Hectares to Sq. Ft | 2 |
+| `hectares-to-sq-yards` ✅ | Hectares to Sq. Yards | 2 |
+| `hours-to-days` ✅ | Hours to Days | 2 |
+| `hours-to-seconds` ✅ | Hours to Seconds | 2 |
+| `hours-to-weeks` ✅ | Hours to Weeks | 2 |
+| `hsl-to-rgb` ✅ | HSL to RGB | 2 |
+| `inches-to-feet` ✅ | Inches to Feet | 2 |
+| `inches-to-km` ✅ | Inches to km | 2 |
+| `inches-to-m` ✅ | Inches to M | 2 |
+| `inches-to-miles` ✅ | Inches to Miles | 2 |
+| `kb-to-gb` ✅ | KB to GB | 2 |
+| `kb-to-tb` ✅ | KB to TB | 2 |
+| `kelvin-to-celsius` ✅ | Kelvin to Celsius | 2 |
+| `kelvin-to-fahrenheit` ✅ | Kelvin to Fahrenheit | 2 |
+| `kg-to-oz` ✅ | kg to oz | 2 |
+| `kg-to-tonnes` ✅ | kg to Tonnes | 2 |
+| `kmh-to-knots` ✅ | km/h to Knots | 2 |
+| `knots-to-kmh` ✅ | Knots to km/h | 2 |
+| `knots-to-mph` ✅ | Knots to mph | 2 |
+| `lakh-to-million` ✅ | Lakh to Million | 2 |
+| `lbs-to-tonnes` ✅ | lbs to Tonnes | 2 |
+| `liters-to-cups` ✅ | Liters to Cups | 2 |
+| `liters-to-pints` ✅ | Liters to Pints | 2 |
+| `m-to-cm` ✅ | M to cm | 3 |
+| `m-to-inches` ✅ | M to Inches | 3 |
+| `m-to-km` ✅ | M to km | 3 |
+| `m-to-miles` ✅ | M to Miles | 3 |
+| `mb-to-kb` ✅ | MB to KB | 3 |
+| `mb-to-tb` ✅ | MB to TB | 3 |
+| `miles-to-cm` ✅ | Miles to cm | 3 |
+| `miles-to-inches` ✅ | Miles to Inches | 3 |
+| `miles-to-m` ✅ | Miles to M | 3 |
+| `minutes-to-days` ✅ | Minutes to Days | 3 |
+| `minutes-to-hours` ✅ | Minutes to Hours | 3 |
+| `minutes-to-weeks` ✅ | Minutes to Weeks | 3 |
+| `ml-to-cups` ✅ | ml to Cups | 3 |
+| `ml-to-gallons` ✅ | ml to Gallons | 3 |
+| `ml-to-liters` ✅ | ml to Liters | 3 |
+| `ml-to-pints` ✅ | ml to Pints | 3 |
+| `mph-to-kmh` ✅ | mph to km/h | 3 |
+| `mph-to-knots` ✅ | mph to Knots | 3 |
+| `number-to-indian-words` ✅ | Number to Indian Words | 3 |
+| `oz-to-kg` ✅ | oz to kg | 3 |
+| `oz-to-lbs` ✅ | oz to lbs | 3 |
+| `oz-to-tonnes` ✅ | oz to Tonnes | 3 |
+| `paper-size-converter` ✅ | Paper Size Converter | 3 |
+| `pints-to-cups` ✅ | Pints to Cups | 3 |
+| `pints-to-gallons` ✅ | Pints to Gallons | 3 |
+| `pints-to-liters` ✅ | Pints to Liters | 3 |
+| `pints-to-ml` ✅ | Pints to ml | 3 |
+| `power-converter` ✅ | Power Converter | 3 |
+| `ppi-calculator` ✅ | PPI Calculator | 3 |
+| `pressure-converter` ✅ | Pressure Converter | 3 |
+| `rgb-to-cmyk` ✅ | RGB to CMYK | 3 |
+| `rgb-to-hsl` ✅ | RGB to HSL | 3 |
+| `ring-size-converter` ✅ | Ring Size Converter | 3 |
+| `screen-size-converter` ✅ | Screen Size Converter | 3 |
+| `seconds-to-days` ✅ | Seconds to Days | 3 |
+| `seconds-to-hours` ✅ | Seconds to Hours | 3 |
+| `seconds-to-minutes` ✅ | Seconds to Minutes | 3 |
+| `seconds-to-weeks` ✅ | Seconds to Weeks | 3 |
+| `sq-ft-to-acres` ✅ | Sq. Ft to Acres | 3 |
+| `sq-ft-to-hectares` ✅ | Sq. Ft to Hectares | 3 |
+| `sq-m-to-acres` ✅ | Sq. M to Acres | 3 |
+| `sq-m-to-hectares` ✅ | Sq. M to Hectares | 3 |
+| `sq-m-to-sq-yards` ✅ | Sq. M to Sq. Yards | 3 |
+| `sq-yards-to-acres` ✅ | Sq. Yards to Acres | 3 |
+| `sq-yards-to-hectares` ✅ | Sq. Yards to Hectares | 3 |
+| `sq-yards-to-sq-ft` ✅ | Sq. Yards to Sq. Ft | 3 |
+| `sq-yards-to-sq-m` ✅ | Sq. Yards to Sq. M | 3 |
+| `tablespoons-to-ml` ✅ | Tablespoons to ml | 3 |
+| `tb-to-gb` ✅ | TB to GB | 3 |
+| `tb-to-kb` ✅ | TB to KB | 3 |
+| `tb-to-mb` ✅ | TB to MB | 3 |
+| `tonnes-to-g` ✅ | Tonnes to G | 3 |
+| `tonnes-to-kg` ✅ | Tonnes to kg | 3 |
+| `tonnes-to-lbs` ✅ | Tonnes to lbs | 3 |
+| `tonnes-to-oz` ✅ | Tonnes to oz | 3 |
+| `weeks-to-days` ✅ | Weeks to Days | 3 |
+| `weeks-to-hours` ✅ | Weeks to Hours | 3 |
+| `weeks-to-minutes` ✅ | Weeks to Minutes | 3 |
+| `weeks-to-seconds` ✅ | Weeks to Seconds | 3 |
 
 ### 4.8 Calculators and math (`calculators`)
 
@@ -864,6 +1039,8 @@ Notes: HSN data must be bundled as a static JSON file (no API calls). Tax rates 
 | `xml-validator` ✅ | XML Validator | 2 |
 | `csv-diff-checker` ✅ | CSV Diff Checker | 2 |
 | `csv-merge` ✅ | CSV Merge | 2 |
+| `csv-cleaner` ✅ | CSV Cleaner | 3 |
+| `csv-deduplicate` → `csv-deduplicator` | Redirect alias, no duplicate page | 3 |
 
 ## 5. Programmatic variants (long-tail pages from one component)
 
@@ -909,4 +1086,4 @@ Rule of thumb: add a variant only if people search that exact phrase and the pag
 
 ## 8. Counts
 
-717 tools: 446 tools after phase 7, 25 security tools in phase 8, 22 PDF tools in phase 9, 25 text tools in phase 10, 25 developer tools in phase 11, 24 text tools in phase 12, 25 unit converter tools in phase 13, 25 math calculator tools in phase 14, 25 geometry, number, SEO and schema tools in phase 15, and 75 image tools in phases 16–18. To go further, continue with the browser-buildable backlog in batches of about 25 tools.
+1181 registry slugs after phase 25: 891 catalog tools from phases 1–25 and 290 generated India presets. Phases 23–25 add 74 registry tools; the remaining CSV deduplicate phrase redirects to the canonical CSV Deduplicator page to avoid competing duplicate pages. Continue with the browser-buildable backlog in batches of about 25 tools.

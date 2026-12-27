@@ -6,6 +6,9 @@ import { ResultActions } from "@/components/tools/developer/ResultActions";
 import type { ToolComponentProps } from "@/components/tools/ToolRenderer";
 import { CALCULATORS_PHASE1 } from "@/lib/engines/mathPhase1";
 import { CALCULATORS_PHASE2 } from "@/lib/engines/mathPhase2";
+import { CONVERTERS_PHASE2 } from "@/lib/engines/converterPhase2";
+import { CONVERTERS_PHASE3 } from "@/lib/engines/converterPhase3";
+import { CONVERTERS_PHASE4 } from "@/lib/engines/converterPhase4";
 
 const labelClass = "block text-xs font-medium text-[var(--text-secondary)]";
 const inputClass =
@@ -16,7 +19,12 @@ const secondaryButton =
   "inline-flex items-center gap-1.5 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-3.5 py-2 text-xs font-medium text-[var(--text-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]";
 
 export function MathCalculator({ slug }: ToolComponentProps) {
-  const definition = CALCULATORS_PHASE1[slug] ?? CALCULATORS_PHASE2[slug];
+  const definition =
+    CALCULATORS_PHASE1[slug] ??
+    CALCULATORS_PHASE2[slug] ??
+    CONVERTERS_PHASE2[slug] ??
+    CONVERTERS_PHASE3[slug] ??
+    CONVERTERS_PHASE4[slug];
   if (!definition) throw new Error(`Unknown calculator: ${slug}`);
   const [values, setValues] = useState<Record<string, string>>(() =>
     Object.fromEntries(definition.fields.map((field) => [field.id, ""]))
@@ -85,17 +93,32 @@ export function MathCalculator({ slug }: ToolComponentProps) {
             <label htmlFor={`${slug}-${field.id}`} className={labelClass}>
               {field.label}
             </label>
-            <input
-              id={`${slug}-${field.id}`}
-              value={values[field.id] ?? ""}
-              onChange={(event) => update(field.id, event.target.value)}
-              onKeyDown={(event) => {
-                if (event.key === "Enter") calculate({ ...values, [field.id]: event.currentTarget.value });
-              }}
-              inputMode="text"
-              placeholder={field.placeholder}
-              className={inputClass}
-            />
+            {field.options ? (
+              <select
+                id={`${slug}-${field.id}`}
+                value={values[field.id] ?? field.options[0]?.value ?? ""}
+                onChange={(event) => update(field.id, event.target.value)}
+                className={inputClass}
+              >
+                {field.options.map((option) => (
+                  <option key={option.value} value={option.value}>
+                    {option.label}
+                  </option>
+                ))}
+              </select>
+            ) : (
+              <input
+                id={`${slug}-${field.id}`}
+                value={values[field.id] ?? ""}
+                onChange={(event) => update(field.id, event.target.value)}
+                onKeyDown={(event) => {
+                  if (event.key === "Enter") calculate({ ...values, [field.id]: event.currentTarget.value });
+                }}
+                inputMode="text"
+                placeholder={field.placeholder}
+                className={inputClass}
+              />
+            )}
           </div>
         ))}
       </div>

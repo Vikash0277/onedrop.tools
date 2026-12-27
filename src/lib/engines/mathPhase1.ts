@@ -2,6 +2,8 @@ export interface CalculatorField {
   id: string;
   label: string;
   placeholder?: string;
+  type?: "text" | "select";
+  options?: Array<{ value: string; label: string }>;
 }
 
 export interface CalculatorDefinition {

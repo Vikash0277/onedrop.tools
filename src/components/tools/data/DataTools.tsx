@@ -3,6 +3,8 @@
 import { useMemo, useRef, useState } from "react";
 import { FileText, RotateCcw } from "lucide-react";
 import { ResultActions } from "@/components/tools/developer/ResultActions";
+import { cleanCsv } from "@/lib/engines/developerPhase4";
+import { TextTransformStudio } from "@/components/tools/TextTransformStudio";
 import { usePendingInput } from "@/hooks/usePendingInput";
 import {
   CSV_FILTER_OPERATORS,
@@ -320,6 +322,22 @@ export function CsvFormatter({ slug }: { slug?: string }) {
         </p>
       )}
     </div>
+  );
+}
+
+export function CsvCleaner({ slug }: { slug?: string }) {
+  return (
+    <TextTransformStudio
+      pendingKey={slug ?? "csv-cleaner"}
+      actions={[{ id: "clean", label: "Clean CSV", primary: true, run: cleanCsv }]}
+      sample={` name , city \n Ada , London \n\nLinus,"New York"`}
+      placeholder="Paste CSV data to trim cells and remove blank rows…"
+      inputLabel="CSV input"
+      outputLabel="Cleaned CSV"
+      downloadFileName="cleaned.csv"
+      downloadMime="text/csv"
+      accept=".csv,.txt,text/csv,text/plain"
+    />
   );
 }
 

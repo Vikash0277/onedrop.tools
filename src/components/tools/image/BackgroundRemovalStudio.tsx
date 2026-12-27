@@ -108,8 +108,10 @@ function clampPixel(value: number, max: number): number {
 
 export function BackgroundRemovalStudio({
   variant,
+  slug,
 }: {
   variant: BackgroundVariant;
+  slug?: string;
 }) {
   const config = VARIANTS[variant];
 
@@ -175,7 +177,7 @@ export function BackgroundRemovalStudio({
     [revokeResult]
   );
 
-  usePendingInput(config.pendingKey, (files) => {
+  usePendingInput(slug ?? config.pendingKey, (files) => {
     void acceptFile(files);
   });
 

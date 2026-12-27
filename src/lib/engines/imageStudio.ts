@@ -1,7 +1,12 @@
 import type { SourceImageFormat } from "../imageCodecClient";
 import type { StudioFormat } from "./imageCodec";
 
-export type ConversionSource = Exclude<SourceImageFormat, "raster"> | "jpg" | "png";
+export type ConversionSource =
+  | Exclude<SourceImageFormat, "raster">
+  | "jpg"
+  | "png"
+  | "webp"
+  | "svg";
 
 export interface ConversionSpec {
   from: ConversionSource;
@@ -18,7 +23,10 @@ function buildConversionMatrix(): Record<string, ConversionSpec> {
   add("gif", ["avif", "bmp", "ico", "jpg", "png", "tiff", "webp"]);
   add("heic", ["avif", "bmp", "gif", "ico", "tiff", "webp"]);
   add("jpg", ["bmp", "gif", "ico", "tiff"]);
-  add("png", ["avif", "bmp", "gif", "ico"]);
+  add("png", ["avif", "bmp", "gif", "ico", "tiff"]);
+  add("tiff", ["avif", "bmp", "gif", "ico", "jpg", "png", "webp"]);
+  add("webp", ["avif", "bmp", "gif", "ico", "tiff"]);
+  add("svg", ["avif", "bmp", "gif", "ico", "jpg", "tiff", "webp"]);
   return Object.fromEntries(entries.map(([slug, from, to]) => [slug, { from, to }]));
 }
 
@@ -123,6 +131,97 @@ export const PLATFORM_PRESETS: Record<string, PlatformPreset> = {
     width: 1000,
     height: 1500,
     fileNameSuffix: "pinterest-pin-1000x1500",
+  },
+  "shopify-product-image-resizer": {
+    slug: "shopify-product-image-resizer",
+    label: "Shopify Product",
+    width: 2048,
+    height: 2048,
+    fileNameSuffix: "shopify-2048x2048",
+  },
+  "snapchat-geofilter-resizer": {
+    slug: "snapchat-geofilter-resizer",
+    label: "Snapchat Geofilter",
+    width: 1080,
+    height: 1920,
+    fileNameSuffix: "snapchat-geofilter-1080x1920",
+  },
+  "telegram-sticker-resizer": {
+    slug: "telegram-sticker-resizer",
+    label: "Telegram Sticker",
+    width: 512,
+    height: 512,
+    fileNameSuffix: "telegram-sticker-512x512",
+  },
+  "tiktok-cover-resizer": {
+    slug: "tiktok-cover-resizer",
+    label: "TikTok Cover",
+    width: 1080,
+    height: 1920,
+    fileNameSuffix: "tiktok-cover-1080x1920",
+  },
+  "twitch-banner-resizer": {
+    slug: "twitch-banner-resizer",
+    label: "Twitch Banner",
+    width: 1200,
+    height: 480,
+    fileNameSuffix: "twitch-banner-1200x480",
+  },
+  "twitter-header-resizer": {
+    slug: "twitter-header-resizer",
+    label: "Twitter Header",
+    width: 1500,
+    height: 500,
+    fileNameSuffix: "twitter-header-1500x500",
+  },
+  "twitter-post-size-resizer": {
+    slug: "twitter-post-size-resizer",
+    label: "Twitter Post",
+    width: 1600,
+    height: 900,
+    fileNameSuffix: "twitter-post-1600x900",
+  },
+  "visa-photo-resizer": {
+    slug: "visa-photo-resizer",
+    label: "Visa Photo",
+    width: 600,
+    height: 600,
+    fileNameSuffix: "visa-photo-600x600",
+  },
+  "wallpaper-resizer": {
+    slug: "wallpaper-resizer",
+    label: "HD Wallpaper",
+    width: 1920,
+    height: 1080,
+    fileNameSuffix: "wallpaper-1920x1080",
+  },
+  "whatsapp-dp-resizer": {
+    slug: "whatsapp-dp-resizer",
+    label: "WhatsApp DP",
+    width: 500,
+    height: 500,
+    fileNameSuffix: "whatsapp-dp-500x500",
+  },
+  "whatsapp-status-resizer": {
+    slug: "whatsapp-status-resizer",
+    label: "WhatsApp Status",
+    width: 1080,
+    height: 1920,
+    fileNameSuffix: "whatsapp-status-1080x1920",
+  },
+  "youtube-banner-resizer": {
+    slug: "youtube-banner-resizer",
+    label: "YouTube Banner",
+    width: 2560,
+    height: 1440,
+    fileNameSuffix: "youtube-banner-2560x1440",
+  },
+  "youtube-thumbnail-resizer": {
+    slug: "youtube-thumbnail-resizer",
+    label: "YouTube Thumbnail",
+    width: 1280,
+    height: 720,
+    fileNameSuffix: "youtube-thumbnail-1280x720",
   },
 };
 

@@ -23,7 +23,9 @@ import {
   duotonePixels,
   pixelArtPixels,
   replaceColorPixels,
+  sepiaPixels,
   sharpenPixels,
+  vignettePixels,
   type PhotoFilterPreset,
 } from "@/lib/engines/imageCodec";
 import { parseHexColor } from "@/lib/engines/imageStudio";
@@ -59,6 +61,10 @@ export function ImageEffectStudio({ slug }: ToolComponentProps) {
   const [filterIntensity, setFilterIntensity] = useState(100);
   const [blockSize, setBlockSize] = useState(8);
   const [pixelColors, setPixelColors] = useState(16);
+  const [sepiaAmount, setSepiaAmount] = useState(85);
+  const [vignetteAmount, setVignetteAmount] = useState(55);
+  const [vignetteRadius, setVignetteRadius] = useState(45);
+  const [vignetteSoftness, setVignetteSoftness] = useState(65);
   const [format, setFormat] = useState<RasterOut>("png");
   const [quality, setQuality] = useState(0.92);
   const [busy, setBusy] = useState(false);
@@ -87,6 +93,10 @@ export function ImageEffectStudio({ slug }: ToolComponentProps) {
     filterIntensity,
     blockSize,
     pixelColors,
+    sepiaAmount,
+    vignetteAmount,
+    vignetteRadius,
+    vignetteSoftness,
   ].join("|");
 
   const processed = useMemo(() => {
@@ -155,6 +165,23 @@ export function ImageEffectStudio({ slug }: ToolComponentProps) {
           height: source.height,
           data: pixelArtPixels(source, blockSize, pixelColors),
         };
+      case "sepia-filter":
+        return {
+          width: source.width,
+          height: source.height,
+          data: sepiaPixels(source, sepiaAmount / 100),
+        };
+      case "vignette-effect-editor":
+        return {
+          width: source.width,
+          height: source.height,
+          data: vignettePixels(
+            source,
+            vignetteAmount,
+            vignetteRadius,
+            vignetteSoftness
+          ),
+        };
       default:
         return source;
     }
@@ -176,6 +203,10 @@ export function ImageEffectStudio({ slug }: ToolComponentProps) {
     filterIntensity,
     blockSize,
     pixelColors,
+    sepiaAmount,
+    vignetteAmount,
+    vignetteRadius,
+    vignetteSoftness,
   ]);
 
   const currentSig = `${source?.file.name ?? ""}:${source?.file.size ?? 0}:${settingsKey}:${format}:${quality}`;
@@ -538,6 +569,70 @@ export function ImageEffectStudio({ slug }: ToolComponentProps) {
                     step={4}
                     value={pixelColors}
                     onChange={(event) => setPixelColors(Number(event.target.value))}
+                    className="mt-3 w-full accent-[var(--accent-primary)]"
+                  />
+                </div>
+              </>
+            )}
+
+            {slug === "sepia-filter" && (
+              <div className="sm:col-span-2">
+                <label htmlFor={`${slug}-sepia`} className={labelClass}>
+                  Sepia strength ({sepiaAmount}%)
+                </label>
+                <input
+                  id={`${slug}-sepia`}
+                  type="range"
+                  min={10}
+                  max={100}
+                  value={sepiaAmount}
+                  onChange={(event) => setSepiaAmount(Number(event.target.value))}
+                  className="mt-3 w-full accent-[var(--accent-primary)]"
+                />
+              </div>
+            )}
+
+            {slug === "vignette-effect-editor" && (
+              <>
+                <div>
+                  <label htmlFor={`${slug}-amount`} className={labelClass}>
+                    Vignette strength ({vignetteAmount}%)
+                  </label>
+                  <input
+                    id={`${slug}-amount`}
+                    type="range"
+                    min={5}
+                    max={95}
+                    value={vignetteAmount}
+                    onChange={(event) => setVignetteAmount(Number(event.target.value))}
+                    className="mt-3 w-full accent-[var(--accent-primary)]"
+                  />
+                </div>
+                <div>
+                  <label htmlFor={`${slug}-radius`} className={labelClass}>
+                    Clear centre radius ({vignetteRadius}%)
+                  </label>
+                  <input
+                    id={`${slug}-radius`}
+                    type="range"
+                    min={0}
+                    max={85}
+                    value={vignetteRadius}
+                    onChange={(event) => setVignetteRadius(Number(event.target.value))}
+                    className="mt-3 w-full accent-[var(--accent-primary)]"
+                  />
+                </div>
+                <div className="sm:col-span-2">
+                  <label htmlFor={`${slug}-softness`} className={labelClass}>
+                    Edge softness ({vignetteSoftness}%)
+                  </label>
+                  <input
+                    id={`${slug}-softness`}
+                    type="range"
+                    min={10}
+                    max={100}
+                    value={vignetteSoftness}
+                    onChange={(event) => setVignetteSoftness(Number(event.target.value))}
                     className="mt-3 w-full accent-[var(--accent-primary)]"
                   />
                 </div>

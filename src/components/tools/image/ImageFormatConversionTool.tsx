@@ -32,6 +32,9 @@ const SOURCE_ACCEPT: Record<string, string> = {
   heic: ".heic,.heif,image/heic,image/heif",
   jpg: ".jpg,.jpeg,image/jpeg",
   png: ".png,image/png",
+  tiff: ".tif,.tiff,image/tiff",
+  webp: ".webp,image/webp",
+  svg: ".svg,image/svg+xml",
 };
 
 function matchesSource(file: File, from: string): boolean {
@@ -42,6 +45,12 @@ function matchesSource(file: File, from: string): boolean {
   }
   if (from === "png") {
     return name.endsWith(".png") || type === "image/png";
+  }
+  if (from === "webp") {
+    return name.endsWith(".webp") || type === "image/webp";
+  }
+  if (from === "svg") {
+    return name.endsWith(".svg") || type === "image/svg+xml";
   }
   return detectSourceFormat(file) === (from as SourceImageFormat);
 }
