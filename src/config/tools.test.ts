@@ -1192,3 +1192,205 @@ test("phase 11 developer tools meet SEO requirements", () => {
     }
   }
 });
+
+test("phase 12 text tools meet SEO requirements", () => {
+  const batchSlugs = new Set([
+    "glitch-text-generator",
+    "vaporwave-text-generator",
+    "remove-punctuation",
+    "remove-numbers-from-text",
+    "extract-emails-from-text",
+    "extract-urls-from-text",
+    "extract-numbers-from-text",
+    "extract-hashtags",
+    "word-frequency-counter",
+    "list-to-text",
+    "random-sentence-generator",
+    "text-splitter",
+    "text-joiner",
+    "text-truncator",
+    "text-padder",
+    "markdown-previewer",
+    "text-to-emoji",
+    "emoji-picker",
+    "unicode-character-lookup",
+    "unicode-to-text",
+    "zalgo-text-generator",
+    "tweet-character-counter",
+    "bio-character-counter",
+    "sms-character-counter",
+  ]);
+  const tools = TOOLS.filter((tool) => batchSlugs.has(tool.slug));
+  assert.equal(tools.length, 24);
+  for (const tool of tools) {
+    assert.equal(tool.category, "text", `${tool.slug} should be in the text category`);
+    assert.ok(`${tool.seoTitle} | tooldrop`.length <= 60, `${tool.slug} seoTitle is too long`);
+    assert.ok(tool.seoDescription.length >= 140 && tool.seoDescription.length <= 160, `${tool.slug} seoDescription length is ${tool.seoDescription.length}`);
+    assert.ok(tool.intro && tool.intro.length > 80, `${tool.slug} needs an intro`);
+    assert.ok(tool.howTo && tool.howTo.length >= 3 && tool.howTo.length <= 5, `${tool.slug} needs 3-5 how-to steps`);
+    assert.ok(tool.faqs.length >= 3 && tool.faqs.length <= 5, `${tool.slug} needs 3-5 FAQs`);
+    assert.ok(tool.related && tool.related.length >= 4 && tool.related.length <= 6, `${tool.slug} needs 4-6 related links`);
+    for (const related of tool.related ?? []) {
+      assert.ok(TOOLS.some((entry) => entry.slug === related), `${tool.slug} related slug missing: ${related}`);
+    }
+  }
+});
+
+test("phase 13 unit converter tools meet SEO requirements", () => {
+  const batchSlugs = new Set([
+    "km-to-m",
+    "km-to-feet",
+    "km-to-inches",
+    "km-to-cm",
+    "miles-to-feet",
+    "m-to-feet",
+    "feet-to-inches",
+    "cm-to-feet",
+    "kg-to-g",
+    "lbs-to-oz",
+    "lbs-to-g",
+    "g-to-oz",
+    "oz-to-g",
+    "liters-to-ml",
+    "gallons-to-liters",
+    "cups-to-ml",
+    "sq-ft-to-sq-yards",
+    "acres-to-sq-ft",
+    "hectares-to-sq-m",
+    "hours-to-minutes",
+    "minutes-to-seconds",
+    "days-to-hours",
+    "kb-to-mb",
+    "kmh-to-mph",
+    "celsius-to-kelvin",
+  ]);
+  const tools = TOOLS.filter((tool) => batchSlugs.has(tool.slug));
+  assert.equal(tools.length, 25);
+  for (const tool of tools) {
+    assert.equal(tool.category, "utilities", `${tool.slug} should be in the utilities category`);
+    assert.ok(`${tool.seoTitle} | tooldrop`.length <= 60, `${tool.slug} seoTitle is too long`);
+    assert.ok(tool.seoDescription.length >= 140 && tool.seoDescription.length <= 160, `${tool.slug} seoDescription length is ${tool.seoDescription.length}`);
+    assert.ok(tool.intro && tool.intro.length > 80, `${tool.slug} needs an intro`);
+    assert.ok(tool.howTo && tool.howTo.length >= 3 && tool.howTo.length <= 5, `${tool.slug} needs 3-5 how-to steps`);
+    assert.ok(tool.faqs.length >= 3 && tool.faqs.length <= 5, `${tool.slug} needs 3-5 FAQs`);
+    assert.ok(tool.related && tool.related.length >= 4 && tool.related.length <= 6, `${tool.slug} needs 4-6 related links`);
+    for (const related of tool.related ?? []) {
+      assert.ok(TOOLS.some((entry) => entry.slug === related), `${tool.slug} related slug missing: ${related}`);
+    }
+  }
+});
+
+test("phase 14 math calculator tools meet SEO requirements", () => {
+  const batchSlugs = new Set([
+    "percentage-difference-calculator",
+    "percentage-increase-calculator",
+    "percentage-decrease-calculator",
+    "mean-median-mode-calculator",
+    "proportion-calculator",
+    "mixed-number-calculator",
+    "exponent-calculator",
+    "square-root-calculator",
+    "cube-root-calculator",
+    "log-calculator",
+    "factorial-calculator",
+    "prime-factorization-calculator",
+    "gcd-calculator",
+    "lcm-calculator",
+    "linear-equation-solver",
+    "system-of-equations-solver",
+    "variance-calculator",
+    "permutation-calculator",
+    "combination-calculator",
+    "probability-calculator",
+    "determinant-calculator",
+    "vector-calculator",
+    "triangle-calculator",
+    "pythagorean-theorem-calculator",
+    "circle-calculator",
+  ]);
+  const tools = TOOLS.filter((tool) => batchSlugs.has(tool.slug));
+  assert.equal(tools.length, 25);
+  for (const tool of tools) {
+    assert.equal(tool.category, "utilities", `${tool.slug} should be in the utilities category`);
+    assert.ok(`${tool.seoTitle} | tooldrop`.length <= 60, `${tool.slug} seoTitle is too long`);
+    assert.ok(tool.seoDescription.length >= 140 && tool.seoDescription.length <= 160, `${tool.slug} seoDescription length is ${tool.seoDescription.length}`);
+    assert.ok(tool.intro && tool.intro.length > 80, `${tool.slug} needs an intro`);
+    assert.ok(tool.howTo && tool.howTo.length >= 3 && tool.howTo.length <= 5, `${tool.slug} needs 3-5 how-to steps`);
+    assert.ok(tool.faqs.length >= 3 && tool.faqs.length <= 5, `${tool.slug} needs 3-5 FAQs`);
+    assert.ok(tool.related && tool.related.length >= 4 && tool.related.length <= 6, `${tool.slug} needs 4-6 related links`);
+    for (const related of tool.related ?? []) {
+      assert.ok(TOOLS.some((entry) => entry.slug === related), `${tool.slug} related slug missing: ${related}`);
+    }
+  }
+});
+
+test("phase 15 math and SEO tools meet SEO requirements", () => {
+  const expectedCategories: Record<string, string> = {
+    "rectangle-area-calculator": "utilities",
+    "triangle-area-calculator": "utilities",
+    "sphere-volume-calculator": "utilities",
+    "cylinder-volume-calculator": "utilities",
+    "cone-volume-calculator": "utilities",
+    "slope-calculator": "utilities",
+    "distance-calculator": "utilities",
+    "midpoint-calculator": "utilities",
+    "random-number-picker": "utilities",
+    "sig-fig-calculator": "utilities",
+    "scientific-notation-converter": "utilities",
+    "binary-calculator": "utilities",
+    "hex-calculator": "utilities",
+    "ohms-law-calculator": "utilities",
+    "resistor-color-code-calculator": "utilities",
+    "voltage-drop-calculator": "utilities",
+    "twitter-card-generator": "developer",
+    "article-schema-generator": "developer",
+    "local-business-schema-generator": "developer",
+    "breadcrumb-schema-generator": "developer",
+    "sitemap-xml-generator-from-list": "developer",
+    "title-tag-length-checker": "developer",
+    "meta-description-length-checker": "developer",
+    "serp-snippet-preview": "developer",
+    "hreflang-tag-generator": "developer",
+  };
+  const batchSlugs = new Set([
+    "rectangle-area-calculator",
+    "triangle-area-calculator",
+    "sphere-volume-calculator",
+    "cylinder-volume-calculator",
+    "cone-volume-calculator",
+    "slope-calculator",
+    "distance-calculator",
+    "midpoint-calculator",
+    "random-number-picker",
+    "sig-fig-calculator",
+    "scientific-notation-converter",
+    "binary-calculator",
+    "hex-calculator",
+    "ohms-law-calculator",
+    "resistor-color-code-calculator",
+    "voltage-drop-calculator",
+    "twitter-card-generator",
+    "article-schema-generator",
+    "local-business-schema-generator",
+    "breadcrumb-schema-generator",
+    "sitemap-xml-generator-from-list",
+    "title-tag-length-checker",
+    "meta-description-length-checker",
+    "serp-snippet-preview",
+    "hreflang-tag-generator",
+  ]);
+  const tools = TOOLS.filter((tool) => batchSlugs.has(tool.slug));
+  assert.equal(tools.length, 25);
+  for (const tool of tools) {
+    assert.equal(tool.category, expectedCategories[tool.slug], `${tool.slug} is in the wrong category`);
+    assert.ok(`${tool.seoTitle} | tooldrop`.length <= 60, `${tool.slug} seoTitle is too long`);
+    assert.ok(tool.seoDescription.length >= 140 && tool.seoDescription.length <= 160, `${tool.slug} seoDescription length is ${tool.seoDescription.length}`);
+    assert.ok(tool.intro && tool.intro.length > 80, `${tool.slug} needs an intro`);
+    assert.ok(tool.howTo && tool.howTo.length >= 3 && tool.howTo.length <= 5, `${tool.slug} needs 3-5 how-to steps`);
+    assert.ok(tool.faqs.length >= 3 && tool.faqs.length <= 5, `${tool.slug} needs 3-5 FAQs`);
+    assert.ok(tool.related && tool.related.length >= 4 && tool.related.length <= 6, `${tool.slug} needs 4-6 related links`);
+    for (const related of tool.related ?? []) {
+      assert.ok(TOOLS.some((entry) => entry.slug === related), `${tool.slug} related slug missing: ${related}`);
+    }
+  }
+});

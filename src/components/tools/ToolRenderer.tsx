@@ -520,6 +520,241 @@ export const TOOL_COMPONENTS: Record<string, ComponentType<ToolComponentProps>> 
   "graphql-formatter": dynamic(() => import("@/components/tools/developer/DeveloperPhase3Tools").then((m) => m.GraphqlFormatter)),
   "binary-to-decimal": dynamic(() => import("@/components/tools/developer/DeveloperPhase3Tools").then((m) => m.BinaryToDecimal)),
   "decimal-to-binary": dynamic(() => import("@/components/tools/developer/DeveloperPhase3Tools").then((m) => m.DecimalToBinary)),
+  "glitch-text-generator": dynamic(() => import("@/components/tools/text/TextPhase4Tools").then((m) => m.GlitchTextGenerator)),
+  "vaporwave-text-generator": dynamic(() => import("@/components/tools/text/TextPhase4Tools").then((m) => m.VaporwaveTextGenerator)),
+  "remove-punctuation": dynamic(() => import("@/components/tools/text/TextPhase4Tools").then((m) => m.RemovePunctuation)),
+  "remove-numbers-from-text": dynamic(() => import("@/components/tools/text/TextPhase4Tools").then((m) => m.RemoveNumbersFromText)),
+  "extract-emails-from-text": dynamic(() => import("@/components/tools/text/TextPhase4Tools").then((m) => m.ExtractEmailsFromText)),
+  "extract-urls-from-text": dynamic(() => import("@/components/tools/text/TextPhase4Tools").then((m) => m.ExtractUrlsFromText)),
+  "extract-numbers-from-text": dynamic(() => import("@/components/tools/text/TextPhase4Tools").then((m) => m.ExtractNumbersFromText)),
+  "extract-hashtags": dynamic(() => import("@/components/tools/text/TextPhase4Tools").then((m) => m.ExtractHashtags)),
+  "word-frequency-counter": dynamic(() => import("@/components/tools/text/TextPhase4Tools").then((m) => m.WordFrequencyCounter)),
+  "list-to-text": dynamic(() => import("@/components/tools/text/TextPhase4Tools").then((m) => m.ListToText)),
+  "random-sentence-generator": dynamic(() => import("@/components/tools/text/TextPhase4Tools").then((m) => m.RandomSentenceGenerator)),
+  "text-splitter": dynamic(() => import("@/components/tools/text/TextPhase4Tools").then((m) => m.TextSplitter)),
+  "text-joiner": dynamic(() => import("@/components/tools/text/TextPhase4Tools").then((m) => m.TextJoiner)),
+  "text-truncator": dynamic(() => import("@/components/tools/text/TextPhase4Tools").then((m) => m.TextTruncator)),
+  "text-padder": dynamic(() => import("@/components/tools/text/TextPhase4Tools").then((m) => m.TextPadder)),
+  "markdown-previewer": dynamic(() => import("@/components/tools/text/TextPhase4Tools").then((m) => m.MarkdownPreviewer)),
+  "text-to-emoji": dynamic(() => import("@/components/tools/text/TextPhase4Tools").then((m) => m.TextToEmoji)),
+  "emoji-picker": dynamic(() => import("@/components/tools/text/TextPhase4Tools").then((m) => m.EmojiPicker)),
+  "unicode-character-lookup": dynamic(() => import("@/components/tools/text/TextPhase4Tools").then((m) => m.UnicodeCharacterLookup)),
+  "unicode-to-text": dynamic(() => import("@/components/tools/text/TextPhase4Tools").then((m) => m.UnicodeToText)),
+  "zalgo-text-generator": dynamic(() => import("@/components/tools/text/TextPhase4Tools").then((m) => m.ZalgoTextGenerator)),
+  "tweet-character-counter": dynamic(() => import("@/components/tools/text/TextPhase4Tools").then((m) => m.TweetCharacterCounter)),
+  "bio-character-counter": dynamic(() => import("@/components/tools/text/TextPhase4Tools").then((m) => m.BioCharacterCounter)),
+  "sms-character-counter": dynamic(() => import("@/components/tools/text/TextPhase4Tools").then((m) => m.SmsCharacterCounter)),
+  ...Object.fromEntries([
+    "land-area-converter-india","bigha-to-sq-ft","bigha-to-acre","bigha-to-sq-m",
+    "bigha-to-hectare","bigha-to-guntha","biswa-to-sq-ft","biswa-to-bigha","gaj-to-sq-ft",
+    "sq-yard-to-gaj","gaj-to-sq-m","guntha-to-sq-ft","guntha-to-acre","acre-to-guntha",
+    "acre-to-bigha","acre-to-hectare","acre-to-sq-ft","hectare-to-acre","hectare-to-bigha",
+    "kanal-to-marla","kanal-to-sq-ft","marla-to-sq-ft","katha-to-sq-ft","cent-to-sq-ft",
+    "cent-to-acre","ground-to-sq-ft","are-to-sq-m","decimal-to-sq-ft","dhur-to-sq-ft",
+    "killa-to-acre","aankadam-to-sq-ft","sq-ft-to-gaj","sq-ft-to-bigha","sq-ft-to-cent",
+    "sq-ft-to-guntha","bigha-to-sq-ft-uttar-pradesh","bigha-to-sq-ft-rajasthan",
+    "bigha-to-sq-ft-punjab","bigha-to-sq-ft-haryana","bigha-to-sq-ft-gujarat",
+    "bigha-to-sq-ft-bihar","bigha-to-sq-ft-west-bengal","bigha-to-sq-ft-assam",
+    "bigha-to-sq-ft-himachal-pradesh"
+  ].map((slug) => [
+    slug,
+    dynamic(() => import("@/components/tools/utilities/IndiaLandTools").then((m) => m.IndiaLandConverter))
+  ])),
+  ...Object.fromEntries([
+    "tola-to-gram","tola-to-kg","gram-to-tola","gold-weight-converter","ratti-to-gram",
+    "masha-to-gram","seer-to-kg","maund-to-kg","quintal-to-kg","kg-to-quintal",
+    "ton-to-quintal","gaj-to-meter","gaj-to-feet","kos-to-km","km-to-kos","hath-to-cm",
+    "indian-cooking-measurement-converter","katori-to-ml","indian-number-format-converter",
+    "lakh-to-crore","crore-to-lakh","lakh-to-thousand","rupees-to-lakh-converter",
+    "amount-in-words-hindi","cheque-amount-in-words-converter"
+  ].map((slug) => [
+    slug,
+    dynamic(() => import("@/components/tools/utilities/IndiaLandTools").then((m) => m.TraditionalUnitConverter))
+  ])),
+  "property-price-per-sq-ft-calculator": dynamic(() => import("@/components/tools/real-estate/RealEstateTools").then((m) => m.PricePerSquareFootCalculator)),
+  ...Object.fromEntries([
+    "carpet-area-to-super-built-up-calculator","super-built-up-to-carpet-area-calculator",
+    "square-feet-calculator","house-construction-cost-calculator","property-tax-calculator",
+    "registration-fee-calculator","capital-gains-on-property-calculator","plot-area-calculator",
+    "home-loan-eligibility-calculator"
+  ].map((slug) => [
+    slug,
+    dynamic(() => import("@/components/tools/utilities/IndiaLandTools").then((m) => m.IndiaPropertyCalculator))
+  ])),
+  ...Object.fromEntries([
+    "old-vs-new-tax-regime-calculator","new-tax-regime-calculator","old-tax-regime-calculator",
+    "section-80c-calculator","section-80d-limit-calculator","surcharge-calculator","tax-slab-finder",
+    "hra-exemption-calculator","epf-interest-calculator","vpf-calculator",
+    "nps-tax-benefit-calculator","atal-pension-calculator","kvp-calculator",
+    "senior-citizen-savings-scheme-calculator","post-office-mis-calculator","post-office-td-calculator",
+    "post-office-rd-calculator","tax-saving-fd-calculator","professional-tax-calculator",
+    "tds-on-rent-calculator","tds-section-finder","tds-rate-chart","esop-tax-calculator",
+    "epf-withdrawal-tax-calculator","in-hand-salary-calculator","ctc-calculator",
+    "financial-year-calculator","assessment-year-finder","gold-making-charges-calculator",
+    "gold-purity-karat-calculator","jewellery-price-calculator","education-loan-emi-calculator",
+    "credit-card-emi-calculator","loan-prepayment-calculator"
+  ].map((slug) => [
+    slug,
+    dynamic(() => import("@/components/tools/utilities/IndiaTaxTools").then((m) => m.IndiaTaxSavingsCalculator))
+  ])),
+  ...Object.fromEntries([
+    "tax-invoice-generator","proforma-invoice-generator","bill-of-supply-generator",
+    "freelance-invoice-generator-india","debit-note-generator","packing-list-generator",
+    "gst-rate-finder","gst-state-code-list","gst-late-fee-calculator","gst-interest-calculator",
+    "composition-scheme-gst-calculator","reverse-charge-gst-calculator","invoice-number-generator",
+    "invoice-due-date-calculator","msme-late-payment-interest-calculator","eway-bill-json-generator",
+    "price-tag-generator","pf-calculator","esi-calculator","bonus-calculator","overtime-calculator",
+    "leave-encashment-calculator","notice-period-calculator"
+  ].map((slug) => [
+    slug,
+    dynamic(() => import("@/components/tools/business/IndiaBusinessTools").then((m) => m.IndiaBusinessCalculator))
+  ])),
+  ...Object.fromEntries([
+    "passport-photo-resizer-india","aadhaar-photo-resizer","pan-card-photo-resizer","pan-signature-resizer",
+    "voter-id-photo-resizer","driving-licence-photo-resizer","ration-card-photo-resizer",
+    "ssc-photo-signature-resizer","upsc-photo-resizer","neet-photo-resizer","jee-photo-resizer",
+    "gate-photo-resizer","ibps-photo-resizer","sbi-po-photo-resizer","rrb-photo-resizer",
+    "exam-photo-resizer","signature-resizer-for-forms","thumb-impression-resizer","join-photo-and-signature"
+  ].map((slug) => [
+    slug,
+    dynamic(() => import("@/components/tools/image/ImageCreativeTools").then((m) => m.PassportPhotoMaker))
+  ])),
+  "document-scanner": dynamic(() => import("@/components/tools/business/IndiaDocumentTools").then((m) => m.IndiaDocumentScanner)),
+  "scan-document-to-pdf": dynamic(() => import("@/components/tools/business/IndiaDocumentTools").then((m) => m.IndiaDocumentScanner)),
+  ...Object.fromEntries([
+    "leave-application-generator","application-letter-generator","school-leave-letter-generator",
+    "noc-letter-generator","bonafide-certificate-generator","cheque-writing-tool"
+  ].map((slug) => [
+    slug,
+    dynamic(() => import("@/components/tools/business/IndiaDocumentTools").then((m) => m.IndiaDocumentTemplate))
+  ])),
+  ...Object.fromEntries([
+    "aadhaar-number-format-validator","ifsc-format-validator","upi-id-format-validator","mobile-number-validator-india",
+    "pin-code-validator","vehicle-number-format-checker","rto-code-list","std-code-finder",
+    "indian-states-capitals-list","state-district-list","pincode-finder","ifsc-code-finder",
+    "upi-payment-link-generator","upi-qr-with-amount-generator","whatsapp-payment-link-generator","payment-reminder-message-generator",
+    "sgpa-to-percentage-calculator","sgpa-calculator","cbse-percentage-calculator","cbse-grade-point-calculator",
+    "aggregate-percentage-calculator","marks-to-grade-converter","rank-to-percentile-calculator","neet-marks-calculator",
+    "attendance-calculator","board-exam-countdown","study-timer","exam-timetable-maker",
+    "hindi-typing-tool","tamil-typing-tool","bengali-typing-tool","gujarati-typing-tool","marathi-typing-tool","telugu-typing-tool",
+    "kannada-typing-tool","malayalam-typing-tool","punjabi-typing-tool","devanagari-keyboard-online","hindi-word-counter",
+    "number-to-words-in-hindi","number-to-words-in-tamil","number-to-words-in-telugu","number-to-words-in-marathi",
+    "number-to-words-in-gujarati","number-to-words-in-bengali","number-to-words-in-kannada","number-to-words-in-malayalam",
+    "ocr-hindi","ocr-tamil","ocr-bengali","ocr-gujarati","hindi-text-to-speech","hindi-speech-to-text",
+    "indian-holiday-calendar","financial-year-quarter-calculator","gst-tds-due-dates-calendar","vikram-samvat-converter",
+    "shaka-samvat-converter","ist-to-utc","utc-to-ist","ist-to-est","est-to-ist","ist-to-pst","pst-to-ist",
+    "ist-to-gmt","gmt-to-ist","ist-to-uae-time","uae-to-ist-time","ist-to-singapore-time","ist-to-aest","cst-to-ist",
+    "fuel-cost-calculator","fuel-efficiency-calculator-kmpl","trip-cost-calculator","road-tax-calculator-by-state",
+    "electricity-bill-calculator","electricity-unit-calculator","appliance-power-consumption-calculator",
+    "solar-panel-calculator-india","water-tank-capacity-calculator","wedding-budget-calculator","festival-budget-planner",
+    "bmi-calculator-indian-asian","indian-food-calorie-chart","protein-in-indian-foods","indian-diet-calorie-calculator",
+    "steps-to-calories","blood-pressure-log","crop-area-calculator","fertilizer-calculator-per-acre","seed-rate-calculator",
+    "irrigation-water-calculator","farm-profit-calculator","land-to-bigha-quick-converter"
+  ].map((slug) => [
+    slug,
+    dynamic(() => import("@/components/tools/utilities/IndiaRemainingTools").then((m) => m.IndiaRemainingTool))
+  ])),
+  "sq-m-to-sq-ft": dynamic(() => import("@/components/tools/utilities/IndiaLandTools").then((m) => m.IndiaLandConverter)),
+  ...Object.fromEntries([
+    "epf-calculator","nps-calculator","ssy-calculator","nsc-calculator","advance-tax-calculator",
+    "capital-gains-tax-calculator","tcs-calculator","gold-loan-calculator","step-up-sip-calculator",
+    "swp-calculator","mutual-fund-returns-calculator"
+  ].map((slug) => [
+    slug,
+    dynamic(() => import("@/components/tools/utilities/IndiaTaxTools").then((m) => m.IndiaTaxSavingsCalculator))
+  ])),
+  ...Object.fromEntries([
+    "offer-letter-generator","experience-letter-generator","relieving-letter-generator",
+    "appointment-letter-generator","resignation-letter-generator","salary-certificate-generator",
+    "nda-template","business-card-maker","letterhead-maker","certificate-maker","id-card-maker",
+    "resume-builder","cover-letter-builder"
+  ].map((slug) => [
+    slug,
+    dynamic(() => import("@/components/tools/business/IndiaDocumentTools").then((m) => m.IndiaDocumentTemplate))
+  ])),
+  "rent-agreement-template": dynamic(() => import("@/components/tools/legal/LegalTools").then((m) => m.RentAgreementGenerator)),
+  ...Object.fromEntries([
+    "hindi-font-converter","krutidev-to-unicode","unicode-to-krutidev","mangal-to-krutidev",
+    "chanakya-to-unicode","english-to-roman-hindi","hindu-calendar-tithi-lite"
+  ].map((slug) => [
+    slug,
+    dynamic(() => import("@/components/tools/utilities/IndiaRemainingTools").then((m) => m.IndiaRemainingTool))
+  ])),
+  "km-to-m": dynamic(() => import("@/components/tools/utilities/UnitPairTools").then((m) => m.UnitPairConverter)),
+  "km-to-feet": dynamic(() => import("@/components/tools/utilities/UnitPairTools").then((m) => m.UnitPairConverter)),
+  "km-to-inches": dynamic(() => import("@/components/tools/utilities/UnitPairTools").then((m) => m.UnitPairConverter)),
+  "km-to-cm": dynamic(() => import("@/components/tools/utilities/UnitPairTools").then((m) => m.UnitPairConverter)),
+  "miles-to-feet": dynamic(() => import("@/components/tools/utilities/UnitPairTools").then((m) => m.UnitPairConverter)),
+  "m-to-feet": dynamic(() => import("@/components/tools/utilities/UnitPairTools").then((m) => m.UnitPairConverter)),
+  "feet-to-inches": dynamic(() => import("@/components/tools/utilities/UnitPairTools").then((m) => m.UnitPairConverter)),
+  "cm-to-feet": dynamic(() => import("@/components/tools/utilities/UnitPairTools").then((m) => m.UnitPairConverter)),
+  "kg-to-g": dynamic(() => import("@/components/tools/utilities/UnitPairTools").then((m) => m.UnitPairConverter)),
+  "lbs-to-oz": dynamic(() => import("@/components/tools/utilities/UnitPairTools").then((m) => m.UnitPairConverter)),
+  "lbs-to-g": dynamic(() => import("@/components/tools/utilities/UnitPairTools").then((m) => m.UnitPairConverter)),
+  "g-to-oz": dynamic(() => import("@/components/tools/utilities/UnitPairTools").then((m) => m.UnitPairConverter)),
+  "oz-to-g": dynamic(() => import("@/components/tools/utilities/UnitPairTools").then((m) => m.UnitPairConverter)),
+  "liters-to-ml": dynamic(() => import("@/components/tools/utilities/UnitPairTools").then((m) => m.UnitPairConverter)),
+  "gallons-to-liters": dynamic(() => import("@/components/tools/utilities/UnitPairTools").then((m) => m.UnitPairConverter)),
+  "cups-to-ml": dynamic(() => import("@/components/tools/utilities/UnitPairTools").then((m) => m.UnitPairConverter)),
+  "sq-ft-to-sq-yards": dynamic(() => import("@/components/tools/utilities/UnitPairTools").then((m) => m.UnitPairConverter)),
+  "acres-to-sq-ft": dynamic(() => import("@/components/tools/utilities/UnitPairTools").then((m) => m.UnitPairConverter)),
+  "hectares-to-sq-m": dynamic(() => import("@/components/tools/utilities/UnitPairTools").then((m) => m.UnitPairConverter)),
+  "hours-to-minutes": dynamic(() => import("@/components/tools/utilities/UnitPairTools").then((m) => m.UnitPairConverter)),
+  "minutes-to-seconds": dynamic(() => import("@/components/tools/utilities/UnitPairTools").then((m) => m.UnitPairConverter)),
+  "days-to-hours": dynamic(() => import("@/components/tools/utilities/UnitPairTools").then((m) => m.UnitPairConverter)),
+  "kb-to-mb": dynamic(() => import("@/components/tools/utilities/UnitPairTools").then((m) => m.UnitPairConverter)),
+  "kmh-to-mph": dynamic(() => import("@/components/tools/utilities/UnitPairTools").then((m) => m.UnitPairConverter)),
+  "celsius-to-kelvin": dynamic(() => import("@/components/tools/utilities/UnitPairTools").then((m) => m.UnitPairConverter)),
+  "percentage-difference-calculator": dynamic(() => import("@/components/tools/utilities/MathCalcTool").then((m) => m.MathCalculator)),
+  "percentage-increase-calculator": dynamic(() => import("@/components/tools/utilities/MathCalcTool").then((m) => m.MathCalculator)),
+  "percentage-decrease-calculator": dynamic(() => import("@/components/tools/utilities/MathCalcTool").then((m) => m.MathCalculator)),
+  "mean-median-mode-calculator": dynamic(() => import("@/components/tools/utilities/MathCalcTool").then((m) => m.MathCalculator)),
+  "proportion-calculator": dynamic(() => import("@/components/tools/utilities/MathCalcTool").then((m) => m.MathCalculator)),
+  "mixed-number-calculator": dynamic(() => import("@/components/tools/utilities/MathCalcTool").then((m) => m.MathCalculator)),
+  "exponent-calculator": dynamic(() => import("@/components/tools/utilities/MathCalcTool").then((m) => m.MathCalculator)),
+  "square-root-calculator": dynamic(() => import("@/components/tools/utilities/MathCalcTool").then((m) => m.MathCalculator)),
+  "cube-root-calculator": dynamic(() => import("@/components/tools/utilities/MathCalcTool").then((m) => m.MathCalculator)),
+  "log-calculator": dynamic(() => import("@/components/tools/utilities/MathCalcTool").then((m) => m.MathCalculator)),
+  "factorial-calculator": dynamic(() => import("@/components/tools/utilities/MathCalcTool").then((m) => m.MathCalculator)),
+  "prime-factorization-calculator": dynamic(() => import("@/components/tools/utilities/MathCalcTool").then((m) => m.MathCalculator)),
+  "gcd-calculator": dynamic(() => import("@/components/tools/utilities/MathCalcTool").then((m) => m.MathCalculator)),
+  "lcm-calculator": dynamic(() => import("@/components/tools/utilities/MathCalcTool").then((m) => m.MathCalculator)),
+  "linear-equation-solver": dynamic(() => import("@/components/tools/utilities/MathCalcTool").then((m) => m.MathCalculator)),
+  "system-of-equations-solver": dynamic(() => import("@/components/tools/utilities/MathCalcTool").then((m) => m.MathCalculator)),
+  "variance-calculator": dynamic(() => import("@/components/tools/utilities/MathCalcTool").then((m) => m.MathCalculator)),
+  "permutation-calculator": dynamic(() => import("@/components/tools/utilities/MathCalcTool").then((m) => m.MathCalculator)),
+  "combination-calculator": dynamic(() => import("@/components/tools/utilities/MathCalcTool").then((m) => m.MathCalculator)),
+  "probability-calculator": dynamic(() => import("@/components/tools/utilities/MathCalcTool").then((m) => m.MathCalculator)),
+  "determinant-calculator": dynamic(() => import("@/components/tools/utilities/MathCalcTool").then((m) => m.MathCalculator)),
+  "vector-calculator": dynamic(() => import("@/components/tools/utilities/MathCalcTool").then((m) => m.MathCalculator)),
+  "triangle-calculator": dynamic(() => import("@/components/tools/utilities/MathCalcTool").then((m) => m.MathCalculator)),
+  "pythagorean-theorem-calculator": dynamic(() => import("@/components/tools/utilities/MathCalcTool").then((m) => m.MathCalculator)),
+  "circle-calculator": dynamic(() => import("@/components/tools/utilities/MathCalcTool").then((m) => m.MathCalculator)),
+  "rectangle-area-calculator": dynamic(() => import("@/components/tools/utilities/MathCalcTool").then((m) => m.MathCalculator)),
+  "triangle-area-calculator": dynamic(() => import("@/components/tools/utilities/MathCalcTool").then((m) => m.MathCalculator)),
+  "sphere-volume-calculator": dynamic(() => import("@/components/tools/utilities/MathCalcTool").then((m) => m.MathCalculator)),
+  "cylinder-volume-calculator": dynamic(() => import("@/components/tools/utilities/MathCalcTool").then((m) => m.MathCalculator)),
+  "cone-volume-calculator": dynamic(() => import("@/components/tools/utilities/MathCalcTool").then((m) => m.MathCalculator)),
+  "slope-calculator": dynamic(() => import("@/components/tools/utilities/MathCalcTool").then((m) => m.MathCalculator)),
+  "distance-calculator": dynamic(() => import("@/components/tools/utilities/MathCalcTool").then((m) => m.MathCalculator)),
+  "midpoint-calculator": dynamic(() => import("@/components/tools/utilities/MathCalcTool").then((m) => m.MathCalculator)),
+  "random-number-picker": dynamic(() => import("@/components/tools/utilities/MathCalcTool").then((m) => m.MathCalculator)),
+  "sig-fig-calculator": dynamic(() => import("@/components/tools/utilities/MathCalcTool").then((m) => m.MathCalculator)),
+  "scientific-notation-converter": dynamic(() => import("@/components/tools/utilities/MathCalcTool").then((m) => m.MathCalculator)),
+  "binary-calculator": dynamic(() => import("@/components/tools/utilities/MathCalcTool").then((m) => m.MathCalculator)),
+  "hex-calculator": dynamic(() => import("@/components/tools/utilities/MathCalcTool").then((m) => m.MathCalculator)),
+  "ohms-law-calculator": dynamic(() => import("@/components/tools/utilities/MathCalcTool").then((m) => m.MathCalculator)),
+  "resistor-color-code-calculator": dynamic(() => import("@/components/tools/utilities/MathCalcTool").then((m) => m.MathCalculator)),
+  "voltage-drop-calculator": dynamic(() => import("@/components/tools/utilities/MathCalcTool").then((m) => m.MathCalculator)),
+  "twitter-card-generator": dynamic(() => import("@/components/tools/utilities/SeoDefinitionTool").then((m) => m.SeoDefinitionTool)),
+  "article-schema-generator": dynamic(() => import("@/components/tools/utilities/SeoDefinitionTool").then((m) => m.SeoDefinitionTool)),
+  "local-business-schema-generator": dynamic(() => import("@/components/tools/utilities/SeoDefinitionTool").then((m) => m.SeoDefinitionTool)),
+  "breadcrumb-schema-generator": dynamic(() => import("@/components/tools/utilities/SeoDefinitionTool").then((m) => m.SeoDefinitionTool)),
+  "sitemap-xml-generator-from-list": dynamic(() => import("@/components/tools/utilities/SeoDefinitionTool").then((m) => m.SeoDefinitionTool)),
+  "title-tag-length-checker": dynamic(() => import("@/components/tools/utilities/SeoDefinitionTool").then((m) => m.SeoDefinitionTool)),
+  "meta-description-length-checker": dynamic(() => import("@/components/tools/utilities/SeoDefinitionTool").then((m) => m.SeoDefinitionTool)),
+  "serp-snippet-preview": dynamic(() => import("@/components/tools/utilities/SeoDefinitionTool").then((m) => m.SeoDefinitionTool)),
+  "hreflang-tag-generator": dynamic(() => import("@/components/tools/utilities/SeoDefinitionTool").then((m) => m.SeoDefinitionTool)),
 };
 
 export function ToolRenderer({
