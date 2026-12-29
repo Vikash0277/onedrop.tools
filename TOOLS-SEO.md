@@ -592,6 +592,23 @@ Format: `slug` — H1 — phase. Statuses: ✅ = already in the registry (check 
 | `barcode-scanner` ✅ | Barcode Scanner | 2 |
 | `whatsapp-link-generator` ✅ | WhatsApp Link Generator | 1 |
 
+| `bitcoin-qr-code-generator` ✅ | Bitcoin QR Code Generator | 31 |
+| `code128-generator` ✅ | Code 128 Generator | 31 |
+| `code39-generator` ✅ | Code 39 Generator | 31 |
+| `data-matrix-generator` ✅ | Data Matrix Generator | 31 |
+| `ean13-generator` ✅ | EAN-13 Generator | 31 |
+| `event-qr-code-generator` ✅ | Event QR Code Generator | 31 |
+| `isbn-barcode-generator` ✅ | ISBN Barcode Generator | 31 |
+| `location-qr-code-generator` ✅ | Location QR Code Generator | 31 |
+| `mailto-link-generator` ✅ | Mailto Link Generator | 31 |
+| `pdf-qr-code-generator-link` ✅ | PDF QR Code Generator Link | 31 |
+| `pdf417-generator` ✅ | PDF417 Generator | 31 |
+| `phone-qr-code-generator` ✅ | Phone QR Code Generator | 31 |
+| `qr-code-from-image-reader` ✅ | QR Code from Image Reader | 31 |
+| `qr-code-with-logo` ✅ | QR Code with Logo | 31 |
+| `social-media-qr-code-generator` ✅ | Social Media QR Code Generator | 31 |
+| `telegram-link-generator` ✅ | Telegram Link Generator | 31 |
+| `upc-a-generator` ✅ | UPC-A Generator | 32 |
 ### 4.7 Converters and units (`converters`)
 
 | Slug | H1 | P |
@@ -918,6 +935,25 @@ Notes: HSN data must be bundled as a static JSON file (no API calls). Tax rates 
 | `calendar-generator` ✅ | Printable Calendar Generator | 2 |
 | `week-number-calculator` ✅ | Week Number Calculator | 2 |
 
+| `alarm-clock-online` ✅ | Alarm Clock Online | 30 |
+| `anniversary-calculator` ✅ | Anniversary Calculator | 30 |
+| `birthday-countdown-timer` ✅ | Birthday Countdown Timer | 30 |
+| `date-to-day-converter` ✅ | Date to Day Converter | 30 |
+| `day-of-week-calculator` ✅ | Day of Week Calculator | 30 |
+| `hijri-date-converter` ✅ | Hijri Date Converter | 30 |
+| `hours-calculator` ✅ | Hours Calculator | 30 |
+| `julian-date-converter` ✅ | Julian Date Converter | 30 |
+| `leap-year-checker` ✅ | Leap Year Checker | 30 |
+| `military-time-converter` ✅ | Military Time Converter | 30 |
+| `moon-phase-calculator` ✅ | Moon Phase Calculator | 31 |
+| `retirement-date-calculator` ✅ | Retirement Date Calculator | 31 |
+| `subtract-days-from-date-calculator` ✅ | Subtract Days from Date Calculator | 31 |
+| `sunrise-sunset-offline-table` ✅ | Sunrise Sunset Offline Table | 31 |
+| `time-card-calculator` ✅ | Time Card Calculator | 31 |
+| `time-duration-calculator` ✅ | Time Duration Calculator | 31 |
+| `timer-online` ✅ | Timer Online | 31 |
+| `unix-time-now` ✅ | Unix Time Now | 31 |
+| `zodiac-sign-finder` ✅ | Zodiac Sign Finder | 31 |
 ### 4.12 Color and design (`design`)
 
 | Slug | H1 | P |
@@ -937,6 +973,21 @@ Notes: HSN data must be bundled as a static JSON file (no API calls). Tax rates 
 | `css-pattern-generator` ✅ | CSS Pattern Generator | 2 |
 | `device-frame-generator` ✅ | Device Frame Generator | 2 |
 
+| `favicon-from-text` ✅ | Favicon from Text | 30 |
+| `flyer-maker-simple` ✅ | Flyer Maker Simple | 30 |
+| `font-pairing-ideas` ✅ | Font Pairing Ideas | 30 |
+| `instagram-story-maker` ✅ | Instagram Story Maker | 30 |
+| `logo-text-maker` ✅ | Logo Text Maker | 30 |
+| `mockup-phone-screenshot-frame` ✅ | Mockup Phone Screenshot Frame | 30 |
+| `name-badge-maker` ✅ | Name Badge Maker | 30 |
+| `noise-texture-generator` ✅ | Noise Texture Generator | 30 |
+| `og-image-maker` ✅ | OG Image Maker | 30 |
+| `poster-maker-simple` ✅ | Poster Maker Simple | 30 |
+| `simple-logo-maker` ✅ | Simple Logo Maker | 30 |
+| `svg-wave-generator` ✅ | SVG Wave Generator | 30 |
+| `tailwind-color-shades-generator` ✅ | Tailwind Color Shades Generator | 30 |
+| `wave-divider-generator` ✅ | Wave Divider Generator | 30 |
+| `youtube-thumbnail-maker` ✅ | YouTube Thumbnail Maker | 30 |
 ### 4.13 SEO and web (`seo`)
 
 | Slug | H1 | P |
@@ -1013,6 +1064,35 @@ Notes: HSN data must be bundled as a static JSON file (no API calls). Tax rates 
 | `screen-recorder` ✅ | Screen Recorder | 2 |
 | `microphone-test` ✅ | Microphone Test | 2 |
 | `webcam-test` ✅ | Webcam Test | 2 |
+
+| `audio-player-online` ✅ | Audio Player Online | 32 |
+| `audio-visualizer` ✅ | Audio Visualizer | 32 |
+| `bpm-counter` ✅ | BPM Counter | 32 |
+| `metronome` ✅ | Metronome | 32 |
+| `online-piano` ✅ | Online Piano | 32 |
+| `speaker-test` ✅ | Speaker Test | 32 |
+| `srt-time-shifter` ✅ | SRT Time Shifter | 32 |
+| `srt-to-vtt` ✅ | SRT to VTT | 32 |
+| `subtitle-editor` ✅ | Subtitle Editor | 32 |
+| `tone-generator` ✅ | Tone Generator | 32 |
+| `tuner-guitar` ✅ | Tuner Guitar | 32 |
+| `tuner-ukulele` ✅ | Tuner Ukulele | 32 |
+| `video-player-online` ✅ | Video Player Online | 32 |
+| `vtt-to-srt` ✅ | VTT to SRT | 32 |
+| `webcam-recorder` ✅ | Webcam Recorder | 32 |
+| `white-noise-generator` ✅ | White Noise Generator | 32 |
+### 4.15b Sharing and storage (`storage`)
+
+| Slug | H1 | P |
+|---|---|---|
+| `bookmark-manager-local` ✅ | Bookmark Manager Local | 32 |
+| `clipboard-history-local` ✅ | Clipboard History Local | 32 |
+| `drawing-pad` ✅ | Drawing Pad | 32 |
+| `flowchart-maker-local` ✅ | Flowchart Maker Local | 32 |
+| `habit-tracker-local` ✅ | Habit Tracker Local | 32 |
+| `journal-local` ✅ | Journal Local | 32 |
+| `kanban-board-local` ✅ | Kanban Board Local | 32 |
+| `mind-map-maker-local` ✅ | Mind Map Maker Local | 32 |
 
 ### 4.16 Health (`health`)
 
@@ -1186,4 +1266,4 @@ Rule of thumb: add a variant only if people search that exact phrase and the pag
 
 ## 8. Counts
 
-1281 registry slugs after phase 29: 991 catalog tools from phases 1–29 and 290 generated India presets. Phases 26–29 add 100 registry tools (25 per phase). The remaining browser-buildable backlog is 154 tools in phases 30–35. Continue with the browser-buildable backlog in batches of about 25 tools.
+1356 registry slugs after phase 32: 1066 catalog tools from phases 1–32 and 290 generated India presets. Phases 30–32 add 75 registry tools (25 per phase). The remaining browser-buildable backlog is 79 tools in phases 33–35. Continue with the browser-buildable backlog in batches of about 25 tools.

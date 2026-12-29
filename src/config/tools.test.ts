@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { TOOLS, type ToolDefinition, type ToolPreview } from "./tools";
 import { PHASE_23_SLUGS, PHASE_24_SLUGS, PHASE_25_SLUGS } from "./phase23Tools";
 import { PHASE_26_SLUGS, PHASE_27_SLUGS, PHASE_28_SLUGS, PHASE_29_SLUGS } from "./phase26to29Tools";
+import { PHASE_30_SLUGS, PHASE_31_SLUGS, PHASE_32_SLUGS } from "./phase30to32Tools";
 import { TOOL_REDIRECTS } from "./toolRedirects";
 
 const PREVIEW_KINDS: ToolPreview["kind"][] = [
@@ -1795,4 +1796,34 @@ test("phase 26 to 29 tools meet SEO and card requirements", () => {
       ? "design"
       : "utilities"
   );
+});
+
+
+test("phase 30 to 32 tools meet SEO and card requirements", () => {
+  assert.equal(PHASE_30_SLUGS.length, 25);
+  assert.equal(PHASE_31_SLUGS.length, 25);
+  assert.equal(PHASE_32_SLUGS.length, 25);
+  assertToolBatch(PHASE_30_SLUGS, 25, (slug) =>
+    [
+      "favicon-from-text",
+      "flyer-maker-simple",
+      "font-pairing-ideas",
+      "instagram-story-maker",
+      "logo-text-maker",
+      "mockup-phone-screenshot-frame",
+      "name-badge-maker",
+      "noise-texture-generator",
+      "og-image-maker",
+      "poster-maker-simple",
+      "simple-logo-maker",
+      "svg-wave-generator",
+      "tailwind-color-shades-generator",
+      "wave-divider-generator",
+      "youtube-thumbnail-maker",
+    ].includes(slug)
+      ? "design"
+      : "utilities"
+  );
+  assertToolBatch(PHASE_31_SLUGS, 25, "utilities");
+  assertToolBatch(PHASE_32_SLUGS, 25, "utilities");
 });
