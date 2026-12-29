@@ -21,6 +21,7 @@
     "@next/third-parties": "^16.5.3",
     "@zxing/library": "^0.23.0",
     "bcryptjs": "^3.0.3",
+    "fflate": "^0.8.4",
     "geist": "^1.9.2",
     "heic2any": "^0.0.4",
     "jsqr": "^1.4.0",

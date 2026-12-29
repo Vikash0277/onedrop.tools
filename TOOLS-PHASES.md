@@ -2,16 +2,16 @@
 
 Single source of truth for what is built and what comes next. Use this file with `AGENTS.md`, `TOOLS-SEO.md`, `TOOL-CARDS.md` and `TOOLS-INDIA.md`. Every phase is a small, shippable batch of browser-only tools. Do not rename or delete an existing public slug.
 
-## Status at phase 25
+## Status at phase 29
 
-- **Registry:** 1181 slugs — 891 catalog tools built in phases 1–25 plus 290 generated India presets from `indian-tools` (see `TOOLS-INDIA.md`).
-- **Remaining browser-buildable backlog:** 254 tools, planned below as phases 26–35 (25 tools per phase, except the final phase at 29).
+- **Registry:** 1281 slugs — 991 catalog tools built in phases 1–29 plus 290 generated India presets from `indian-tools` (see `TOOLS-INDIA.md`).
+- **Remaining browser-buildable backlog:** 154 tools, planned below as phases 30–35 (25 tools per phase, except the final phase at 29).
 - **Out of scope for these phases:** Backend and Hybrid entries need a server, API or other non-browser capability. Do not add them unless the product scope changes explicitly.
-- **Branch used for phases 12–25:** `main` (phases 12–15 were merged from `indian-tools`, and phases 16–25 were built directly on `main`).
+- **Branch used for phases 12–29:** `main` (phases 12–15 were merged from `indian-tools`, and phases 16–29 were built directly on `main`).
 
 ## How another agent continues
 
-1. Pick the first unfinished phase (currently **phase 26**). Check every slug in `src/config/tools.ts` first; if an entry already exists, skip it and keep the batch near 25.
+1. Pick the first unfinished phase (currently **phase 30**). Check every slug in `src/config/tools.ts` first; if an entry already exists, skip it and keep the batch near 25.
 2. Add pure logic in `src/lib/engines/` with tests (`node:test`) and a small client component in `src/components/tools/`. Reuse shared pieces: `MathCalcTool.tsx` for field-driven calculators, `SeoDefinitionTool.tsx` for field-driven generators, `UnitPairTools.tsx` for one-factor unit pairs, `TextTransformStudio.tsx` for text transforms, and `ResultActions.tsx` for copy/download.
 3. Register each tool in `src/config/tools.ts` (`slug`, `name`, `shortDesc`, `category`, `keywords`, `span`, `iconName`, unique card `preview`, `seoTitle`, `seoDescription`, `intro`, `howTo`, `related`, `faqs`) and wire its component in `src/components/tools/ToolRenderer.tsx`.
 4. Add all its slugs to `src/components/tools/ToolRenderer.tsx`, add a batch test in `src/config/tools.test.ts`, and add rows to `TOOLS-SEO.md`.
@@ -116,7 +116,7 @@ Unit pairs extend `src/lib/engines/unitPairs.ts`; ingredient, colour and number-
 
 ## Remaining browser backlog by phase
 
-Category totals in the remaining backlog: Image 0, Converters 59, Developer 65, Finance 23, Random and Fun 23, Design 20, Date and Time 19, QR and Barcodes 17, Audio and Video 16, Sharing and Storage 14, Construction 13, Security 12, Education 12, Health 8, India Business 8, Network 8, Documents 6, SEO and Web 4, Text 2.
+Category totals in the remaining backlog: Image 0, Converters 59, Developer 16, Finance 0, Random and Fun 0, Design 15, Date and Time 19, QR and Barcodes 17, Audio and Video 16, Sharing and Storage 14, Construction 13, Security 12, Education 12, Health 8, India Business 8, Network 8, Documents 6, SEO and Web 4, Text 2.
 
 Each phase below lists `slug` — suggested H1/working title (category, base/variant). Titles not recovered from the old backlog list are derived from the slug; write an original H1 that follows `TOOLS-SEO.md` when building. Always check the live registry before starting because other agents may have completed a phase or added nearby tools.
 
@@ -251,7 +251,7 @@ Each phase below lists `slug` — suggested H1/working title (category, base/var
 
 **Done when:** tests, typecheck, lint, slug check and build pass; all three themes and breakpoints verified; `TOOLS-SEO.md` and this phase marked complete.
 
-### Phase 26 — 25 tools
+### Phase 26 — 25 tools (complete)
 
 **Developer** (25)
 
@@ -283,7 +283,7 @@ Each phase below lists `slug` — suggested H1/working title (category, base/var
 
 **Done when:** tests, typecheck, lint, slug check and build pass; all three themes and breakpoints verified; `TOOLS-SEO.md` and this phase marked complete.
 
-### Phase 27 — 25 tools
+### Phase 27 — 25 tools (complete)
 
 **Developer** (24)
 
@@ -318,7 +318,7 @@ Each phase below lists `slug` — suggested H1/working title (category, base/var
 
 **Done when:** tests, typecheck, lint, slug check and build pass; all three themes and breakpoints verified; `TOOLS-SEO.md` and this phase marked complete.
 
-### Phase 28 — 25 tools
+### Phase 28 — 25 tools (complete)
 
 **Finance** (22)
 
@@ -353,7 +353,7 @@ Each phase below lists `slug` — suggested H1/working title (category, base/var
 
 **Done when:** tests, typecheck, lint, slug check and build pass; all three themes and breakpoints verified; `TOOLS-SEO.md` and this phase marked complete.
 
-### Phase 29 — 25 tools
+### Phase 29 — 25 tools (complete)
 
 **Random and Fun** (20)
 

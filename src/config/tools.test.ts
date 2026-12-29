@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { TOOLS, type ToolDefinition, type ToolPreview } from "./tools";
 import { PHASE_23_SLUGS, PHASE_24_SLUGS, PHASE_25_SLUGS } from "./phase23Tools";
+import { PHASE_26_SLUGS, PHASE_27_SLUGS, PHASE_28_SLUGS, PHASE_29_SLUGS } from "./phase26to29Tools";
 import { TOOL_REDIRECTS } from "./toolRedirects";
 
 const PREVIEW_KINDS: ToolPreview["kind"][] = [
@@ -1775,5 +1776,23 @@ test("phase 25 tools meet SEO requirements and duplicate CSV slug redirects cano
   assert.deepEqual(
     TOOL_REDIRECTS.find((redirect) => redirect.source === "/csv-deduplicate"),
     { source: "/csv-deduplicate", destination: "/csv-deduplicator", permanent: true }
+  );
+});
+
+
+test("phase 26 to 29 tools meet SEO and card requirements", () => {
+  assertToolBatch(PHASE_26_SLUGS, 25, "developer");
+  assertToolBatch(PHASE_27_SLUGS, 25, (slug) => (slug === "brokerage-calculator" ? "utilities" : "developer"));
+  assertToolBatch(PHASE_28_SLUGS, 25, "utilities");
+  assertToolBatch(PHASE_29_SLUGS, 25, (slug) =>
+    [
+      "blob-shape-generator",
+      "color-blindness-palette-checker",
+      "color-tints-generator",
+      "css-pattern-generator",
+      "device-frame-generator",
+    ].includes(slug)
+      ? "design"
+      : "utilities"
   );
 });

@@ -480,6 +480,55 @@ Format: `slug` — H1 — phase. Statuses: ✅ = already in the registry (check 
 | `graphql-formatter` ✅ | GraphQL Formatter | 1 |
 | `binary-to-decimal` ✅ | Binary to Decimal | 1 |
 | `decimal-to-binary` ✅ | Decimal to Binary | 1 |
+| `csv-split` ✅ | CSV Split | 2 |
+| `csv-to-html-table` ✅ | CSV to HTML Table | 2 |
+| `csv-to-markdown-table` ✅ | CSV to Markdown Table | 2 |
+| `csv-to-yaml` ✅ | CSV to YAML | 2 |
+| `csv-viewer` ✅ | CSV Viewer | 2 |
+| `curl-to-python` ✅ | Curl to Python | 2 |
+| `date-format-generator` ✅ | Date Format Generator | 2 |
+| `decimal-to-hex` ✅ | Decimal to HEX | 2 |
+| `epoch-converter` ✅ | Epoch Converter | 2 |
+| `excel-to-json` ✅ | Excel to JSON | 2 |
+| `fake-address-generator-india` ✅ | Fake Address Generator India | 2 |
+| `fake-name-generator` ✅ | Fake Name Generator | 2 |
+| `hex-to-decimal` ✅ | HEX to Decimal | 2 |
+| `html-color-codes` ✅ | HTML Color Codes | 2 |
+| `html-to-csv` ✅ | HTML to CSV | 2 |
+| `html-to-json` ✅ | HTML to JSON | 2 |
+| `html-to-xlsx` ✅ | HTML to XLSX | 2 |
+| `htpasswd-generator` ✅ | Htpasswd Generator | 2 |
+| `http-headers-reference` ✅ | HTTP Headers Reference | 2 |
+| `javascript-obfuscator` ✅ | JavaScript Obfuscator | 2 |
+| `json-to-excel` ✅ | JSON to Excel | 2 |
+| `json-to-go` ✅ | JSON to Go | 2 |
+| `json-to-html` ✅ | JSON to HTML | 2 |
+| `json-to-java-class` ✅ | JSON to Java Class | 2 |
+| `json-to-kotlin-class` ✅ | JSON to Kotlin Class | 2 |
+| `json-to-python-class` ✅ | JSON to Python Class | 2 |
+| `json-to-sql` ✅ | JSON to SQL | 2 |
+| `json-to-tsv` ✅ | JSON to TSV | 2 |
+| `jwt-generator` ✅ | JWT Generator | 2 |
+| `keyboard-event-tester` ✅ | Keyboard Event Tester | 2 |
+| `ksuid-generator` ✅ | KSUID Generator | 2 |
+| `mime-types-reference` ✅ | MIME Types Reference | 2 |
+| `mock-data-generator` ✅ | Mock Data Generator | 2 |
+| `nanoid-generator` ✅ | Nanoid Generator | 2 |
+| `neumorphism-generator` ✅ | Neumorphism Generator | 2 |
+| `nginx-config-generator` ✅ | Nginx Config Generator | 2 |
+| `octal-to-decimal` ✅ | Octal to Decimal | 2 |
+| `regex-cheat-sheet` ✅ | Regex Cheat Sheet | 2 |
+| `screen-resolution-checker` ✅ | Screen Resolution Checker | 2 |
+| `sql-to-csv` ✅ | SQL to CSV | 2 |
+| `sql-to-json` ✅ | SQL to JSON | 2 |
+| `svg-to-css-background` ✅ | SVG to CSS Background | 2 |
+| `svg-to-jsx` ✅ | SVG to JSX | 2 |
+| `text-compare` ✅ | Text Compare | 2 |
+| `xlsx-to-html` ✅ | XLSX to HTML | 2 |
+| `xlsx-to-xml` ✅ | XLSX to XML | 2 |
+| `xml-to-xlsx` ✅ | XML to XLSX | 2 |
+| `xpath-tester` ✅ | XPath Tester | 2 |
+| `yaml-to-csv` ✅ | YAML to CSV | 2 |
 
 ### 4.5 Security and generators (`security`)
 
@@ -806,6 +855,29 @@ Format: `slug` — H1 — phase. Statuses: ✅ = already in the registry (check 
 | `break-even-calculator` ✅ | Break-Even Calculator | 2 |
 | `profit-margin-calculator` ✅ | Profit Margin Calculator | 1 |
 | `markup-calculator` ✅ | Markup Calculator | 2 |
+| `brokerage-calculator` ✅ | Brokerage Calculator | 2 |
+| `budget-planner` ✅ | Budget Planner | 2 |
+| `cash-flow-calculator` ✅ | Cash Flow Calculator | 2 |
+| `commission-calculator` ✅ | Commission Calculator | 2 |
+| `credit-card-interest-calculator` ✅ | Credit Card Interest Calculator | 2 |
+| `debt-payoff-calculator` ✅ | Debt Payoff Calculator | 2 |
+| `dividend-yield-calculator` ✅ | Dividend Yield Calculator | 2 |
+| `emergency-fund-calculator` ✅ | Emergency Fund Calculator | 2 |
+| `expense-tracker` ✅ | Expense Tracker | 2 |
+| `fire-calculator` ✅ | FIRE Calculator | 2 |
+| `gross-margin-calculator` ✅ | Gross Margin Calculator | 2 |
+| `home-loan-tax-benefit-calculator` ✅ | Home Loan Tax Benefit Calculator | 2 |
+| `irr-calculator` ✅ | IRR Calculator | 2 |
+| `loan-eligibility-calculator` ✅ | Loan Eligibility Calculator | 2 |
+| `net-worth-calculator` ✅ | Net Worth Calculator | 2 |
+| `npv-calculator` ✅ | NPV Calculator | 2 |
+| `retirement-calculator` ✅ | Retirement Calculator | 2 |
+| `roi-calculator` ✅ | ROI Calculator | 2 |
+| `sales-tax-calculator` ✅ | Sales Tax Calculator | 2 |
+| `savings-goal-calculator` ✅ | Savings Goal Calculator | 2 |
+| `stock-average-calculator` ✅ | Stock Average Calculator | 2 |
+| `vat-calculator` ✅ | VAT Calculator | 2 |
+| `xirr-calculator` ✅ | XIRR Calculator | 2 |
 
 ### 4.10 India business and GST (`business`)
 
@@ -859,6 +931,11 @@ Notes: HSN data must be bundled as a static JSON file (no API calls). Tax rates 
 | `placeholder-image-generator` ✅ | Placeholder Image Generator | 2 |
 | `app-icon-generator` ✅ | App Icon Generator | 3 |
 | `svg-pattern-generator` ✅ | SVG Pattern Generator | 2 |
+| `blob-shape-generator` ✅ | Blob Shape Generator | 2 |
+| `color-blindness-palette-checker` ✅ | Color Blindness Palette Checker | 2 |
+| `color-tints-generator` ✅ | Color Tints Generator | 2 |
+| `css-pattern-generator` ✅ | CSS Pattern Generator | 2 |
+| `device-frame-generator` ✅ | Device Frame Generator | 2 |
 
 ### 4.13 SEO and web (`seo`)
 
@@ -893,6 +970,29 @@ Notes: HSN data must be bundled as a static JSON file (no API calls). Tax rates 
 | `random-team-generator` ✅ | Random Team Generator | 2 |
 | `secret-santa-generator` ✅ | Secret Santa Generator | 2 |
 | `yes-or-no-picker` ✅ | Yes or No Picker | 2 |
+| `2048-game-lite` ✅ | 2048 Game Lite | 2 |
+| `bingo-card-generator` ✅ | Bingo Card Generator | 2 |
+| `click-counter` ✅ | Click Counter | 2 |
+| `color-memory-game` ✅ | Color Memory Game | 2 |
+| `crossword-maker` ✅ | Crossword Maker | 2 |
+| `hashtag-ideas-local` ✅ | Hashtag Ideas Local | 2 |
+| `lottery-number-generator` ✅ | Lottery Number Generator | 2 |
+| `name-generator-baby` ✅ | Name Generator Baby | 2 |
+| `name-generator-business` ✅ | Name Generator Business | 2 |
+| `random-color-generator` ✅ | Random Color Generator | 2 |
+| `random-joke-local` ✅ | Random Joke Local | 2 |
+| `random-password-fun` ✅ | Random Password Fun | 2 |
+| `random-quote-local` ✅ | Random Quote Local | 2 |
+| `reaction-time-test` ✅ | Reaction Time Test | 2 |
+| `rock-paper-scissors` ✅ | Rock Paper Scissors | 2 |
+| `scoreboard-keeper` ✅ | Scoreboard Keeper | 2 |
+| `sudoku-generator` ✅ | Sudoku Generator | 2 |
+| `sudoku-solver` ✅ | Sudoku Solver | 2 |
+| `tally-counter` ✅ | Tally Counter | 2 |
+| `tic-tac-toe-online` ✅ | Tic Tac Toe Online | 2 |
+| `truth-or-dare-generator` ✅ | Truth or Dare Generator | 2 |
+| `username-ideas-generator` ✅ | Username Ideas Generator | 2 |
+| `word-search-maker` ✅ | Word Search Maker | 2 |
 
 ### 4.15 Audio and video (`media`) — phase 3, lazy only
 
@@ -1086,4 +1186,4 @@ Rule of thumb: add a variant only if people search that exact phrase and the pag
 
 ## 8. Counts
 
-1181 registry slugs after phase 25: 891 catalog tools from phases 1–25 and 290 generated India presets. Phases 23–25 add 74 registry tools; the remaining CSV deduplicate phrase redirects to the canonical CSV Deduplicator page to avoid competing duplicate pages. Continue with the browser-buildable backlog in batches of about 25 tools.
+1281 registry slugs after phase 29: 991 catalog tools from phases 1–29 and 290 generated India presets. Phases 26–29 add 100 registry tools (25 per phase). The remaining browser-buildable backlog is 154 tools in phases 30–35. Continue with the browser-buildable backlog in batches of about 25 tools.
