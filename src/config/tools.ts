@@ -2,6 +2,7 @@ import { assertValidToolSlugs } from "@/config/slugRules";
 import { PHASE_23_25_TOOLS } from "@/config/phase23Tools";
 import { PHASE_26_29_TOOLS } from "@/config/phase26to29Tools";
 import { PHASE_30_32_TOOLS } from "@/config/phase30to32Tools";
+import { PHASE_33_35_TOOLS } from "@/config/phase33to35Tools";
 
 export type ToolCategory =
   | "business"
@@ -22295,7 +22296,7 @@ const phase22SpecialTools: ToolDefinition[] = [
   },
 ];
 
-TOOLS.push(...phase22UnitPairTools, ...phase22SpecialTools, ...PHASE_23_25_TOOLS, ...PHASE_26_29_TOOLS, ...PHASE_30_32_TOOLS);
+TOOLS.push(...phase22UnitPairTools, ...phase22SpecialTools, ...PHASE_23_25_TOOLS, ...PHASE_26_29_TOOLS, ...PHASE_30_32_TOOLS, ...PHASE_33_35_TOOLS);
 
 assertValidToolSlugs(TOOLS.map((tool) => tool.slug));
 

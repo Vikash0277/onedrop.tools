@@ -25,7 +25,7 @@ export interface FormFieldDef {
   placeholder?: string;
   min?: number;
   max?: number;
-  step?: number;
+  step?: number | "any";
   rows?: number;
   help?: string;
   wide?: boolean;

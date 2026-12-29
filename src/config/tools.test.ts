@@ -4,6 +4,7 @@ import { TOOLS, type ToolDefinition, type ToolPreview } from "./tools";
 import { PHASE_23_SLUGS, PHASE_24_SLUGS, PHASE_25_SLUGS } from "./phase23Tools";
 import { PHASE_26_SLUGS, PHASE_27_SLUGS, PHASE_28_SLUGS, PHASE_29_SLUGS } from "./phase26to29Tools";
 import { PHASE_30_SLUGS, PHASE_31_SLUGS, PHASE_32_SLUGS } from "./phase30to32Tools";
+import { PHASE_33_SLUGS, PHASE_34_SLUGS, PHASE_35_SLUGS } from "./phase33to35Tools";
 import { TOOL_REDIRECTS } from "./toolRedirects";
 
 const PREVIEW_KINDS: ToolPreview["kind"][] = [
@@ -1826,4 +1827,30 @@ test("phase 30 to 32 tools meet SEO and card requirements", () => {
   );
   assertToolBatch(PHASE_31_SLUGS, 25, "utilities");
   assertToolBatch(PHASE_32_SLUGS, 25, "utilities");
+});
+
+test("phase 33 to 35 tools meet SEO and card requirements", () => {
+  assert.equal(PHASE_33_SLUGS.length, 25);
+  assert.equal(PHASE_34_SLUGS.length, 25);
+  assert.equal(PHASE_35_SLUGS.length, 29);
+  const security33 = ["checksum-verifier", "file-decryptor", "file-encryptor", "image-steganography-encoder", "pgp-key-generator", "secure-note-encryptor"];
+  assertToolBatch(PHASE_33_SLUGS, 25, (slug) => (security33.includes(slug) ? "security" : "utilities"));
+  const security34 = ["sha1-generator", "ssh-key-generator-lite", "text-steganography", "two-factor-backup-codes-generator", "username-generator", "wifi-password-generator"];
+  const health34 = ["20-20-20-eye-timer", "body-fat-calculator", "breathing-exercise-timer", "heart-rate-zone-calculator", "hiit-timer", "period-calculator", "step-to-km-calculator"];
+  assertToolBatch(PHASE_34_SLUGS, 25, (slug) => (security34.includes(slug) ? "security" : health34.includes(slug) ? "health" : "students"));
+  const business35 = ["car-loan-emi-calculator-for-10-lakh", "home-loan-emi-calculator-for-20-lakh", "hourly-to-salary-calculator", "ppf-calculator-for-1-5-lakh", "salary-hike-calculator", "sip-calculator-for-10000-per-month", "sip-calculator-for-5000-per-month", "visiting-card-qr-maker"];
+  const network35 = ["binary-to-ip", "cidr-calculator", "email-header-analyzer-paste", "ip-range-to-cidr", "ip-to-binary", "ipv4-to-ipv6-converter", "port-number-reference", "subnet-calculator"];
+  const docs35 = ["csv-to-xlsx", "docx-to-txt", "markdown-to-docx", "txt-to-docx", "xlsx-to-csv"];
+  const legal35 = ["cookie-policy-generator", "disclaimer-generator"];
+  const text35 = ["hindi-to-english-numerals-converter", "text-to-uppercase-hindi"];
+  assertToolBatch(PHASE_35_SLUGS, 29, (slug) => {
+    if (slug === "workout-timer") return "health";
+    if (business35.includes(slug)) return "business";
+    if (network35.includes(slug)) return "developer";
+    if (slug === "markdown-to-pdf") return "pdf";
+    if (docs35.includes(slug)) return "data";
+    if (legal35.includes(slug)) return "legal";
+    if (text35.includes(slug)) return "text";
+    return "developer";
+  });
 });

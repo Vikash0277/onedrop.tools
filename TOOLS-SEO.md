@@ -130,6 +130,7 @@ Format: `slug` — H1 — phase. Statuses: ✅ = already in the registry (check 
 | `ocr-pdf` ✅ | OCR PDF (Make PDF Searchable) | 3 |
 | `html-to-pdf` ✅ | HTML to PDF | 3 |
 
+| `markdown-to-pdf` ✅ | Markdown to PDF | 35 |
 ### 4.2 Image (`image`)
 
 | Slug | H1 | P |
@@ -386,6 +387,8 @@ Format: `slug` — H1 — phase. Statuses: ✅ = already in the registry (check 
 | `bio-character-counter` ✅ | Bio Character Counter | 1 |
 | `sms-character-counter` ✅ | SMS Character Counter | 1 |
 
+| `hindi-to-english-numerals-converter` ✅ | Hindi to English Numerals Converter | 35 |
+| `text-to-uppercase-hindi` ✅ | Text to Uppercase Hindi | 35 |
 ### 4.4 Developer (`developer`)
 
 | Slug | H1 | P |
@@ -530,6 +533,14 @@ Format: `slug` — H1 — phase. Statuses: ✅ = already in the registry (check 
 | `xpath-tester` ✅ | XPath Tester | 2 |
 | `yaml-to-csv` ✅ | YAML to CSV | 2 |
 
+| `binary-to-ip` ✅ | Binary to IP | 35 |
+| `cidr-calculator` ✅ | CIDR Calculator | 35 |
+| `email-header-analyzer-paste` ✅ | Email Header Analyzer Paste | 35 |
+| `ip-range-to-cidr` ✅ | IP Range to CIDR | 35 |
+| `ip-to-binary` ✅ | IP to Binary | 35 |
+| `ipv4-to-ipv6-converter` ✅ | IPv4 to IPv6 Converter | 35 |
+| `port-number-reference` ✅ | Port Number Reference | 35 |
+| `subnet-calculator` ✅ | Subnet Calculator | 35 |
 ### 4.5 Security and generators (`security`)
 
 | Slug | H1 | P |
@@ -574,6 +585,18 @@ Format: `slug` — H1 — phase. Statuses: ✅ = already in the registry (check 
 | `base32-encoder-decoder` ✅ | Base32 Encoder / Decoder | 1 |
 | `hex-base64-converter` ✅ | Hex to Base64 Converter | 1 |
 
+| `checksum-verifier` ✅ | Checksum Verifier | 33 |
+| `file-decryptor` ✅ | File Decryptor | 33 |
+| `file-encryptor` ✅ | File Encryptor | 33 |
+| `image-steganography-encoder` ✅ | Image Steganography Encoder | 33 |
+| `pgp-key-generator` ✅ | PGP Key Generator | 33 |
+| `secure-note-encryptor` ✅ | Secure Note Encryptor | 33 |
+| `sha1-generator` ✅ | SHA-1 Generator | 34 |
+| `ssh-key-generator-lite` ✅ | SSH Key Generator Lite | 34 |
+| `text-steganography` ✅ | Text Steganography | 34 |
+| `two-factor-backup-codes-generator` ✅ | Two Factor Backup Codes Generator | 34 |
+| `username-generator` ✅ | Username Generator | 34 |
+| `wifi-password-generator` ✅ | WiFi Password Generator | 34 |
 ### 4.6 QR and barcodes (`qr`)
 
 | Slug | H1 | P |
@@ -919,6 +942,14 @@ Format: `slug` — H1 — phase. Statuses: ✅ = already in the registry (check 
 
 Notes: HSN data must be bundled as a static JSON file (no API calls). Tax rates change, so keep them in one data file with a "last updated" date shown on the page.
 
+| `car-loan-emi-calculator-for-10-lakh` ✅ | Car Loan EMI Calculator for 10 Lakh | 35 |
+| `home-loan-emi-calculator-for-20-lakh` ✅ | Home Loan EMI Calculator for 20 Lakh | 35 |
+| `hourly-to-salary-calculator` ✅ | Hourly to Salary Calculator | 35 |
+| `ppf-calculator-for-1-5-lakh` ✅ | PPF Calculator for 1 5 Lakh | 35 |
+| `salary-hike-calculator` ✅ | Salary Hike Calculator | 35 |
+| `sip-calculator-for-10000-per-month` ✅ | SIP Calculator for 10000 Per Month | 35 |
+| `sip-calculator-for-5000-per-month` ✅ | SIP Calculator for 5000 Per Month | 35 |
+| `visiting-card-qr-maker` ✅ | Visiting Card QR Maker | 35 |
 ### 4.11 Date and time (`datetime`)
 
 | Slug | H1 | P |
@@ -1010,6 +1041,8 @@ Notes: HSN data must be bundled as a static JSON file (no API calls). Tax rates 
 | `serp-snippet-preview` ✅ | SERP Snippet Preview | 1 |
 | `hreflang-tag-generator` ✅ | Hreflang Tag Generator | 1 |
 
+| `canonical-tag-generator` ✅ | Canonical Tag Generator | 35 |
+| `headline-analyzer-local` ✅ | Headline Analyzer Local | 35 |
 ### 4.14 Random and fun (`fun`)
 
 | Slug | H1 | P |
@@ -1094,6 +1127,12 @@ Notes: HSN data must be bundled as a static JSON file (no API calls). Tax rates 
 | `kanban-board-local` ✅ | Kanban Board Local | 32 |
 | `mind-map-maker-local` ✅ | Mind Map Maker Local | 32 |
 
+| `online-notepad-local` ✅ | Online Notepad Local | 33 |
+| `scratchpad-local` ✅ | Scratchpad Local | 33 |
+| `sketch-pad` ✅ | Sketch Pad | 33 |
+| `sticky-notes-local` ✅ | Sticky Notes Local | 33 |
+| `to-do-list-local` ✅ | To Do List Local | 33 |
+| `whiteboard-local` ✅ | Whiteboard Local | 33 |
 ### 4.16 Health (`health`)
 
 | Slug | H1 | P |
@@ -1115,6 +1154,14 @@ Notes: HSN data must be bundled as a static JSON file (no API calls). Tax rates 
 | `running-pace-calculator` ✅ | Running Pace Calculator | 2 |
 | `one-rep-max-calculator` ✅ | One Rep Max Calculator | 2 |
 
+| `20-20-20-eye-timer` ✅ | 20 20 20 Eye Timer | 34 |
+| `body-fat-calculator` ✅ | Body Fat Calculator | 34 |
+| `breathing-exercise-timer` ✅ | Breathing Exercise Timer | 34 |
+| `heart-rate-zone-calculator` ✅ | Heart Rate Zone Calculator | 34 |
+| `hiit-timer` ✅ | HIIT Timer | 34 |
+| `period-calculator` ✅ | Period Calculator | 34 |
+| `step-to-km-calculator` ✅ | Step to Km Calculator | 34 |
+| `workout-timer` ✅ | Workout Timer | 35 |
 ### 4.17 Students (`students`)
 
 | Slug | H1 | P |
@@ -1135,6 +1182,18 @@ Notes: HSN data must be bundled as a static JSON file (no API calls). Tax rates 
 | `exam-countdown-calculator` ✅ | Exam Countdown Calculator | 2 |
 | `ielts-band-calculator` ✅ | IELTS Band Calculator | 2 |
 
+| `cgpa-calculator` ✅ | CGPA Calculator | 34 |
+| `chemical-formula-balancer-lite` ✅ | Chemical Formula Balancer Lite | 34 |
+| `final-grade-calculator` ✅ | Final Grade Calculator | 34 |
+| `flashcard-maker` ✅ | Flashcard Maker | 34 |
+| `gpa-calculator` ✅ | GPA Calculator | 34 |
+| `molar-mass-calculator` ✅ | Molar Mass Calculator | 34 |
+| `multiplication-table-generator` ✅ | Multiplication Table Generator | 34 |
+| `periodic-table-lookup` ✅ | Periodic Table Lookup | 34 |
+| `quiz-maker-local` ✅ | Quiz Maker Local | 34 |
+| `reading-speed-test` ✅ | Reading Speed Test | 34 |
+| `times-table-practice` ✅ | Times Table Practice | 34 |
+| `typing-speed-test` ✅ | Typing Speed Test | 34 |
 ### 4.18 Real estate (`real-estate`)
 
 | Slug | H1 | P |
@@ -1191,6 +1250,8 @@ Notes: HSN data must be bundled as a static JSON file (no API calls). Tax rates 
 | `merge-pdf-and-images` ✅ | Merge PDF and Images | 2 |
 | `pdf-file-size-checker` ✅ | PDF File Size Checker | 2 |
 
+| `cookie-policy-generator` ✅ | Cookie Policy Generator | 35 |
+| `disclaimer-generator` ✅ | Disclaimer Generator | 35 |
 ### 4.20 Data (`data`)
 
 | Slug | H1 | P |
@@ -1222,6 +1283,29 @@ Notes: HSN data must be bundled as a static JSON file (no API calls). Tax rates 
 | `csv-cleaner` ✅ | CSV Cleaner | 3 |
 | `csv-deduplicate` → `csv-deduplicator` | Redirect alias, no duplicate page | 3 |
 
+### 4.21 Construction and utilities (`utilities`)
+
+| Slug | H1 | P |
+|---|---|---|
+| `bigha-to-sq-ft-calculator` ✅ | Bigha to Sq Ft Calculator | 33 |
+| `brick-calculator` ✅ | Brick Calculator | 33 |
+| `carpet-area-calculator` ✅ | Carpet Area Calculator | 33 |
+| `cement-calculator` ✅ | Cement Calculator | 33 |
+| `concrete-calculator` ✅ | Concrete Calculator | 33 |
+| `flooring-calculator` ✅ | Flooring Calculator | 33 |
+| `paint-calculator` ✅ | Paint Calculator | 33 |
+| `rebar-weight-calculator` ✅ | Rebar Weight Calculator | 33 |
+| `roofing-calculator` ✅ | Roofing Calculator | 33 |
+| `staircase-calculator` ✅ | Staircase Calculator | 33 |
+| `tile-calculator` ✅ | Tile Calculator | 33 |
+| `unit-converter-for-land-india` ✅ | Unit Converter for Land India | 33 |
+| `wallpaper-calculator` ✅ | Wallpaper Calculator | 33 |
+
+| `csv-to-xlsx` ✅ | CSV to XLSX | 35 |
+| `docx-to-txt` ✅ | DOCX to TXT | 35 |
+| `markdown-to-docx` ✅ | Markdown to DOCX | 35 |
+| `txt-to-docx` ✅ | TXT to DOCX | 35 |
+| `xlsx-to-csv` ✅ | XLSX to CSV | 35 |
 ## 5. Programmatic variants (long-tail pages from one component)
 
 These pages reuse one component with a preset. Each gets its own URL, title, H1, intro and FAQ, so they rank for the exact phrase. Store the presets in the registry, not in separate components. Each variant must have its own original intro text; do not ship identical pages with only the number changed.
@@ -1266,4 +1350,4 @@ Rule of thumb: add a variant only if people search that exact phrase and the pag
 
 ## 8. Counts
 
-1356 registry slugs after phase 32: 1066 catalog tools from phases 1–32 and 290 generated India presets. Phases 30–32 add 75 registry tools (25 per phase). The remaining browser-buildable backlog is 79 tools in phases 33–35. Continue with the browser-buildable backlog in batches of about 25 tools.
+1435 registry slugs after phase 35: 1145 catalog tools from phases 1–35 and 290 generated India presets. Phases 33–35 add 79 registry tools (25 + 25 + 29). The browser-buildable backlog is now 0; any future backend or hybrid tools need a separate scoped plan and privacy review.

@@ -2,16 +2,16 @@
 
 Single source of truth for what is built and what comes next. Use this file with `AGENTS.md`, `TOOLS-SEO.md`, `TOOL-CARDS.md` and `TOOLS-INDIA.md`. Every phase is a small, shippable batch of browser-only tools. Do not rename or delete an existing public slug.
 
-## Status at phase 32
+## Status at phase 35
 
-- **Registry:** 1356 slugs — 1066 catalog tools built in phases 1–32 plus 290 generated India presets from `indian-tools` (see `TOOLS-INDIA.md`).
-- **Remaining browser-buildable backlog:** 79 tools, planned below as phases 33–35 (25 tools per phase, except the final phase at 29).
+- **Registry:** 1435 slugs — 1145 catalog tools built in phases 1–35 plus 290 generated India presets from `indian-tools` (see `TOOLS-INDIA.md`).
+- **Remaining browser-buildable backlog:** 0 tools. Phases 33–35 complete the browser-buildable catalog.
 - **Out of scope for these phases:** Backend and Hybrid entries need a server, API or other non-browser capability. Do not add them unless the product scope changes explicitly.
-- **Branch used for phases 12–32:** `main` (phases 12–15 were merged from `indian-tools`, and phases 16–29 were built directly on `main`).
+- **Branch used for phases 12–35:** `main` (phases 12–15 were merged from `indian-tools`, and phases 16–35 were built directly on `main`).
 
 ## How another agent continues
 
-1. Pick the first unfinished phase (currently **phase 33**). Check every slug in `src/config/tools.ts` first; if an entry already exists, skip it and keep the batch near 25.
+1. Phases 1–35 are complete and the browser-buildable backlog is empty. For any future phase added explicitly, check every slug in `src/config/tools.ts` first; if an entry already exists, skip it and keep the batch near 25.
 2. Add pure logic in `src/lib/engines/` with tests (`node:test`) and a small client component in `src/components/tools/`. Reuse shared pieces: `MathCalcTool.tsx` for field-driven calculators, `SeoDefinitionTool.tsx` for field-driven generators, `UnitPairTools.tsx` for one-factor unit pairs, `TextTransformStudio.tsx` for text transforms, and `ResultActions.tsx` for copy/download.
 3. Register each tool in `src/config/tools.ts` (`slug`, `name`, `shortDesc`, `category`, `keywords`, `span`, `iconName`, unique card `preview`, `seoTitle`, `seoDescription`, `intro`, `howTo`, `related`, `faqs`) and wire its component in `src/components/tools/ToolRenderer.tsx`.
 4. Add all its slugs to `src/components/tools/ToolRenderer.tsx`, add a batch test in `src/config/tools.test.ts`, and add rows to `TOOLS-SEO.md`.
@@ -116,7 +116,7 @@ Unit pairs extend `src/lib/engines/unitPairs.ts`; ingredient, colour and number-
 
 ## Remaining browser backlog by phase
 
-Category totals in the remaining backlog: Image 0, Converters 59, Developer 16, Finance 0, Random and Fun 0, Design 15, Date and Time 19, QR and Barcodes 17, Audio and Video 16, Sharing and Storage 14, Construction 13, Security 12, Education 12, Health 8, India Business 8, Network 8, Documents 6, SEO and Web 4, Text 2.
+Category totals in the (now complete) backlog: Image 0, Converters 59, Developer 16, Finance 0, Random and Fun 0, Design 15, Date and Time 19, QR and Barcodes 17, Audio and Video 16, Sharing and Storage 14, Construction 13, Security 12, Education 12, Health 8, India Business 8, Network 8, Documents 6, SEO and Web 4, Text 2.
 
 Each phase below lists `slug` — suggested H1/working title (category, base/variant). Titles not recovered from the old backlog list are derived from the slug; write an original H1 that follows `TOOLS-SEO.md` when building. Always check the live registry before starting because other agents may have completed a phase or added nearby tools.
 
@@ -496,7 +496,7 @@ Each phase below lists `slug` — suggested H1/working title (category, base/var
 
 **Done when:** tests, typecheck, lint, slug check and build pass; all three themes and breakpoints verified; `TOOLS-SEO.md` and this phase marked complete.
 
-### Phase 33 — 25 tools
+### Phase 33 — 25 tools (complete)
 
 **Sharing and Storage** (6)
 
@@ -534,7 +534,7 @@ Each phase below lists `slug` — suggested H1/working title (category, base/var
 
 **Done when:** tests, typecheck, lint, slug check and build pass; all three themes and breakpoints verified; `TOOLS-SEO.md` and this phase marked complete.
 
-### Phase 34 — 25 tools
+### Phase 34 — 25 tools (complete)
 
 **Security** (6)
 
@@ -572,7 +572,7 @@ Each phase below lists `slug` — suggested H1/working title (category, base/var
 
 **Done when:** tests, typecheck, lint, slug check and build pass; all three themes and breakpoints verified; `TOOLS-SEO.md` and this phase marked complete.
 
-### Phase 35 — 29 tools
+### Phase 35 — 29 tools (complete)
 
 **Health** (1)
 
@@ -634,7 +634,7 @@ Each phase below lists `slug` — suggested H1/working title (category, base/var
 - **Date and time (19 left):** handle time zones with `Intl` and DST explicitly; accept local dates without silently shifting by UTC. Show ISO and human-readable output.
 - **QR and barcodes (17 left):** generate locally with a lazy-loaded library, validate payload length, and offer PNG/SVG download. Scanning must run in-browser only.
 - **Audio and video (16 left):** lazy-load WASM/ffmpeg only inside the tool, warn about bundle size, use a Worker with progress/cancel for long files, and never upload media. Browser support varies by codec; show a clear unsupported-codec error.
-- **Sharing and storage (14 left), Network (8 left):** keep strictly browser-local unless a tool is a pure explainer/generator. Do not add URL shorteners, file-sharing uploads, IP lookups or any server-dependent utility; re-scope or skip such slugs and note the decision here. Network calculators like CIDR/subnet math are fine.
+- **Sharing and storage (0 left), Network (0 left):** keep strictly browser-local unless a tool is a pure explainer/generator. Do not add URL shorteners, file-sharing uploads, IP lookups or any server-dependent utility; re-scope or skip such slugs and note the decision here. Network calculators like CIDR/subnet math are fine.
 - **Construction (13), Education (12), Health (8), India Business (8), Documents (6), SEO and Web (4), Text (2):** apply the same field-driven and transform patterns. Health tools need a general-information notice; India business/tax tools need dated data files and the not-advice notice; document converters must not invent official certificates. Remaining SEO tools are simple generators/checks using `SeoDefinitionTool.tsx` when field-driven.
 - **Backend/Hybrid backlog:** not listed here and not part of phases 23–35. If the product later allows paid/self-hosted server work, add a separate opt-in roadmap with privacy review first.
 
