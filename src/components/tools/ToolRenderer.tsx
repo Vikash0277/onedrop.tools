@@ -150,7 +150,7 @@ export const TOOL_COMPONENTS: Record<string, ComponentType<ToolComponentProps>> 
   "png-to-webp": dynamic(() => import("@/components/tools/image/FormatConverters").then((m) => m.PngToWebpConverter)),
   "heic-to-jpg": dynamic(() => import("@/components/tools/image/HeicToJpg").then((m) => m.HeicToJpg)),
   "svg-to-png": dynamic(() => import("@/components/tools/image/ImageCreativeTools").then((m) => m.SvgToPng)),
-  "passport-photo-maker": dynamic(() => import("@/components/tools/image/ImageCreativeTools").then((m) => m.PassportPhotoMaker)),
+  "passport-photo-maker": dynamic(() => import("@/components/tools/image/PassportPhotoMaker").then((m) => m.PassportPhotoMaker)),
   "add-text-to-image": dynamic(() => import("@/components/tools/image/ImageCreativeTools").then((m) => m.AddTextToImage)),
   "add-watermark-to-image": dynamic(() => import("@/components/tools/image/ImageCreativeTools").then((m) => m.AddWatermarkToImage)),
   "image-color-picker": dynamic(() => import("@/components/tools/image/ImageCreativeTools").then((m) => m.ImageColorPicker)),
@@ -622,7 +622,7 @@ export const TOOL_COMPONENTS: Record<string, ComponentType<ToolComponentProps>> 
     "exam-photo-resizer","signature-resizer-for-forms","thumb-impression-resizer","join-photo-and-signature"
   ].map((slug) => [
     slug,
-    dynamic(() => import("@/components/tools/image/ImageCreativeTools").then((m) => m.PassportPhotoMaker))
+    dynamic(() => import("@/components/tools/image/PassportPhotoMaker").then((m) => m.PassportPhotoMaker))
   ])),
   "document-scanner": dynamic(() => import("@/components/tools/business/IndiaDocumentTools").then((m) => m.IndiaDocumentScanner)),
   "scan-document-to-pdf": dynamic(() => import("@/components/tools/business/IndiaDocumentTools").then((m) => m.IndiaDocumentScanner)),

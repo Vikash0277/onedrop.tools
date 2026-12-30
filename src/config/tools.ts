@@ -5564,7 +5564,7 @@ export const TOOLS: ToolDefinition[] = [
   {
     slug: "passport-photo-maker",
     name: "Passport Photo Maker",
-    shortDesc: "Crop a portrait to standard passport or visa photo dimensions.",
+    shortDesc: "Crop a portrait to passport or visa size with AI guides, background replacement and print sheets.",
     category: "image",
     keywords: ["passport photo", "passport photo maker", "visa photo", "35x45 photo", "2x2 photo"],
     acceptedExtensions: [".png", ".jpg", ".jpeg", ".webp"],
@@ -5573,13 +5573,13 @@ export const TOOLS: ToolDefinition[] = [
     iconName: "Image",
     preview: { kind: "before-after", from: "portrait.jpg", to: "35x45 mm photo" },
     seoTitle: "Passport Photo Maker — 35x45 mm & 2x2 in",
-    seoDescription: "Create a passport or visa photo at 300 DPI in your browser. Choose common sizes like 35x45 mm or 2x2 inches, adjust zoom and download a print-ready JPG or PNG.",
-    intro: "Make a print-ready passport or visa photo from any portrait without a photo studio. Pick a standard size such as 35x45 mm or 2x2 inches, fine-tune the crop with zoom and vertical position, then export a 300 DPI image as JPG or PNG.",
+    seoDescription: "Make passport or visa photos in your browser with AI face guides, background replacement, KB-limited JPG or PNG export and 4x6 or A4 print sheets.",
+    intro: "Make a print-ready passport or visa photo without a studio. Drag and zoom inside a live crop canvas with head and eye guides, run on-device face auto-align and background replacement, check framing as you go, then download an exact-size JPG or PNG or a 4x6 or A4 print sheet. Nothing is uploaded.",
     howTo: [
       "Drop a clear portrait with the face facing the camera.",
-      "Choose the photo size required by your application.",
-      "Adjust zoom and vertical position so the head is framed well.",
-      "Download the 300 DPI JPG or PNG photo.",
+      "Pick a standard size such as 35x45 mm, 2x2 in, Aadhaar or PAN.",
+      "Drag to frame the face, or run auto-align and pick a background swatch.",
+      "Check the live framing hints, then download a single photo or print sheet.",
     ],
     related: ["crop-image", "resize-image", "compress-jpg", "compress-image", "rotate-image"],
     faqs: [
@@ -5593,11 +5593,15 @@ export const TOOLS: ToolDefinition[] = [
       },
       {
         question: "Can I change the background?",
-        answer: "This maker crops and exports your existing photo. Use the Background Remover tool first if you need a plain white or coloured backdrop.",
+        answer: "Yes. Pick a white, light blue, grey, red or custom swatch. Background replacement runs on-device with a segmentation model loaded only when you choose a colour.",
+      },
+      {
+        question: "Can I print several copies on one sheet?",
+        answer: "Switch Export to Print sheet and choose 4x6 in or A4. The tool repeats the exact-size photo on a print-ready canvas with dashed cut guides.",
       },
       {
         question: "Is my face photo uploaded?",
-        answer: "No. The portrait stays on your device and is processed locally in the browser canvas.",
+        answer: "No. The portrait, face analysis and background cutout all run inside your browser and never leave your device.",
       },
     ],
   },
@@ -13754,9 +13758,9 @@ export const TOOLS: ToolDefinition[] = [
     iconName: "Image",
     preview: {"kind": "before-after", "from": "selfie.jpg", "to": "35×45 mm passport"},
     seoTitle: "Passport Size Photo Maker — 35x45 mm",
-    seoDescription: "Make a print-ready 35x45 mm passport size photo at 300 DPI right in your browser. Crop, zoom and download a JPG or PNG locally with zero uploads.",
-    intro: "Produce a standard 35 by 45 millimetre passport photograph from an ordinary portrait. The crop canvas works at 300 DPI, lets you adjust zoom and vertical framing, and exports a print-ready file without any upload.",
-    howTo: ["Drop a clear portrait or signature image.", "Adjust the zoom and vertical position for good framing.", "Download the sized JPG or PNG for your form."],
+    seoDescription: "Create a print-ready 35x45 mm passport photo at 300 DPI in your browser with face guides, auto-align, background replacement and local download.",
+    intro: "Produce a standard 35 by 45 millimetre passport photograph from an ordinary portrait. Drag and zoom on the live canvas, use the head and eye guides or on-device auto-align, check framing hints and replace the background with a colour swatch before exporting a print-ready file without any upload.",
+    howTo: ["Drop a clear portrait or signature image.", "Frame the face with drag, pinch or zoom, or tap auto-align.", "Pick a background colour if needed, then download the sized JPG or PNG for your form."],
     related: ["passport-photo-maker", "resize-photo-for-aadhaar", "resize-photo-for-pan-card", "resize-signature-for-form", "resize-image", "crop-image"],
     faqs: [
       {
@@ -13765,7 +13769,11 @@ export const TOOLS: ToolDefinition[] = [
       },
       {
         question: "Can I change the framing?",
-        answer: "Yes. Use the zoom and vertical move sliders to place the head naturally before downloading.",
+        answer: "Yes. Drag the photo or use the zoom slider, and run auto-align to level the eyes and centre the head automatically.",
+      },
+      {
+        question: "Can I change the background?",
+        answer: "Yes. Choose a plain background swatch and the tool removes the existing background on your device before export.",
       },
       {
         question: "Is my portrait uploaded?",
@@ -13788,7 +13796,7 @@ export const TOOLS: ToolDefinition[] = [
     seoTitle: "Resize Photo for Aadhaar — 200x230 px",
     seoDescription: "Resize a photo for Aadhaar to 200x230 pixels and under 50 KB in your browser. Crop, adjust framing and download a compressed JPG or PNG locally.",
     intro: "Prepare an Aadhaar update photo at roughly 200 by 230 pixels while keeping the file under 50 KB. The cropper frames your portrait and reduces JPEG quality as needed so it uploads cleanly on the UIDAI portal.",
-    howTo: ["Drop a clear portrait or signature image.", "Adjust the zoom and vertical position for good framing.", "Download the sized JPG or PNG for your form."],
+    howTo: ["Drop a clear portrait.", "Drag and zoom to frame the face, or run auto-align.", "Download the sized JPG or PNG for your form."],
     related: ["passport-size-photo-maker", "resize-photo-for-pan-card", "resize-signature-for-form", "passport-photo-maker", "resize-image-to-50kb", "compress-jpg-to-100kb"],
     faqs: [
       {
@@ -13801,7 +13809,7 @@ export const TOOLS: ToolDefinition[] = [
       },
       {
         question: "Is the image cropped to the face?",
-        answer: "The canvas fits the source image to the portrait frame; use the zoom and vertical sliders for better head placement.",
+        answer: "Yes. Drag to position the portrait, zoom or pinch to scale, and use the live head and eye guides or auto-align for placement.",
       },
     ],
     preset: {"kind": "photo-size", "template": "passport-photo-maker", "presetId": "aadhaar", "maxKb": 50},
@@ -13820,7 +13828,7 @@ export const TOOLS: ToolDefinition[] = [
     seoTitle: "Resize Photo for PAN Card — 213x213 px",
     seoDescription: "Resize a PAN card photo to 213x213 pixels and under 30 KB in your browser. Crop, compress and download the square portrait with no upload needed.",
     intro: "Create a square PAN card photograph at 213 by 213 pixels while targeting 30 KB or less. The browser crops your portrait and reduces JPEG compression automatically so the file is ready for NSDL or UTIITSL forms.",
-    howTo: ["Drop a clear portrait or signature image.", "Adjust the zoom and vertical position for good framing.", "Download the sized JPG or PNG for your form."],
+    howTo: ["Drop a clear portrait.", "Drag and zoom to centre the face, or run auto-align.", "Download the sized JPG or PNG for your form."],
     related: ["passport-size-photo-maker", "resize-photo-for-aadhaar", "resize-signature-for-form", "passport-photo-maker", "crop-image", "resize-image-to-30kb"],
     faqs: [
       {
@@ -13829,7 +13837,7 @@ export const TOOLS: ToolDefinition[] = [
       },
       {
         question: "How do I centre the face?",
-        answer: "Drag the zoom slider and the vertical offset slider until the face sits comfortably in the square preview.",
+        answer: "Drag the photo inside the square preview, adjust zoom, or tap auto-align to centre and level the face automatically.",
       },
       {
         question: "Does the tool store my photo?",
@@ -13852,7 +13860,7 @@ export const TOOLS: ToolDefinition[] = [
     seoTitle: "Resize Signature for Form — 140x60 px",
     seoDescription: "Resize a signature image to 140x60 pixels under 20 KB for online forms and portals. Trim, compress and download the JPG or PNG entirely locally.",
     intro: "Format a handwritten signature for online application forms at 140 by 60 pixels with a 20 KB size cap. The tool keeps the whole signature inside the frame and compresses the JPEG locally for quick uploads.",
-    howTo: ["Drop a clear portrait or signature image.", "Adjust the zoom and vertical position for good framing.", "Download the sized JPG or PNG for your form."],
+    howTo: ["Drop a clear signature image.", "Adjust zoom and rotation so the whole mark stays readable.", "Download the sized JPG or PNG for your form."],
     related: ["passport-size-photo-maker", "resize-photo-for-aadhaar", "resize-photo-for-pan-card", "remove-background", "compress-jpg-to-100kb", "resize-image-to-20kb"],
     faqs: [
       {
