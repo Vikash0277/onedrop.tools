@@ -1292,9 +1292,9 @@ export const TOOLS: ToolDefinition[] = [
       "hex-to-rgb",
     ],
     name: "Color Picker",
-    shortDesc: "Pick colors, inspect 5-step shades & tints, and copy HEX, RGB, or HSL values.",
+    shortDesc: "Pick colors with sliders, convert HEX, RGB, HSL and OKLCH, check contrast and export palettes.",
     category: "design",
-    keywords: ["color", "picker", "hex", "rgb", "hsl", "palette", "shades", "tints"],
+    keywords: ["color", "picker", "hex", "rgb", "hsl", "oklch", "palette", "contrast", "swatches", "harmonies"],
     acceptedExtensions: [],
     acceptedMimeTypes: [],
     span: "sm",
@@ -1303,13 +1303,42 @@ export const TOOLS: ToolDefinition[] = [
       kind: "swatches",
       colors: ["var(--tone-design)", "var(--tone-business)", "var(--tone-image)", "var(--tone-data)", "var(--tone-utilities)"],
     },
-    seoTitle: "Color Picker & Palette Converter (HEX, RGB, HSL)",
+    intro:
+      "Pick any colour visually or paste HEX, RGB, HSL or a CSS colour name, then copy ready-to-use formats, test WCAG contrast and export a complete palette. Everything runs in your browser — nothing is uploaded.",
+    howTo: [
+      "Drag the saturation and brightness square and adjust the hue and alpha sliders, or type a HEX, RGB, HSL or named colour.",
+      "Copy the HEX, RGB, HSL or OKLCH value from the formats card and check contrast against white, black or a custom colour.",
+      "Click a shade in the 50–950 scale or a harmony swatch to apply it, then save favourites to your browser history.",
+      "Download the palette as a Tailwind config, CSS variables or JSON, or share the URL to reopen the same colour.",
+    ],
+    seoTitle: "Color Picker — HEX, RGB, HSL & OKLCH",
     seoDescription:
-      "Interactive color picker with live swatch, 5-step shades and tints, and one-click copy for HEX, RGB, and HSL.",
+      "Pick colors with an interactive picker and sliders, convert HEX, RGB, HSL and OKLCH, check WCAG contrast, generate 50–950 scales and download palette files.",
     faqs: [
       {
-        question: "Can I type a HEX code directly?",
-        answer: "Yes, enter any valid 6-digit HEX code or use the native color picker.",
+        question: "Which colour formats can I type?",
+        answer:
+          "The colour input accepts 3, 6 or 8 digit HEX, rgb() and rgba(), hsl() and hsla(), and CSS named colours such as tomato or rebeccapurple. Outputs include HEX, RGB, HSL and OKLCH.",
+      },
+      {
+        question: "How is the 50–950 colour scale generated?",
+        answer:
+          "Each step is built in OKLCH from your colour's hue and chroma, projected into the sRGB gamut, and converted back to HEX. Click any step to make it the current colour.",
+      },
+      {
+        question: "How is WCAG contrast calculated?",
+        answer:
+          "Contrast uses the WCAG 2.x luminance ratio, compositing any alpha before measuring. AA requires 4.5:1 for normal text, AAA requires 7:1, and large text passes at 3:1.",
+      },
+      {
+        question: "Is the Pick from screen button available everywhere?",
+        answer:
+          "It appears only in browsers that support the EyeDropper API, such as Chromium-based browsers. It samples a pixel from anywhere on your screen without uploading it.",
+      },
+      {
+        question: "Are my colours or saved swatches uploaded?",
+        answer:
+          "No. Conversion, contrast checks, recent colours and saved swatches stay in your browser, and saved swatches are stored in localStorage. The URL only carries the current colour for sharing.",
       },
     ],
   },
