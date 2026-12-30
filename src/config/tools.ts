@@ -5597,7 +5597,7 @@ export const TOOLS: ToolDefinition[] = [
       },
       {
         question: "Can I print several copies on one sheet?",
-        answer: "Switch Export to Print sheet and choose 4x6 in or A4. The tool repeats the exact-size photo on a print-ready canvas with dashed cut guides.",
+        answer: "Switch Export to Print sheet, choose 4x6 in or A4, and set how many copies you want — 6 by default, up to the sheet limit. The tool repeats the exact-size photo on a print-ready canvas with dashed cut guides.",
       },
       {
         question: "Is my face photo uploaded?",

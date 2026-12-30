@@ -39,6 +39,7 @@ import {
   type PhotoSizePresetId,
 } from "@/config/passportPhotoPresets";
 import {
+  DEFAULT_PRINT_SHEET_COUNT,
   EYE_LINE_FROM_HEAD_TOP,
   PHOTO_MAX_ZOOM,
   PHOTO_MIN_ZOOM,
@@ -308,6 +309,8 @@ export function PassportPhotoMaker({
   const [format, setFormat] = useState<"jpg" | "png">("jpg");
   const [exportMode, setExportMode] = useState<"single" | "sheet">("single");
   const [sheetPaper, setSheetPaper] = useState<PrintSheetPaper>("4x6");
+  const [sheetCount, setSheetCount] = useState(DEFAULT_PRINT_SHEET_COUNT);
+  const [sheetCountDraft, setSheetCountDraft] = useState<string | null>(null);
   const [exporting, setExporting] = useState(false);
   const [exportError, setExportError] = useState<string | null>(null);
   const [downloadNote, setDownloadNote] = useState<string | null>(null);
@@ -663,6 +666,19 @@ export function PassportPhotoMaker({
     };
   }, [activePreset, isContain, output.height, output.width]);
 
+  const sheetCapacity = useMemo(
+    () =>
+      computePrintSheetLayout({
+        paper: sheetPaper,
+        photoWidthPx: output.width,
+        photoHeightPx: output.height,
+        dpi: PHOTO_DPI,
+        count: 1,
+      }).capacity,
+    [sheetPaper, output.width, output.height]
+  );
+  const effectiveSheetCount =
+    sheetCapacity > 0 ? clamp(sheetCount, 1, sheetCapacity) : 0;
   const sheetLayout = useMemo(
     () =>
       computePrintSheetLayout({
@@ -670,8 +686,9 @@ export function PassportPhotoMaker({
         photoWidthPx: output.width,
         photoHeightPx: output.height,
         dpi: PHOTO_DPI,
+        count: effectiveSheetCount,
       }),
-    [sheetPaper, output.width, output.height]
+    [sheetPaper, output.width, output.height, effectiveSheetCount]
   );
 
   const bgBusy = segBusy || compBusy;
@@ -867,6 +884,7 @@ export function PassportPhotoMaker({
           photoWidthPx: output.width,
           photoHeightPx: output.height,
           dpi: PHOTO_DPI,
+          count: effectiveSheetCount,
         });
         if (layout.count <= 0) {
           throw new Error("This photo is too large to fit on that sheet.");
@@ -1580,9 +1598,103 @@ export function PassportPhotoMaker({
                     ))}
                   </div>
                 </div>
+                <div className="mt-2 flex items-center justify-between gap-3">
+                  <label htmlFor="passport-sheet-count" className={labelClass}>
+                    Copies
+                  </label>
+                  <div className="inline-flex items-center rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card)] p-0.5 focus-within:ring-2 focus-within:ring-[var(--accent-primary)]">
+                    <button
+                      type="button"
+                      aria-label="One fewer copy"
+                      onClick={() => {
+                        setSheetCountDraft(null);
+                        setSheetCount(Math.max(1, effectiveSheetCount - 1));
+                      }}
+                      disabled={
+                        exporting ||
+                        sheetCapacity === 0 ||
+                        effectiveSheetCount <= 1
+                      }
+                      className="flex h-7 w-7 items-center justify-center rounded-lg text-sm font-medium text-[var(--text-secondary)] transition-colors hover:text-[var(--text-primary)] disabled:cursor-not-allowed disabled:opacity-40"
+                    >
+                      −
+                    </button>
+                    <input
+                      id="passport-sheet-count"
+                      type="number"
+                      inputMode="numeric"
+                      min={1}
+                      max={Math.max(1, sheetCapacity)}
+                      value={
+                        sheetCountDraft ?? String(effectiveSheetCount)
+                      }
+                      onChange={(event) => {
+                        const raw = event.target.value;
+                        if (raw === "") {
+                          setSheetCountDraft("");
+                          return;
+                        }
+                        setSheetCountDraft(null);
+                        const parsed = Number(raw);
+                        if (Number.isFinite(parsed)) {
+                          setSheetCount(
+                            clamp(
+                              Math.round(parsed),
+                              1,
+                              Math.max(1, sheetCapacity)
+                            )
+                          );
+                        }
+                      }}
+                      onBlur={() => setSheetCountDraft(null)}
+                      onKeyDown={(event) => {
+                        if (event.key === "Enter") {
+                          event.currentTarget.blur();
+                        }
+                      }}
+                      disabled={exporting || sheetCapacity === 0}
+                      className="h-7 w-11 border-x border-[var(--border-subtle)] bg-transparent text-center font-mono text-xs text-[var(--text-primary)] outline-none disabled:cursor-not-allowed disabled:opacity-50"
+                    />
+                    <button
+                      type="button"
+                      aria-label="One more copy"
+                      onClick={() => {
+                        setSheetCountDraft(null);
+                        setSheetCount(
+                          Math.min(
+                            Math.max(1, sheetCapacity),
+                            effectiveSheetCount + 1
+                          )
+                        );
+                      }}
+                      disabled={
+                        exporting ||
+                        sheetCapacity === 0 ||
+                        effectiveSheetCount >= sheetCapacity
+                      }
+                      className="flex h-7 w-7 items-center justify-center rounded-lg text-sm font-medium text-[var(--text-secondary)] transition-colors hover:text-[var(--text-primary)] disabled:cursor-not-allowed disabled:opacity-40"
+                    >
+                      +
+                    </button>
+                  </div>
+                </div>
                 <p className="mt-2 text-[11px] leading-relaxed text-[var(--text-muted)]">
-                  {sheetLayout.count} photos · {sheetLayout.columns}×
-                  {sheetLayout.rows} grid · JPG with dashed cut guides
+                  {sheetLayout.count > 0
+                    ? `${sheetLayout.count} photo${
+                        sheetLayout.count === 1 ? "" : "s"
+                      } · ${sheetLayout.columns}×${sheetLayout.rows} grid · JPG with dashed cut guides`
+                    : "This photo is too large to fit on the selected sheet."}
+                </p>
+                <p className="mt-1 text-[11px] leading-relaxed text-[var(--text-muted)]">
+                  {sheetCapacity > 0
+                    ? `Up to ${sheetCapacity} photos of this size fit on ${
+                        sheetPaper === "a4" ? "A4" : "4×6 in"
+                      }.${
+                        sheetCount > sheetCapacity
+                          ? ` Showing ${effectiveSheetCount} to fit the sheet.`
+                          : ""
+                      }`
+                    : "Choose a smaller preset or switch to A4."}
                 </p>
                 {maxKb && (
                   <p className="mt-1 text-[11px] leading-relaxed text-[var(--text-muted)]">

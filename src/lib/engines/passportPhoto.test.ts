@@ -221,34 +221,69 @@ test("signature presets skip face framing but keep resolution", () => {
   assert.equal(checks[3].status, "pass");
 });
 
-test("print sheet layout fits exact pixel photos on 4x6 and A4", () => {
+test("print sheet layout defaults to six copies and respects count and capacity", () => {
   const inPreset = presetPixelSize(getPhotoSizePreset("in"));
-  const small = computePrintSheetLayout({
+  const smallDefault = computePrintSheetLayout({
     paper: "4x6",
     photoWidthPx: inPreset.width,
     photoHeightPx: inPreset.height,
   });
-  assert.equal(small.sheetWidthPx, 1800);
-  assert.equal(small.sheetHeightPx, 1200);
-  assert.equal(small.columns, 4);
-  assert.equal(small.rows, 2);
-  assert.equal(small.count, 8);
-  assert.equal(printSheetCells(small).length, 8);
+  assert.equal(smallDefault.sheetWidthPx, 1800);
+  assert.equal(smallDefault.sheetHeightPx, 1200);
+  assert.equal(smallDefault.capacity, 8);
+  assert.equal(smallDefault.count, 6);
+  assert.equal(smallDefault.columns, 3);
+  assert.equal(smallDefault.rows, 2);
+  assert.equal(printSheetCells(smallDefault).length, 6);
 
-  const a4 = computePrintSheetLayout({
+  const smallFull = computePrintSheetLayout({
+    paper: "4x6",
+    photoWidthPx: inPreset.width,
+    photoHeightPx: inPreset.height,
+    count: 99,
+  });
+  assert.equal(smallFull.count, 8);
+  assert.equal(smallFull.columns, 4);
+  assert.equal(smallFull.rows, 2);
+  assert.equal(printSheetCells(smallFull).length, 8);
+
+  const smallSingle = computePrintSheetLayout({
+    paper: "4x6",
+    photoWidthPx: inPreset.width,
+    photoHeightPx: inPreset.height,
+    count: 1,
+  });
+  assert.equal(smallSingle.count, 1);
+  assert.equal(smallSingle.columns, 1);
+  assert.equal(smallSingle.rows, 1);
+  assert.equal(printSheetCells(smallSingle).length, 1);
+
+  const a4Default = computePrintSheetLayout({
     paper: "a4",
     photoWidthPx: inPreset.width,
     photoHeightPx: inPreset.height,
   });
-  assert.equal(a4.sheetWidthPx, 2480);
-  assert.equal(a4.sheetHeightPx, 3508);
-  assert.equal(a4.columns, 5);
-  assert.equal(a4.rows, 6);
-  assert.equal(a4.count, 30);
-  assert.equal(printSheetCells(a4).length, 30);
+  assert.equal(a4Default.sheetWidthPx, 2480);
+  assert.equal(a4Default.sheetHeightPx, 3508);
+  assert.equal(a4Default.capacity, 30);
+  assert.equal(a4Default.count, 6);
+  assert.equal(a4Default.columns, 2);
+  assert.equal(a4Default.rows, 3);
+  assert.equal(printSheetCells(a4Default).length, 6);
 
-  const cells = printSheetCells(a4);
+  const a4Full = computePrintSheetLayout({
+    paper: "a4",
+    photoWidthPx: inPreset.width,
+    photoHeightPx: inPreset.height,
+    count: 30,
+  });
+  assert.equal(a4Full.count, 30);
+  assert.equal(a4Full.columns, 5);
+  assert.equal(a4Full.rows, 6);
+  assert.equal(printSheetCells(a4Full).length, 30);
+
+  const cells = printSheetCells(a4Full);
   const last = cells[cells.length - 1];
-  assert.ok(last.x + last.width <= a4.sheetWidthPx - a4.marginPx);
-  assert.ok(last.y + last.height <= a4.sheetHeightPx - a4.marginPx);
+  assert.ok(last.x + last.width <= a4Full.sheetWidthPx - a4Full.marginPx);
+  assert.ok(last.y + last.height <= a4Full.sheetHeightPx - a4Full.marginPx);
 });

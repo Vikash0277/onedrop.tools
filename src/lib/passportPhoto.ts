@@ -547,15 +547,22 @@ export function evaluateFramingChecks(
 
 export type PrintSheetPaper = "4x6" | "a4";
 
+/** Sensible starting number of copies when the user has not picked a count. */
+export const DEFAULT_PRINT_SHEET_COUNT = 6;
+
 export interface PrintSheetLayout {
   paper: PrintSheetPaper;
   sheetWidthPx: number;
   sheetHeightPx: number;
   photoWidthPx: number;
   photoHeightPx: number;
+  /** Rows and columns used by the compact grid for the requested count. */
   columns: number;
   rows: number;
+  /** Number of photos actually printed (clamped to 1…capacity). */
   count: number;
+  /** Maximum number of photos of this size that fit on the sheet. */
+  capacity: number;
   marginPx: number;
   gapPx: number;
   offsetX: number;
@@ -575,13 +582,16 @@ const SHEET_GAP_MM = 1.5;
 
 /**
  * Lay out exact-size photos on a 4×6 in or A4 sheet at the chosen DPI. The
- * returned pixel boxes are used to draw the sheet and its cut guides.
+ * requested count defaults to 6 and is clamped to the sheet capacity; the
+ * grid is chosen to stay balanced, minimize empty slots and is centred on
+ * the sheet.
  */
 export function computePrintSheetLayout(args: {
   paper: PrintSheetPaper;
   photoWidthPx: number;
   photoHeightPx: number;
   dpi?: number;
+  count?: number;
 }): PrintSheetLayout {
   const dpi = args.dpi ?? PHOTO_DPI;
   const paper = PRINT_PAPERS[args.paper];
@@ -592,19 +602,50 @@ export function computePrintSheetLayout(args: {
   const marginPx = Math.round((SHEET_MARGIN_MM / 25.4) * dpi);
   const gapPx = Math.round((SHEET_GAP_MM / 25.4) * dpi);
 
-  const columns = Math.max(
+  const maxColumns = Math.max(
     0,
     Math.floor(
       (sheetWidthPx - marginPx * 2 + gapPx) / (photoWidthPx + gapPx)
     )
   );
-  const rows = Math.max(
+  const maxRows = Math.max(
     0,
     Math.floor(
       (sheetHeightPx - marginPx * 2 + gapPx) / (photoHeightPx + gapPx)
     )
   );
-  const count = columns * rows;
+  const capacity = maxColumns * maxRows;
+  const requested = Number.isFinite(args.count)
+    ? Math.round(args.count as number)
+    : DEFAULT_PRINT_SHEET_COUNT;
+  const count =
+    capacity > 0 ? Math.min(capacity, Math.max(1, requested)) : 0;
+
+  let columns = 0;
+  let rows = 0;
+  if (count > 0) {
+    let bestScore = Number.POSITIVE_INFINITY;
+    const sheetAspect = sheetWidthPx / sheetHeightPx;
+    for (
+      let candidate = Math.min(maxColumns, count);
+      candidate >= 1;
+      candidate -= 1
+    ) {
+      const candidateRows = Math.ceil(count / candidate);
+      if (candidateRows > maxRows) continue;
+      const empty = candidate * candidateRows - count;
+      const gridAspect =
+        (candidate * photoWidthPx) / (candidateRows * photoHeightPx);
+      const score =
+        empty + Math.abs(Math.log(gridAspect / sheetAspect)) * 2;
+      if (score < bestScore - 1e-9) {
+        columns = candidate;
+        rows = candidateRows;
+        bestScore = score;
+      }
+    }
+  }
+
   const gridWidth =
     columns > 0 ? columns * photoWidthPx + (columns - 1) * gapPx : 0;
   const gridHeight =
@@ -619,6 +660,7 @@ export function computePrintSheetLayout(args: {
     columns,
     rows,
     count,
+    capacity,
     marginPx,
     gapPx,
     offsetX: Math.round((sheetWidthPx - gridWidth) / 2),
@@ -631,6 +673,7 @@ export function printSheetCells(layout: PrintSheetLayout): CropBox[] {
   const cells: CropBox[] = [];
   for (let row = 0; row < layout.rows; row += 1) {
     for (let column = 0; column < layout.columns; column += 1) {
+      if (cells.length >= layout.count) return cells;
       cells.push({
         x: layout.offsetX + column * (layout.photoWidthPx + layout.gapPx),
         y: layout.offsetY + row * (layout.photoHeightPx + layout.gapPx),
