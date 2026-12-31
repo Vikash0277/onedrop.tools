@@ -1,10 +1,9 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import { Plus, Printer, RefreshCw, Trash2 } from "lucide-react";
 import { ResultActions } from "@/components/tools/developer/ResultActions";
 import {
-  WORLD_CLOCK_ZONES,
   buildArticleSchemaJsonLd,
   buildCalendarWeeks,
   buildFaqSchemaJsonLd,
@@ -16,7 +15,6 @@ import {
   pickYesOrNo,
 } from "@/lib/engines/phase2Batch4";
 import { parseNameList } from "@/lib/engines/random";
-import { formatDateTimeInZone } from "@/lib/engines/timeTools";
 
 const labelClass = "block text-xs font-medium text-[var(--text-secondary)]";
 const inputClass =
@@ -62,29 +60,6 @@ export function BusinessDaysCalculator() {
           <div className={cardClass}><p className={labelClass}>Total calendar days</p><p className="mt-1 font-mono text-2xl font-semibold text-[var(--text-primary)]">{res.totalDays}</p></div>
         </div>
       )}
-    </div>
-  );
-}
-
-export function WorldClock() {
-  const [now, setNow] = useState(() => new Date());
-
-  useEffect(() => {
-    const id = window.setInterval(() => setNow(new Date()), 1000);
-    return () => window.clearInterval(id);
-  }, []);
-
-  return (
-    <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-      {WORLD_CLOCK_ZONES.map((item) => (
-        <div key={item.zone} className={cardClass}>
-          <p className="text-sm font-semibold text-[var(--text-primary)]">{item.city}</p>
-          <p className="mt-1 font-mono text-sm text-[var(--accent-primary)]">
-            {formatDateTimeInZone(now, item.zone)}
-          </p>
-          <p className="mt-1 font-mono text-xs text-[var(--text-muted)]">{item.zone}</p>
-        </div>
-      ))}
     </div>
   );
 }

@@ -12048,7 +12048,7 @@ export const TOOLS: ToolDefinition[] = [
     preview: { kind: "snippet", lines: ["New Delhi · IST", "London · GMT", "New York · EST"] },
     seoTitle: "World Clock Online — Live Global Time Zones",
     seoDescription: "Check live local time across New Delhi, London, New York, San Francisco, Dubai, Singapore, Tokyo and Sydney in your browser with zero network calls.",
-    intro: "Coordinate international meetings and deployments at a glance with live, second-by-second clocks for major global cities using your browser's built-in IANA time zone database.",
+    intro: "Coordinate international meetings and deployments at a glance with live, second-by-second clocks for New Delhi, London, New York, San Francisco, Dubai, Singapore, Tokyo and Sydney using your browser's built-in IANA time zone database.",
     howTo: [
       "Open the World Clock to view live times for 8 major cities.",
       "Compare local time and UTC/time zone labels side by side.",

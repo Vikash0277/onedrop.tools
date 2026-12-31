@@ -315,7 +315,7 @@ export const TOOL_COMPONENTS: Record<string, ComponentType<ToolComponentProps>> 
   "gstin-validator": dynamic(() => import("@/components/tools/business/GstinChecker").then((m) => m.GstinChecker)),
   "pan-number-validator": dynamic(() => import("@/components/tools/business/BusinessPhase2Tools").then((m) => m.PanNumberValidator)),
   "business-days-calculator": dynamic(() => import("@/components/tools/utilities/MiscPhase2Tools").then((m) => m.BusinessDaysCalculator)),
-  "world-clock": dynamic(() => import("@/components/tools/utilities/MiscPhase2Tools").then((m) => m.WorldClock)),
+  "world-clock": dynamic(() => import("@/components/tools/WorldClock").then((m) => m.WorldClock)),
   "calendar-generator": dynamic(() => import("@/components/tools/utilities/MiscPhase2Tools").then((m) => m.CalendarGenerator)),
   "week-number-calculator": dynamic(() => import("@/components/tools/utilities/MiscPhase2Tools").then((m) => m.WeekNumberCalculator)),
   "schema-markup-generator": dynamic(() => import("@/components/tools/utilities/MiscPhase2Tools").then((m) => m.SchemaMarkupGenerator)),
