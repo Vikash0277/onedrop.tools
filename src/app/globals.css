@@ -1236,3 +1236,1029 @@ button.split-page-card:hover {
     transition: none !important;
   }
 }
+
+/* ---------------------------------------------------------------------------
+   Image cropper workspace
+   Token-only styles for the canvas stage, selection overlay and side panels.
+   --------------------------------------------------------------------------- */
+
+.cropper-shell {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  min-width: 0;
+}
+
+.cropper-workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(18rem, 20.5rem);
+  gap: 0.85rem;
+  align-items: start;
+  min-width: 0;
+}
+
+.cropper-shell .bento-card:hover {
+  transform: none;
+}
+
+.cropper-shell-dragging .cropper-stage-card {
+  outline: 2px dashed var(--accent-primary);
+  outline-offset: 2px;
+}
+
+.cropper-alert {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  padding: 0.65rem 0.75rem;
+  border: 1px solid var(--danger);
+  border-radius: 0.75rem;
+  background: var(--danger-soft);
+  color: var(--danger);
+  font-size: 0.8rem;
+  line-height: 1.4;
+}
+
+.cropper-alert > svg {
+  flex-shrink: 0;
+  margin-top: 0.1rem;
+}
+
+.cropper-alert-dismiss {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 1.35rem;
+  height: 1.35rem;
+  margin-left: auto;
+  border-radius: 0.4rem;
+  color: inherit;
+  transition: background-color 180ms ease;
+}
+
+.cropper-alert-dismiss:hover {
+  background: color-mix(in srgb, currentColor 14%, transparent);
+}
+
+/* Empty state -------------------------------------------------------------- */
+
+.cropper-empty {
+  padding: 1rem;
+  min-width: 0;
+}
+
+.cropper-dropzone {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  padding: 2rem 1.25rem;
+  border: 1.5px dashed var(--border-strong);
+  border-radius: 1rem;
+  background: color-mix(in srgb, var(--accent-primary) 4%, var(--bg-canvas));
+  text-align: center;
+  transition:
+    border-color 180ms ease,
+    background-color 180ms ease;
+}
+
+.cropper-dropzone-active {
+  border-color: var(--accent-primary);
+  background: var(--accent-soft);
+}
+
+.cropper-dropzone-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 3.5rem;
+  height: 3.5rem;
+  border: 1px solid color-mix(in srgb, var(--accent-primary) 22%, transparent);
+  border-radius: 1rem;
+  background: var(--accent-soft);
+  color: var(--accent-primary);
+}
+
+.cropper-empty-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  max-width: 30rem;
+}
+
+.cropper-empty-title {
+  margin: 0;
+  font-size: 1.3rem;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--text-primary);
+}
+
+.cropper-empty-text {
+  margin: 0;
+  font-size: 0.88rem;
+  line-height: 1.5;
+  color: var(--text-secondary);
+}
+
+.cropper-empty-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+}
+
+.cropper-empty-actions button {
+  min-height: 2.6rem;
+  padding-inline: 1rem;
+  font-size: 0.8rem;
+}
+
+.cropper-empty-hint {
+  max-width: 28rem;
+  margin: 0;
+  padding: 0.45rem 0.65rem;
+  border-radius: 0.55rem;
+  background: var(--warning-soft);
+  color: var(--warning);
+  font-size: 0.76rem;
+  line-height: 1.4;
+}
+
+.cropper-empty-privacy {
+  display: inline-flex;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 0.4rem;
+  max-width: 28rem;
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 0.72rem;
+  line-height: 1.4;
+}
+
+.cropper-empty-privacy > svg {
+  flex-shrink: 0;
+  margin-top: 0.1rem;
+  color: var(--accent-primary);
+}
+
+/* Stage -------------------------------------------------------------------- */
+
+.cropper-stage-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  min-width: 0;
+  padding: 0.85rem;
+}
+
+.cropper-stage-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.cropper-file-meta {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-width: 0;
+}
+
+.cropper-file-icon {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  border: 1px solid var(--border-subtle);
+  border-radius: 0.6rem;
+  background: var(--accent-soft);
+  color: var(--accent-primary);
+}
+
+.cropper-file-name {
+  overflow: hidden;
+  margin: 0;
+  color: var(--text-primary);
+  font-size: 0.82rem;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cropper-file-sub {
+  margin: 0.1rem 0 0;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+}
+
+.cropper-history {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.cropper-stage {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: clamp(260px, 46vh, 500px);
+  overflow: hidden;
+  border: 1px solid var(--border-subtle);
+  border-radius: 0.85rem;
+  background: color-mix(in srgb, var(--text-primary) 6%, var(--bg-canvas));
+  cursor: grab;
+  outline: none;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.cropper-stage:focus-visible {
+  outline: 2px solid var(--accent-primary);
+  outline-offset: 2px;
+}
+
+.cropper-stage-dragging {
+  cursor: grabbing;
+}
+
+.cropper-canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.cropper-dim {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.cropper-dim-path {
+  fill: var(--bg-overlay);
+}
+
+.cropper-grid line {
+  stroke: var(--accent-primary);
+  stroke-width: 1;
+  opacity: 0.7;
+  vector-effect: non-scaling-stroke;
+}
+
+.cropper-selection {
+  position: absolute;
+  border: 2px solid var(--accent-primary);
+  border-radius: 0.35rem;
+  box-shadow:
+    0 0 0 1px var(--bg-card),
+    0 0 0 3px color-mix(in srgb, var(--bg-overlay) 45%, transparent);
+  pointer-events: none;
+}
+
+.cropper-selection-circle {
+  border-radius: 9999px;
+}
+
+.cropper-handle {
+  position: absolute;
+  width: 0.75rem;
+  height: 0.75rem;
+  border: 2px solid var(--accent-primary);
+  border-radius: 0.2rem;
+  background: var(--bg-card);
+  box-shadow: 0 1px 4px
+    color-mix(in srgb, var(--text-primary) 32%, transparent);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.cropper-handle-n,
+.cropper-handle-s {
+  width: 1.35rem;
+  height: 0.5rem;
+}
+
+.cropper-handle-e,
+.cropper-handle-w {
+  width: 0.5rem;
+  height: 1.35rem;
+}
+
+.cropper-size-badge {
+  position: absolute;
+  bottom: 0.55rem;
+  left: 0.55rem;
+  padding: 0.25rem 0.5rem;
+  border-radius: 0.45rem;
+  background: var(--bg-overlay);
+  color: var(--output-paper);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  line-height: 1.2;
+  pointer-events: none;
+}
+
+.cropper-stage-loading {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background: var(--bg-overlay);
+  color: var(--output-paper);
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.cropper-stage-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.cropper-zoom {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.cropper-zoom-value {
+  min-width: 2.8rem;
+  color: var(--text-secondary);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  text-align: center;
+}
+
+.cropper-hint {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 0.7rem;
+  line-height: 1.4;
+}
+
+.cropper-mobile-toolbar {
+  display: none;
+}
+
+/* Controls ----------------------------------------------------------------- */
+
+.cropper-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  min-width: 0;
+}
+
+.cropper-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  min-width: 0;
+  padding: 0.95rem;
+}
+
+.cropper-panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.cropper-panel-head h2 {
+  margin: 0;
+}
+
+.cropper-panel-meta {
+  color: var(--text-muted);
+  font-size: 0.68rem;
+  white-space: nowrap;
+}
+
+.cropper-text-button {
+  color: var(--accent-primary);
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.cropper-text-button:hover {
+  color: var(--accent-primary-hover);
+}
+
+.cropper-aspect-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.4rem;
+}
+
+.cropper-segment {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.4rem;
+}
+
+.cropper-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2rem;
+  padding: 0.35rem 0.25rem;
+  border: 1px solid var(--border-subtle);
+  border-radius: 0.6rem;
+  background: var(--bg-canvas);
+  color: var(--text-secondary);
+  font-size: 0.72rem;
+  font-weight: 600;
+  line-height: 1;
+  transition:
+    border-color 180ms ease,
+    background-color 180ms ease,
+    color 180ms ease;
+}
+
+.cropper-chip:hover:not(:disabled) {
+  border-color: var(--border-strong);
+  color: var(--text-primary);
+}
+
+.cropper-chip-active {
+  border-color: var(--accent-primary);
+  background: var(--accent-primary);
+  color: var(--accent-contrast);
+}
+
+.cropper-chip-active:hover:not(:disabled) {
+  border-color: var(--accent-primary-hover);
+  background: var(--accent-primary-hover);
+  color: var(--accent-contrast);
+}
+
+.cropper-custom-ratio {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.cropper-custom-ratio-row {
+  display: flex;
+  align-items: flex-end;
+  gap: 0.45rem;
+}
+
+.cropper-custom-ratio-row .cropper-number-field {
+  flex: 1;
+}
+
+.cropper-ratio-colon {
+  padding-bottom: 0.5rem;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+}
+
+.cropper-xywh-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.55rem;
+}
+
+.cropper-number-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  min-width: 0;
+}
+
+.cropper-number-label {
+  color: var(--text-muted);
+  font-size: 0.64rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.cropper-number-input {
+  width: 100%;
+  min-height: 2.3rem;
+  padding: 0.45rem 1.7rem 0.45rem 0.55rem;
+  border: 1px solid var(--border-subtle);
+  border-radius: 0.6rem;
+  background: var(--bg-canvas);
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+  font-size: 16px;
+  line-height: 1.2;
+  transition: border-color 180ms ease;
+}
+
+.cropper-number-input:hover {
+  border-color: var(--border-strong);
+}
+
+.cropper-number-input:focus {
+  border-color: var(--accent-primary);
+}
+
+.cropper-number-suffix {
+  position: absolute;
+  right: 0.5rem;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  pointer-events: none;
+}
+
+.cropper-tool-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.45rem;
+}
+
+.cropper-tool-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 0.4rem;
+  min-height: 2.35rem;
+  padding: 0.5rem 0.55rem;
+  border: 1px solid var(--border-subtle);
+  border-radius: 0.65rem;
+  background: var(--bg-canvas);
+  color: var(--text-primary);
+  font-size: 0.7rem;
+  font-weight: 600;
+  line-height: 1.2;
+  text-align: left;
+  transition:
+    border-color 180ms ease,
+    background-color 180ms ease,
+    color 180ms ease;
+}
+
+.cropper-tool-btn > svg {
+  flex-shrink: 0;
+  color: var(--text-secondary);
+}
+
+.cropper-tool-btn:hover {
+  border-color: var(--border-strong);
+  background: var(--bg-card-hover);
+}
+
+.cropper-tool-btn-active {
+  border-color: var(--accent-primary);
+  background: var(--accent-soft);
+  color: var(--accent-primary);
+}
+
+.cropper-tool-btn-active > svg {
+  color: var(--accent-primary);
+}
+
+.cropper-slider-block {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.cropper-slider-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  color: var(--text-secondary);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.cropper-slider-head span {
+  color: var(--text-muted);
+  font-size: 0.7rem;
+}
+
+.cropper-slider {
+  width: 100%;
+  height: 1.25rem;
+  accent-color: var(--accent-primary);
+  cursor: pointer;
+}
+
+.cropper-slider-ends {
+  display: flex;
+  justify-content: space-between;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+}
+
+.cropper-toggle {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  width: 100%;
+  padding: 0.6rem 0.7rem;
+  border: 1px solid var(--border-subtle);
+  border-radius: 0.75rem;
+  background: var(--bg-canvas);
+  color: var(--text-secondary);
+  text-align: left;
+  transition:
+    border-color 180ms ease,
+    background-color 180ms ease,
+    color 180ms ease;
+}
+
+.cropper-toggle:hover {
+  border-color: var(--border-strong);
+  color: var(--text-primary);
+}
+
+.cropper-toggle-active {
+  border-color: var(--accent-primary);
+  background: color-mix(in srgb, var(--accent-primary) 10%, var(--bg-canvas));
+  color: var(--text-primary);
+}
+
+.cropper-toggle > svg {
+  flex-shrink: 0;
+}
+
+.cropper-toggle-active > svg {
+  color: var(--accent-primary);
+}
+
+.cropper-toggle-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.cropper-toggle-note {
+  color: var(--text-muted);
+  font-size: 0.67rem;
+  font-weight: 400;
+  line-height: 1.3;
+}
+
+.cropper-color-field,
+.cropper-filename-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.cropper-color-field > label,
+.cropper-filename-field > label {
+  color: var(--text-secondary);
+  font-size: 0.72rem;
+  font-weight: 600;
+}
+
+.cropper-color-row {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  color: var(--text-secondary);
+}
+
+.cropper-color-input {
+  width: 2.75rem;
+  height: 2rem;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--border-subtle);
+  border-radius: 0.5rem;
+  background: var(--bg-canvas);
+  cursor: pointer;
+}
+
+.cropper-filename {
+  display: flex;
+  align-items: stretch;
+  min-width: 0;
+}
+
+.cropper-filename input {
+  min-width: 0;
+  border-top-right-radius: 0;
+  border-bottom-right-radius: 0;
+}
+
+.cropper-filename-ext {
+  display: inline-flex;
+  align-items: center;
+  padding: 0 0.6rem;
+  border: 1px solid var(--border-subtle);
+  border-left: 0;
+  border-radius: 0 0.75rem 0.75rem 0;
+  background: color-mix(in srgb, var(--text-primary) 6%, var(--bg-canvas));
+  color: var(--text-muted);
+  font-size: 0.75rem;
+  white-space: nowrap;
+}
+
+.cropper-estimate {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.55rem 0.65rem;
+  border: 1px solid var(--border-subtle);
+  border-radius: 0.65rem;
+  background: var(--bg-canvas);
+  color: var(--text-secondary);
+  font-size: 0.72rem;
+}
+
+.cropper-download {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0.7rem 1rem;
+  border: 1px solid transparent;
+  border-radius: 0.8rem;
+  background: var(--accent-primary);
+  color: var(--accent-contrast);
+  font-size: 0.85rem;
+  font-weight: 600;
+  transition:
+    background-color 180ms ease,
+    transform 180ms ease;
+  cursor: pointer;
+}
+
+.cropper-download:hover:not(:disabled) {
+  background: var(--accent-primary-hover);
+}
+
+.cropper-download:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.cropper-status {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.4rem;
+  margin: 0;
+  color: var(--success);
+  font-size: 0.72rem;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.cropper-status > svg {
+  flex-shrink: 0;
+  margin-top: 0.1rem;
+}
+
+.cropper-mobile-bar {
+  display: none;
+}
+
+/* Sketch overrides -------------------------------------------------------- */
+
+.sketch .cropper-shell .bento-card {
+  --sk-tilt: 0deg !important;
+}
+
+.sketch .cropper-dropzone {
+  border: 2px dashed var(--sk-ink);
+  border-radius: var(--sk-radius);
+  background: var(--bg-card);
+}
+
+.sketch .cropper-dropzone-active {
+  background: var(--accent-soft);
+}
+
+.sketch .cropper-dropzone-icon {
+  border: 2px solid var(--sk-ink);
+  border-radius: var(--sk-radius-sm);
+  box-shadow: 2px 2px 0 var(--sk-ink);
+}
+
+.sketch .cropper-chip,
+.sketch .cropper-tool-btn,
+.sketch .cropper-toggle,
+.sketch .cropper-number-input,
+.sketch .cropper-filename input,
+.sketch .cropper-filename-ext,
+.sketch .cropper-estimate,
+.sketch .cropper-alert,
+.sketch .cropper-empty-actions button {
+  border: 2px solid var(--sk-ink);
+  border-radius: var(--sk-radius-sm);
+}
+
+.sketch .cropper-chip-active {
+  border-color: var(--sk-ink);
+  background: var(--accent-primary);
+  color: var(--accent-contrast);
+}
+
+.sketch .cropper-toggle-active,
+.sketch .cropper-tool-btn-active {
+  border-color: var(--sk-ink);
+}
+
+.sketch .cropper-stage {
+  border: 2px solid var(--sk-ink);
+  border-radius: var(--sk-radius-sm);
+}
+
+.sketch .cropper-selection {
+  border-color: var(--sk-ink);
+  box-shadow:
+    0 0 0 1px var(--accent-primary),
+    0 0 0 3px var(--sk-ink);
+}
+
+.sketch .cropper-handle {
+  border-color: var(--sk-ink);
+  background: var(--output-paper);
+  box-shadow: 1px 1px 0 var(--sk-ink);
+}
+
+.sketch .cropper-download {
+  border: 2px solid var(--sk-ink);
+  border-radius: var(--sk-radius-sm);
+  box-shadow: 2px 2px 0 var(--sk-ink);
+}
+
+.sketch .cropper-download:hover:not(:disabled) {
+  box-shadow: 3px 3px 0 var(--sk-ink);
+  transform: translate(-1px, -1px);
+}
+
+.sketch .cropper-number-input,
+.sketch .cropper-filename input {
+  font-family: var(--font-mono);
+  font-size: 16px;
+}
+
+.sketch .cropper-mobile-bar {
+  border: 2px solid var(--sk-ink);
+  border-radius: var(--sk-radius-sm);
+  box-shadow: 2px 2px 0 var(--sk-ink);
+}
+
+/* Responsive --------------------------------------------------------------- */
+
+@media (max-width: 1023px) {
+  .cropper-workspace {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .cropper-mobile-toolbar {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.45rem;
+    margin-top: 0.75rem;
+  }
+
+  .cropper-mobile-toolbar button {
+    min-height: 2.25rem;
+    padding: 0.45rem 0.35rem;
+    font-size: 0.68rem;
+  }
+
+  .cropper-mobile-bar {
+    position: sticky;
+    bottom: 0.6rem;
+    z-index: 20;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.65rem;
+    padding: 0.55rem 0.6rem 0.55rem 0.8rem;
+    border: 1px solid var(--border-subtle);
+    border-radius: 0.9rem;
+    background: var(--bg-card);
+    box-shadow: 0 10px 26px
+      color-mix(in srgb, var(--text-primary) 18%, transparent);
+  }
+
+  .cropper-mobile-bar-meta {
+    min-width: 0;
+    color: var(--text-secondary);
+    font-size: 0.68rem;
+    line-height: 1.35;
+  }
+
+  .cropper-mobile-bar-meta p {
+    margin: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .cropper-mobile-download {
+    width: auto;
+    flex-shrink: 0;
+    min-height: 2.55rem;
+    padding: 0.55rem 0.9rem;
+    font-size: 0.78rem;
+  }
+}
+
+@media (max-width: 639px) {
+  .cropper-workspace {
+    gap: 0.65rem;
+  }
+
+  .cropper-stage-card {
+    padding: 0.65rem;
+  }
+
+  .cropper-stage {
+    height: clamp(230px, 42vh, 340px);
+  }
+
+  .cropper-panel {
+    padding: 0.75rem;
+  }
+
+  .cropper-empty {
+    padding: 0.65rem;
+  }
+
+  .cropper-dropzone {
+    gap: 0.75rem;
+    padding: 1.35rem 0.75rem;
+  }
+
+  .cropper-dropzone-icon {
+    width: 2.9rem;
+    height: 2.9rem;
+  }
+
+  .cropper-empty-title {
+    font-size: 1.1rem;
+  }
+
+  .cropper-empty-actions {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .cropper-empty-actions button {
+    width: 100%;
+  }
+
+  .cropper-hint {
+    font-size: 0.65rem;
+  }
+
+  .cropper-tool-btn {
+    font-size: 0.66rem;
+    padding: 0.45rem 0.4rem;
+  }
+
+  .cropper-size-badge {
+    font-size: 0.65rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cropper-chip,
+  .cropper-tool-btn,
+  .cropper-toggle,
+  .cropper-download,
+  .cropper-dropzone,
+  .cropper-alert-dismiss,
+  .cropper-number-input {
+    transition: none;
+  }
+
+  .sketch .cropper-download:hover:not(:disabled) {
+    box-shadow: 2px 2px 0 var(--sk-ink);
+    transform: none;
+  }
+}
