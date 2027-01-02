@@ -125,7 +125,7 @@ export const TOOL_COMPONENTS: Record<string, ComponentType<ToolComponentProps>> 
   "gstin-format-checker": dynamic(() => import("@/components/tools/business/GstinChecker").then((m) => m.GstinChecker)),
   "barcode-label-maker": dynamic(() => import("@/components/tools/business/BarcodeLabelMaker").then((m) => m.BarcodeLabelMaker)),
   "merge-pdf": dynamic(() => import("@/components/tools/pdf/PdfOrganizeTools").then((m) => m.MergePdf)),
-  "split-pdf": dynamic(() => import("@/components/tools/pdf/PdfOrganizeTools").then((m) => m.SplitPdf)),
+  "split-pdf": dynamic(() => import("@/components/tools/SplitPdf").then((m) => m.SplitPdf)),
   "rotate-pdf": dynamic(() => import("@/components/tools/pdf/PdfOrganizeTools").then((m) => m.RotatePdf)),
   "delete-pdf-pages": dynamic(() => import("@/components/tools/pdf/PdfOrganizeTools").then((m) => m.DeletePdfPages)),
   "extract-pdf-pages": dynamic(() => import("@/components/tools/pdf/PdfOrganizeTools").then((m) => m.ExtractPdfPages)),

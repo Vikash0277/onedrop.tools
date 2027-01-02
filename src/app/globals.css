@@ -959,6 +959,277 @@
 }
 
 
+/* ---------------------------------------------------------------------------
+   PDF split workspace
+   Page grid, output bands and sticky controls stay token-only in every theme.
+   --------------------------------------------------------------------------- */
+
+.split-tone-0 { --split-tone: var(--tone-pdf); }
+.split-tone-1 { --split-tone: var(--tone-developer); }
+.split-tone-2 { --split-tone: var(--tone-security); }
+.split-tone-3 { --split-tone: var(--tone-data); }
+.split-tone-4 { --split-tone: var(--tone-image); }
+.split-tone-5 { --split-tone: var(--tone-text); }
+.split-tone-6 { --split-tone: var(--tone-design); }
+.split-tone-7 { --split-tone: var(--tone-business); }
+
+.split-workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(19rem, 21.5rem);
+  gap: 1rem;
+  align-items: start;
+}
+
+.split-workspace-main {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.split-workspace-options {
+  position: sticky;
+  top: 1rem;
+  min-width: 0;
+  align-self: start;
+}
+
+.split-workspace .bento-card:hover,
+.split-sticky-action:hover {
+  transform: none;
+}
+
+.split-page-grid {
+  --split-page-min: 106px;
+  display: grid;
+  grid-template-columns: repeat(
+    auto-fill,
+    minmax(min(100%, calc(var(--split-page-min) * var(--split-zoom, 1))), 1fr)
+  );
+  gap: 2.35rem 0.85rem;
+  align-items: start;
+}
+
+@media (max-width: 639px) {
+  .split-page-grid {
+    --split-page-min: 96px;
+  }
+}
+
+.split-page {
+  position: relative;
+  min-width: 0;
+}
+
+.split-page-card {
+  position: relative;
+  display: block;
+  width: 100%;
+  overflow: hidden;
+  border: 1px solid var(--border-subtle);
+  border-radius: 0.9rem;
+  background: color-mix(
+    in srgb,
+    var(--split-tone, var(--border-strong)) 7%,
+    var(--bg-card)
+  );
+  color: var(--text-primary);
+  text-align: left;
+  transition:
+    border-color 180ms ease,
+    transform 180ms ease,
+    box-shadow 180ms ease;
+}
+
+button.split-page-card:hover {
+  border-color: var(--split-tone, var(--border-strong));
+  transform: translateY(-2px);
+  box-shadow: 0 8px 18px
+    color-mix(in srgb, var(--text-primary) 8%, transparent);
+}
+
+.split-page-card[aria-pressed="true"] {
+  border-color: var(--accent-primary);
+  box-shadow: 0 0 0 2px var(--accent-soft);
+}
+
+.split-page-band {
+  display: block;
+  height: 4px;
+  background: var(--split-tone, var(--border-strong));
+}
+
+.split-page-frame {
+  position: relative;
+  display: flex;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border-bottom: 1px solid var(--border-subtle);
+  background: var(--bg-canvas);
+}
+
+.split-page-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.split-page-check {
+  position: absolute;
+  top: 0.4rem;
+  right: 0.4rem;
+  display: inline-flex;
+  height: 1.35rem;
+  width: 1.35rem;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  background: var(--accent-primary);
+  color: var(--accent-contrast);
+  box-shadow: 0 1px 4px
+    color-mix(in srgb, var(--text-primary) 22%, transparent);
+}
+
+.split-file-dot {
+  display: inline-flex;
+  height: 0.55rem;
+  width: 0.55rem;
+  flex-shrink: 0;
+  border-radius: 9999px;
+  background: var(--split-tone, var(--border-strong));
+}
+
+.split-cut-button {
+  position: absolute;
+  top: calc(100% + 1.15rem);
+  left: 50%;
+  z-index: 2;
+  display: inline-flex;
+  height: 1.75rem;
+  width: 1.75rem;
+  transform: translate(-50%, -50%);
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--border-subtle);
+  border-radius: 9999px;
+  background: var(--bg-card);
+  color: var(--text-secondary);
+  box-shadow: 0 2px 6px
+    color-mix(in srgb, var(--text-primary) 10%, transparent);
+  transition:
+    border-color 180ms ease,
+    background-color 180ms ease,
+    color 180ms ease,
+    transform 180ms ease;
+}
+
+.split-cut-button:hover:not(:disabled) {
+  border-color: var(--accent-primary);
+  color: var(--accent-primary);
+  transform: translate(-50%, -50%) scale(1.06);
+}
+
+.split-cut-button[data-active="true"] {
+  border-color: var(--accent-primary);
+  background: var(--accent-primary);
+  color: var(--accent-contrast);
+}
+
+.split-cut-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.35;
+}
+
+.split-output-item {
+  border: 1px solid var(--border-subtle);
+  border-radius: 0.95rem;
+  background: color-mix(
+    in srgb,
+    var(--split-tone, var(--border-strong)) 5%,
+    var(--bg-canvas)
+  );
+  box-shadow: inset 4px 0 0 var(--split-tone, var(--border-strong));
+  padding: 0.65rem 0.7rem 0.65rem 0.95rem;
+}
+
+.split-sticky-action {
+  box-shadow: 0 10px 26px
+    color-mix(in srgb, var(--text-primary) 18%, transparent);
+}
+
+/* Sketch theme: ink outlines on the workspace controls. */
+.sketch .split-workspace .bento-card,
+.sketch .split-sticky-action {
+  --sk-tilt: 0deg !important;
+}
+
+.sketch .split-workspace .bento-card:hover,
+.sketch .split-sticky-action:hover {
+  transform: none;
+}
+
+.sketch .split-page-card,
+.sketch .split-output-item,
+.sketch .split-cut-button {
+  border: 2px solid var(--sk-ink);
+  border-radius: var(--sk-radius-sm);
+}
+.sketch .split-page-card {
+  box-shadow: 2px 2px 0 var(--sk-ink);
+}
+.sketch .split-page-card[aria-pressed="true"] {
+  box-shadow:
+    0 0 0 2px var(--accent-primary),
+    2px 2px 0 var(--sk-ink);
+}
+.sketch .split-output-item {
+  box-shadow:
+    inset 4px 0 0 var(--split-tone, var(--sk-ink)),
+    2px 2px 0 var(--sk-ink);
+}
+.sketch .split-page-frame {
+  border-bottom: 2px solid var(--sk-ink);
+}
+.sketch .split-cut-button {
+  box-shadow: 2px 2px 0 var(--sk-ink);
+}
+
+@media (max-width: 1023px) {
+  .split-workspace {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .split-workspace-main {
+    display: contents;
+  }
+  .split-workspace-grid {
+    order: 1;
+  }
+  .split-workspace-options {
+    position: static;
+    order: 2;
+  }
+  .split-workspace-output {
+    order: 3;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .split-page-card,
+  .split-cut-button {
+    transition: none;
+  }
+  button.split-page-card:hover {
+    transform: none;
+  }
+  .split-cut-button:hover:not(:disabled) {
+    transform: translate(-50%, -50%);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .tool-card-banner,
   .tool-preview {
